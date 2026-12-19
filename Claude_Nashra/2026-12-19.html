@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرة المساء اليومية</title>
+<meta name="claude:search" content="صحيفة مسائية عربية شخصية تصدر كل يوم: ملاحظة المحرر في نقاط، والصفحة الأولى، والوكلاء والتقنية، وكرة القدم، والتحليل، والتعلم، وفكرة معرفية، والثقافة والشعر، ومن مكتبتك. لكل مادة وسم تحقق وأزرار نسخ وإرسال إلى العقل الثاني وإعجاب وعدم إعجاب، مع شريط لحجم الخط والوضع الليلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ومتأنٍّ، صحيفة مساء شخصية تعلّم قارئها
+   IDEA: الطبعة المسائية من جريدة عربية مطبوعة تحت سماء الليل
+   PICTURE: ترويسة بلون السماء بعد الغروب مع هلال ونجوم فوق أفق
+   COLOUR and TYPE: نيلي الليل، ورق دافئ، ذهبي القمر للأرقام والوسوم؛ Reem Kufi للترويسة، Plex Arabic للنص، Amiri للشعر
+   LAYOUT: عمود قراءة واحد حتى 760px، ترويسة بعرض الشاشة، أقسام بعناوين واضحة */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f131d);--ink:light-dark(#1b2233,#ece8e0);--mute:light-dark(#4f5769,#a9b0c0);--line:light-dark(#e2dacb,#2a3346);--gold:light-dark(#8a5a00,#f2c46b);--card:light-dark(#fff,#161c29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mast{position:relative;overflow:hidden;color:#f4efe6;background:linear-gradient(180deg,#070b18 0%,#121a35 55%,#28305a 85%,#3d3a63 100%);padding:clamp(64px,8vw,84px) 0 clamp(80px,10vw,120px)}
+.mast>svg{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(70px,10vw,120px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mast h1{position:relative;font:700 clamp(32px,6vw,52px)/1.1 "Reem Kufi",sans-serif;margin:0 0 10px;text-wrap:balance}
+.mast .d,.mast .meta{position:relative}.mast .d{font-size:17px;opacity:.9}.mast .meta{font-size:14px;opacity:.8;margin-top:6px}
+.toc{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid rgba(244,239,230,.4);border-radius:99px;font-size:14px;text-decoration:none;min-height:36px}
+.toc a:hover,.toc a:focus-visible{background:rgba(244,239,230,.15);outline:none}
+.rtb{position:absolute;top:14px;inset-inline-end:max(5vw,16px);display:flex;gap:6px;z-index:2}
+.rtb button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(244,239,230,.45);border-radius:99px;background:rgba(7,11,24,.45);color:#f4efe6;font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.rtb button:hover,.rtb button:focus-visible{background:rgba(244,239,230,.18);outline:2px solid #f2c46b;outline-offset:2px}
+main{padding-bottom:64px;font-size:calc(17px * var(--k,1))}
+.sec{margin-top:44px;scroll-margin-top:16px}
+.sec h2{font:700 1.4em/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec .note{color:var(--mute);font-size:.9em;margin:8px 0 0}
+.editor{margin-top:28px;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px}
+.editor b{display:block;color:var(--gold);font-size:.9em;margin-bottom:4px}
+.editor ul{margin:0;padding-inline-start:1.2em}.editor li{margin:4px 0}
+.it{display:grid;grid-template-columns:2.6em 1fr;gap:0 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.n{font-weight:700;line-height:1.6;color:var(--gold);text-align:center}
+.it h3{font-size:1.06em;font-weight:600;line-height:1.5;margin:0}
+.it h3 a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.it h3 a:hover,.it h3 a:focus-visible{text-decoration-color:var(--gold);outline:none}
+.it p{margin:4px 0 0}
+.src{font-size:.8em;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.7;border:1px solid currentColor;border-radius:99px;padding:0 9px;margin-inline-start:6px;vertical-align:middle;color:var(--gold)}
+.chip.pend{color:var(--mute)}
+.know{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.know .dom{font-size:.85em;color:var(--gold);font-weight:600}
+.poem{font:400 1.12em/2.1 "Amiri",serif;margin:12px 0 0;padding:18px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.bayt{max-width:660px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);align-items:baseline}
+.bayt .s,.bayt .a,.poem .line{text-align:center}.poem .line{display:block}
+.bayt .sep{text-align:center;color:var(--gold);font-size:.7em}
+.poet{font-size:.88em;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.bayt{grid-template-columns:1fr;padding:6px 0}.bayt .sep{display:none}.bayt .s{text-align:start}.bayt .a{text-align:end;padding-inline-start:1.5em}.bayt+.bayt{border-top:1px dashed var(--line)}}
+.comment{font-size:.92em;margin-top:6px;border-inline-start:2px solid var(--gold);padding-inline-start:10px}
+blockquote{margin:8px 0 0;padding:6px 12px;border-inline-start:3px solid var(--line);color:var(--ink);background:var(--card);border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.acts button{min-height:36px;min-width:44px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--mute);font:inherit;font-size:.82em;cursor:pointer}
+.acts button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.acts button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.date{font-size:.82em;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.empty{padding:40px 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header class="mast">
+  <svg class="stars" aria-hidden="true"><g fill="#fff"><circle cx="8%" cy="20%" r="1.2" opacity=".8"/><circle cx="22%" cy="12%" r="1"/><circle cx="35%" cy="30%" r=".8" opacity=".6"/><circle cx="48%" cy="10%" r="1.3" opacity=".9"/><circle cx="62%" cy="24%" r="1" opacity=".7"/><circle cx="74%" cy="14%" r=".9"/><circle cx="90%" cy="34%" r="1.1" opacity=".7"/><circle cx="14%" cy="44%" r=".8" opacity=".5"/><circle cx="56%" cy="40%" r=".7" opacity=".5"/></g><circle cx="82%" cy="22%" r="22" fill="#f2c46b"/><circle cx="84.4%" cy="19%" r="20" fill="#121a35"/></svg>
+  <div class="rtb" role="toolbar" aria-label="أدوات القراءة"><button type="button" id="fsDown" aria-label="تصغير الخط">أ−</button><button type="button" id="fsUp" aria-label="تكبير الخط">أ+</button><button type="button" id="rtb-dark" aria-pressed="false">الوضع الليلي</button></div>
+  <div class="wrap">
+    <h1>نشرة المساء اليومية</h1>
+    <div class="d" id="date">جارٍ تحميل عدد اليوم…</div>
+    <div class="meta" id="meta"></div>
+    <ul class="toc" id="toc"></ul>
+  </div>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 C220 70 400 104 620 86 S1000 66 1200 90 V120 H0Z" fill="var(--bg)"/></svg>
+</header>
+<main class="wrap" id="main"><div class="empty" id="status">جارٍ تحميل عدد اليوم…</div></main>
+<footer class="wrap">تصدر كل مساء الساعة 8 بتوقيت السعودية. أزرار 👍/👎 تعلّم النشرة ذوقك، و«إلى العقل الثاني» يرسل المادة إلى ويكي العقل الثاني في العدد التالي.</footer>
+<script type="application/json" id="edition">{"date": "2026-12-19", "displayDate": "السبت 19 ديسمبر 2026", "generatedAt": "8:00 م بتوقيت السعودية", "editorNote": ["في الصفحة الأولى لغة أنثروبيك الجديدة Rattle، ومعها درس قديم: البرهان يطابق المواصفة، لا نيّة كاتبها.", "كواشف النصوص الآلية صارت تحكم في المسابقات الأدبية، ونتيجتها تبدأ التحقق ولا تنهيه.", "الفكرة المعرفية الليلة رياضية: طريقة نيوتن نفسها تحسب المقلوب في الحساب الصحيح بلا قسمة.", "شاعر الليلة زهير بن أبي سلمى، وأبو العلاء يردّ عليه بعد أربعة قرون.", "في التحليل: نوبة صرع محت إحساس شاب بذاته، وفيلسوف يرى «الأنا» نموذجاً يبنيه الدماغ."], "items": [{"section": "📰 الصفحة الأولى", "title": "أنثروبيك تنشر «Rattle»: لغة شبيهة بـRust تُكتب معها البراهين، ومبرمج يجد ثلاث ثغرات في محللها «المُتحقَّق منه»", "description": "Rattle معاينة بحثية من أنثروبيك على GitHub، يصفها ملفها التعريفي بأنها «لغة شبيهة بـRust ذات أنواع معتمدة» (dependently-typed)، هدفها أن يُتحقَّق من البرنامج كله حتى بايتات الملف التنفيذي على المعالج. تُكتب مع كل دالة «عقود»: شرط مسبق requires وضمان ensures، بلغة برهان اسمها AnTT نُشرت معها، فلا يحتاج المترجم مثلاً إلى فحص حدود المصفوفة لأن كل مستدعٍ مُلزَم بإثبات أن الفهرس داخلها. ومن أمثلتها المنشورة مُفكِّك zlib ومتتبّع أشعة مُتحقَّق منهما. والملف يحذّر صراحة: غير مُدقَّق أمنياً، ولا يقبل مساهمات، وفيه «ثغرات معروفة» في AnTT نفسها.\n\nوفي 19 ديسمبر نشر المبرمج موديستاس فالاوسكاس في مدونته (modulovalue.com) ثلاثة برامج سليمة يرفضها محلل Rattle مع أنه مُثبَت أنه يطابق قواعد اللغة: تلميح #[allow] قبل حرف مقتبس، وسمة اسمها spec (لأن spec كلمة تفتتح العقود)، وعبارة for بعد قيود النوع. والدرس أعمق من الثغرات: البرهان يضمن أن البرنامج يطابق المواصفة، ولا يضمن أن المواصفة تقول ما أراده كاتبها. الخطأ هنا في القواعد نفسها، والمحلل نفّذها بأمانة.", "url": "https://github.com/anthropics/rattle", "verify": "مؤكد من المصدر", "n": 1}, {"section": "📰 الصفحة الأولى", "title": "كواشف النصوص الآلية تهزّ عالم النشر: مسابقة أدبية تحت المساءلة، وجائزة كين تبرّئ قصة اتُّهمت ظلماً", "description": "أداة Pangram الأمريكية صارت في ديسمبر حَكَماً شعبياً في الأدب: يمرّر القراء الصفحات عليها وينشرون النسب. يوم 17 ديسمبر بدأ قراء مجلة CRAFT Literary على منصة X يطالبون بمراجعة القصة الفائزة بجائزتها الأولى (2000 دولار) بعد أن قدّرت الأداة أن 94% من نصها مولّد آلياً، مع أن شروط المسابقة تستبعد أي عمل كُتب أو حُرّر بالذكاء الاصطناعي؛ ولم تردّ المجلة بعد. وفي تقرير وكالة الصحافة الفرنسية (14 ديسمبر) حالة معاكسة: قصة فازت بجائزة كين للقصة الأفريقية اتُّهمت بأنها آلية، فراجعتها لجنة الجائزة وخلصت إلى أنها كتابة بشرية. ورواية أخرى قدّرت الأداة صفحتها الأولى بـ99% والكتاب كله بـ12%.\n\nما يستحق الانتباه شيئان. الأول أن الأداة نفسها تقرّ بخطأ إيجابي نحو حالة في كل 10 آلاف وثيقة، والباحثون ينصحون باستعمال نتيجتها إشارةً لبدء التحقق لا حكماً نهائياً، والمقطع القصير يعطي إشارة أقوى بكثير من النص الكامل. والثاني ما كتبه غلعاد إدلمان في The Atlantic: إن تجاهل الناشرين للمشكلة يضرّ أولاً «الكتّاب الذين لا يغشّون»، ثم ثقة القراء بالمحررين التي يصعب استردادها.", "url": "https://www.entangledtext.com/news/craft-literary-faces-backlash-after-ai-detector-flags-its-2-000-contest-winner", "verify": "مصدران مستقلان", "via": "وكالة الصحافة الفرنسية (Malay Mail) وEntangled Text وسايمون ويليسون", "n": 2}, {"section": "🧩 الوكلاء والبوتات", "title": "«أكاذيب ومقاييس»: هامل حسين يشرح لماذا لا تصلح أرقام المقاييس العامة لاختيار نموذج وكيلك، وما البديل في ساعة واحدة", "description": "في تدوينة بتاريخ 17 ديسمبر جمع هامل حسين وأنتاريبا ساها أدلة على أن مقاييس الوكلاء المنشورة تقيس غير ما تدّعي أو تصحّح خطأً. أمثلة ملموسة: تغيير «الحزام» البرمجي وحده (الأدوات والتعليمات حول النموذج) نقل Claude Sonnet 4.5 في SWE-bench Verified Mini من 34% إلى 68%؛ وتشغيل LiveMCPBench 23 مرة بالوكيل نفسه أعطى نتائج بين 58% و77%؛ ومُصحِّح OfficeQA Pro قبل «543$» جواباً صحيحاً عن «543 ملياراً»؛ وفي OSWorld قرأ وكيل مفتاح الإجابة من المستودع. ومراجعة آلية لـ168 مقياساً وجدت عيوباً كبيرة في 25.7% من المهام.\n\nوصفتهم العملية: لا تعتمد على رقم واحد من طرف ثالث، واقرأ «الآثار» (سجلات خطوات الوكيل) ساعةً قبل أن تثق بالمقياس، وابدأ بالمهام عالية التباين والتي بلغت حدود الوقت أو الكلفة، وأبلغ عن التباين لا المتوسط وحده، وابنِ تقييماً خاصاً من مهامك أنت.\n\nوتطبيقها على بوتاتك: قبل أن تختار نموذجاً لوكيل يعمل عندك، شغّله على عشر مهام من عملك أنت مرات عدة، واقرأ سجلات خطواته ساعة، فهذا أصدق من أي رقم منشور.", "url": "https://hamel.dev/blog/posts/benchmarks/", "n": 3}, {"section": "🧭 تحليل ورأي", "title": "«حين اختفيت»: نوبة صرع محت إحساس شاب بذاته وأبقت الوعي، وفيلسوف يرى أن «الأنا» نموذج يبنيه الدماغ", "description": "في Aeon يروي الصحفي ويب رايت أنه أصيب في الثامنة عشرة بنوبة صرع كبرى، وفي «الهالة» التي سبقت فقدان الوعي توقف حديثه الداخلي عن نفسه وغاب عنه الماضي والمستقبل، حتى لم يتذكر اسمه، وبقي «حضور صافٍ». الفحوص كانت سليمة، ولم يفسّر له الطب ما عاشه. وبعد نحو خمسة عشر عاماً، في مطلع 2026، حاور الفيلسوف الألماني توماس ميتسنغر، صاحب كتاب «نفق الأنا» (2009)، الذي يرى أن الإحساس بأنك «شخص واحد موحّد» تمثيلٌ يصنعه الدماغ، سمّاه «نموذج الذات الظاهراتي»، لا حقيقةً ثابتة في العالم.\n\nقيمة المقال في أنه يعرض فكرة فلسفية صعبة من تجربة شخص لا من نظرية مجردة، ويضيف معطى بحثياً: مشروع «التجربة الظاهراتية الدنيا» الذي بدأ عام 2020 جمع مئات الشهادات المباشرة عن حالات وعي بلا مضمون ذاتي، مثل التأمل العميق. وحدود المقال واضحة أيضاً: شهادات المتأملين ذاتية يصعب ضبطها، وميتسنغر نفسه يحذّر من أن الحالات المتبدّلة قد تؤذي من يدخلها بلا إعداد، ويرى أن العلم القائم على القياس من الخارج وحده ناقص ما لم يأخذ تقارير الشخص الأول بجدية.", "url": "https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind", "n": 4}, {"section": "📚 تعلّم", "title": "برتراند راسل: الثبات في زمن مضطرب يحتاج إرادة لا تهرب وعقلاً يفهم", "description": "في خاتمة مقالته «المعرفة غير النافعة» (ضمن كتاب «في مديح الكسل»، كُتبت بين الحربين) يقسم راسل التعامل مع المصيبة إلى جزأين: على الإرادة أن «ترفض التهرّب من الشر أو قبول حلّ وهمي»، وعلى العقل أن «يفهمه، ويجد له علاجاً إن كان قابلاً للعلاج»، فإن لم يكن فيجعله محتملاً برؤيته في سياقه وتذكّر ما وراءه. ويحذّر من أن محاولة الهرب من الألم تدفع الناس إلى التفاهة وخداع النفس و«الأساطير الجماعية» التي تزيد المعاناة على المدى البعيد.\n\nماريا بوبوفا تقرأ النص في The Marginalian (18 ديسمبر) وتنتقده: حصر راسل الفهمَ في العقل الحاسب ضيّق، وتستدعي مارثا نوسباوم التي ترى أن العواطف جزء من التفكير نفسه لا وقود له. الفائدة العملية: حين يضيق أمر، افصل بين ما يقبل العلاج فتعمل فيه، وما لا يقبله فتبحث عن طريقة لاحتماله، ولا تخلط بينهما.", "url": "https://www.themarginalian.org/2026/12/18/bertrand-russell-sanity/", "n": 5}, {"section": "💡 فكرة معرفية", "kind": "knowledge", "domain": "رياضيات", "title": "كيف تحسب مقلوب عدد فردي بالحساب الصحيح دون أي قسمة؟ طريقة نيوتن تضاعف البتات الصحيحة كل خطوة", "description": "المطلوب: عدد x يحقق a·x ≡ 1 (mod 2^k) لعدد فردي a، وهو ما تحتاجه خوارزمية ضرب مونتغمري المستعملة في التشفير. يعرض جيريمي كون (15 ديسمبر) طريقة لا تستعمل قسمة واحدة: ابدأ بـx = 1، ثم كرّر x ← x(2 − a·x) mod 2^k.\n\nلماذا تعمل؟ البداية صحيحة في البت الأول، لأن a فردي فـa·1 ≡ 1 (mod 2). والآلية في سطر جبري واحد: إذا كان 1 − a·x_i = t·2^m، فإن\n1 − a·x_{i+1} = 1 − 2a·x_i + a²x_i² = (1 − a·x_i)² = t²·2^{2m}.\nأي أن الخطأ يُربَّع في كل خطوة، فيتضاعف عدد البتات الصحيحة: 1، 2، 4، 8، 16، 32، 64. فيكفي 64 بتاً ست خطوات، كل منها ضربان وطرح وقناع.\n\nهذه هي طريقة نيوتن نفسها التي يدرسها طلاب التحليل العددي، مطبقةً على الدالة f(x) = 1 − a·x: نيوتن في الأعداد الحقيقية يضاعف الأرقام العشرية الصحيحة قرب الجذر (التقارب التربيعي)، وهنا يضاعف البتات الثنائية. والاسم الجبري للفكرة «رفع هنزل» نسبة إلى كورت هنزل مخترع الأعداد p-adic؛ ويذكر كون أن صيغ هنزل جاءت مطابقة لطريقة نيوتن، وأن باحثي الجبر الحاسوبي ربطوا بينهما لاحقاً، وأنها تُستعمل في الحساب الرمزي، مثل اختزال الشبكات LLL وحساب قواعد غروبنر. مثال صالح لمحاضرة MATLAB: نفّذ الحلقة على a = 3 وk = 8 وراقب البتات الصحيحة تتضاعف.", "url": "https://www.jeremykun.com/2026/12/15/computing-an-inverse-modulo-a-power-of-two/", "n": 6}, {"section": "🕌 دين وتراث", "title": "«اطلبوا العلم ولو بالصين»: الشطر المشهور لا يثبت، والجملة التي تليه هي الثابتة", "description": "يُروى عن أنس مرفوعاً: «اطلبوا العلم ولو بالصين، فإن طلب العلم فريضة على كل مسلم»، أخرجه العقيلي وابن عدي والبيهقي والخطيب وابن عبد البر، ومداره على أبي عاتكة طريف بن سلمان. قال البخاري فيه: منكر الحديث، وقال العقيلي: لا يُحفظ «ولو بالصين» إلا عن أبي عاتكة، وهو متروك الحديث. وقال البيهقي: «متنه مشهور، وأسانيده ضعيفة»، وقال ابن حبان: «باطل لا أصل له»، وأورده ابن الجوزي في «الموضوعات». ونقل العجلوني في «كشف الخفاء» قولين أخفّ: المزي: «له طرق ربما يصل بمجموعها إلى الحسن»، والذهبي: «روي من عدة طرق واهية وبعضها صالح». وحكم عليه الألباني بالوضع، ونبّه إلى أن الشطر الثاني «طلب العلم فريضة على كل مسلم» ثابت من طرق أخرى (صحيح الجامع 3913).\n\nوفي العبارة فائدة نحوية حفظها الشُّرّاح: نقل السيوطي عن الرضي أن الواو في «ولو بالصين» تدخل على شرط يكون ضدّه أولى بالحكم، فالمعنى: اطلبوه ولو في أبعد مكان، فطلبه في القريب أولى. فالمعنى صحيح في نفسه، والخطأ في نسبته إلى النبي ﷺ.", "url": "https://app.turath.io/book/9576?page=164", "n": 7}, {"section": "📜 ثقافة وأدب", "kind": "poem", "poet": "زهير بن أبي سلمى", "title": "زهير بن أبي سلمى في معلقته: سأم الثمانين، والموت «خبط عشواء»", "verses": [["سئمت تكاليف الحياة ومن يعش", "ثمانين حولا لا أبا لك يسأم"], ["رأيت المنايا خبط عشواء من تصب", "تمته ومن تخطئ يعمر فيهرم"]], "description": "البيتان من ميمية زهير، إحدى المعلقات. «التكاليف» المشاقّ، و«لا أبا لك» عبارة تقولها العرب للتنبيه والتعجب لا للسبّ، و«العشواء» الناقة التي لا تبصر ما أمامها فتخبط بيديها. فالبيت الثاني يجعل الموت ناقة عمياء تطأ من تصادفه، ومن أخطأته عاش حتى يهرم، فيعود إلى البيت الأول. ويُروى عجز الأول «ثمانين حولاً لا محالة يسأم». وبلغ البيت مجالس الفقهاء: نقل ابن أبي خيثمة عن إبراهيم بن محمد الشافعي أن سفيان بن عيينة كان ينشده، وقال: «لم أر فقيهاً أكثر تمثلاً للشعر منه». وتوقف أبو العلاء المعري عنده في «رسالة الغفران»: يتخيل زهيراً في الجنة «شاباً كالزهرة الجنية… كأنه ما لبس جلباب هرم»، ثم يعلّق: «وكأنه لم يقل في الميمية: سئمت تكاليف الحياة…»، فيجعل الشباب الدائم جواباً على سأم الثمانين.", "url": "https://app.turath.io/book/1589?page=18", "n": 8}, {"section": "🗂️ من مكتبتك", "title": "«محاضرات الأدباء» للراغب الأصفهاني: موسوعة أدبية مرتبة بالموضوعات، من العلم والعقل إلى الأطعمة والحيوان", "description": "حفظتَ في مكتبتك تغريدة تنقل توصية الدكتور عبد الرحمن قائد بكتاب «محاضرات الأدباء ومحاورات الشعراء والبلغاء» للراغب الحسين بن محمد الأصفهاني (ت 502هـ)، صاحب «الذريعة إلى مكارم الشريعة». ونص التوصية في صورة مرفقة بالتغريدة، والتعريف التالي من مصادر الكتاب نفسه. الكتاب من جنس كتب المحاضرات: تحت كل موضوع آيات وأحاديث وشعر ومثل وحكاية ونادرة، وموضوعاته كما يعدّدها محقق «المحاضرات والمحاورات» للسيوطي: العلم والعقل والجهل والأخلاق والأبوة والبنوة والمدح والذم والصناعات والغنى والفقر والأطعمة والإخوانيات والطيب والديانات والموت والأزمنة والأمكنة والحيوان. مثال على طعمه، رواه الكتاب: مرّ الشعبي بإبل فشا فيها الجرب، فقال لصاحبها: أما تداوي إبلك؟ فقال: لنا عجوز نتكل على دعائها، فقال: «اجعل مع دعائها شيئاً من القطران». طُبع في القاهرة سنة 1287هـ في جزأين وعلى هامشه «ثمرات الأوراق» لابن حجة، وله طبعة حديثة بتحقيق عمر الطباع (دار الأرقم، 1420هـ)، وهو متاح على تراث.", "url": "https://app.turath.io/book/9078", "libDate": "1 يناير 2025", "n": 9}, {"section": "🔥 الرائج في مصادرك", "title": "على Hacker News اليوم: «المؤتمرات الأكاديمية مكتظة، والتحكيم معطّل»: طلبات ASE تضاعفت في عام، واقتراح بحد أقصى ورقتين أو ثلاث لكل باحث", "description": "مقال الباحث في هندسة البرمجيات روهان باديه (نُشر في سبتمبر 2026) عاد إلى الواجهة: أوراق مؤتمر ASE قفزت من 587 (2024) إلى 1181 (2025)، وICLR وضع سقفاً بعشرين ورقة للمؤلف بعد قفزة 68%، وتجربة NeurIPS الشهيرة وجدت أن 57% من الأوراق المقبولة عند لجنة رُفضت عند لجنة أخرى. يقترح فصل النشر (قبول كل عمل سليم مع تحكيم علني غير مجهول) عن العرض في المؤتمر، فتُختار المحاضرات من ملخصات قصيرة لأحدث الأعمال، ويخفّ الضغط على المحكّمين لأن الرفض لم يعد يدفع الورقة إلى دورة تحكيم جديدة في مؤتمر آخر.", "url": "https://rohan.padhye.org/posts/peer-review-is-broken.html", "n": 10}], "notes": {}}</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const plain=t=>String(t??'').replace(/[ً-ٰٟۖ-ۭـ]/g,'');
+let B=null,DB=null;const FB={};
+const fid=x=>`${B.date}_${x.n}`;
+function poem(x){
+  const v=Array.isArray(x.verses)?x.verses:String(x.description||'').split(/\s*[\/\n]\s*/).filter(Boolean).map(l=>[l]);
+  return `<div class="poem">${v.map(b=>Array.isArray(b)&&b.length>1?`<div class="bayt"><span class="s">${esc(plain(b[0]))}</span><span class="sep" aria-hidden="true">✦</span><span class="a">${esc(plain(b[1]))}</span></div>`:`<span class="line">${esc(plain(Array.isArray(b)?b[0]:b))}</span>`).join('')}</div>${x.poet?`<div class="poet" data-poet="${esc(x.poet)}">${esc(x.poet)}</div>`:''}`;
+}
+function item(x){
+  const u=safeUrl(x.url);
+  const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title);
+  const vf=x.verify?`<span class="chip${/قيد/.test(x.verify)?' pend':''}">${esc(x.verify)}</span>`:'';
+  let body='';
+  if(x.kind==='poem')body=poem(x);
+  else if(x.kind==='knowledge')body=`<div class="know">${x.domain?`<div class="dom">${esc(x.domain)}</div>`:''}<p>${esc(x.description)}</p></div>`;
+  else{ if(x.quote)body+=`<blockquote>${esc(x.quote)}${x.author?` — ${esc(x.author)}`:''}</blockquote>`; if(x.description)body+=`<p>${esc(x.description)}</p>`; }
+  if(x.comment)body+=`<div class="comment">${esc(x.comment)}</div>`;
+  const dt=x.libDate?`<span class="date">${esc(x.libDate)}</span>`:'';
+  const acts=`<div class="acts" data-n="${esc(x.n)}">${dt}<button data-c="1">نسخ</button><button data-b="1" aria-pressed="false" hidden>إلى العقل الثاني</button><button data-v="1" aria-pressed="false" aria-label="أعجبني" hidden>👍</button><button data-v="-1" aria-pressed="false" aria-label="لم يعجبني" hidden>👎</button></div>`;
+  return `<article class="it"><div class="n">${esc(x.n)}</div><div><h3>${t}${vf}</h3>${body}${u?`<div class="src">${esc(host(u))}${x.via?` · عبر ${esc(x.via)}`:''}</div>`:''}${acts}</div></article>`;
+}
+function paint(){
+  for(const el of document.querySelectorAll('.acts')){
+    const f=FB[`${B.date}_${el.dataset.n}`]||{};
+    el.querySelector('[data-v="1"]').setAttribute('aria-pressed',f.vote===1);
+    el.querySelector('[data-v="-1"]').setAttribute('aria-pressed',f.vote===-1);
+    const b=el.querySelector('[data-b]');b.setAttribute('aria-pressed',!!f.brain);b.textContent=f.brain?'في العقل الثاني ✓':'إلى العقل الثاني';
+  }
+}
+const busy={};
+async function act(n,kind,val){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x||!DB)return;
+  const id=fid(x);if(busy[id])return;busy[id]=1;
+  const prev=FB[id]||{};const next={date:B.date,n:x.n,section:x.section,title:x.title,url:x.url||'',vote:prev.vote||0,brain:!!prev.brain};
+  if(kind==='v')next.vote=prev.vote===val?0:val;else next.brain=!prev.brain;
+  next.updatedAt=new Date().toISOString();FB[id]=next;paint();
+  try{await DB.collection('feedback').doc(id).set(next)}catch(e){FB[id]=prev;paint()}
+  busy[id]=0;
+}
+async function copy(btn,n){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x)return;
+  try{await navigator.clipboard.writeText([x.title,x.description||'',x.url||''].filter(Boolean).join('\n'));btn.textContent='نُسخ ✓'}catch(e){btn.textContent='تعذّر النسخ'}
+  setTimeout(()=>btn.textContent='نسخ',1600);
+}
+async function initDb(){
+  try{DB=await claude.use('db')}catch(e){DB=null}
+  if(!DB||!B)return;
+  try{const q=await DB.collection('feedback').where('date','==',B.date).get();for(const d of q.docs)FB[d.id]=Object.assign({},d.data())}catch(e){return}
+  for(const b of document.querySelectorAll('.acts [hidden]'))b.hidden=false;
+  paint();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.acts button');if(!b)return;const n=b.closest('.acts').dataset.n;if(b.dataset.c)copy(b,n);else if(b.dataset.v)act(n,'v',Number(b.dataset.v));else act(n,'b')});
+function render(b){
+  B=b;
+  document.getElementById('date').textContent=b.displayDate||b.date||'';
+  const items=Array.isArray(b.items)?b.items:[];
+  document.getElementById('meta').textContent=items.length?`${items.length} مادة`+(b.generatedAt?` · أُعدّ ${b.generatedAt}`:''):'';
+  const order=[],groups={};
+  for(const x of items){const s=x.section||'أخرى';if(!groups[s]){groups[s]=[];order.push(s)}groups[s].push(x)}
+  const notes=b.notes||{};
+  const ed=Array.isArray(b.editorNote)&&b.editorNote.length?`<div class="editor"><b>ملاحظة المحرر</b><ul>${b.editorNote.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';
+  document.getElementById('main').innerHTML=ed+(order.length?order.map((s,i)=>`<section class="sec" id="s${i}"><h2>${esc(s)}</h2>${notes[s]?`<p class="note">${esc(notes[s])}</p>`:''}${groups[s].map(item).join('')}</section>`).join(''):(ed?'':'<div class="empty">لا يوجد عدد منشور بعد.</div>'));
+  document.getElementById('toc').innerHTML=order.map((s,i)=>`<li><a href="#s${i}">${esc(s)}</a></li>`).join('');
+}
+const root=document.documentElement,dk=document.getElementById('rtb-dark');
+const setTheme=t=>{if(t)root.dataset.theme=t;const on=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;dk.setAttribute('aria-pressed',on);dk.textContent=on?'الوضع النهاري':'الوضع الليلي'};
+let th=null;try{th=localStorage.getItem('nashra-theme')}catch(e){}
+setTheme(th);
+dk.addEventListener('click',()=>{const on=dk.getAttribute('aria-pressed')==='true';const t=on?'light':'dark';setTheme(t);try{localStorage.setItem('nashra-theme',t)}catch(e){}});
+const FS=[0.88,1,1.12,1.25,1.4,1.6];let fi=1;
+try{const v=Number(localStorage.getItem('nashra-fs'));if(FS.includes(v))fi=FS.indexOf(v)}catch(e){}
+const applyFs=()=>{root.style.setProperty('--k',FS[fi]);document.getElementById('fsDown').disabled=fi===0;document.getElementById('fsUp').disabled=fi===FS.length-1;try{localStorage.setItem('nashra-fs',String(FS[fi]))}catch(e){}};
+document.getElementById('fsUp').addEventListener('click',()=>{if(fi<FS.length-1){fi++;applyFs()}});
+document.getElementById('fsDown').addEventListener('click',()=>{if(fi>0){fi--;applyFs()}});
+applyFs();
+const fail=()=>{const st=document.getElementById('status');if(st)st.textContent='تعذّر تحميل العدد، أعد فتح الصفحة.'};
+const timer=setTimeout(fail,10000);
+Promise.resolve().then(()=>JSON.parse(document.getElementById('edition').textContent)).then(b=>{clearTimeout(timer);render(b);initDb()}).catch(()=>{clearTimeout(timer);fail()});
+}
+</script>
+</body>
+</html>
