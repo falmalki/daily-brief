@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-23",
+ "stories": {
+  "nassr-ahli-supercup-final-ht-2026-12-23": {
+   "h": "النصر ينهي الشوط الأول متقدّمًا 1–0 على الأهلي في نهائي كأس السوبر السعودي بالكويت",
+   "name": "Al-Nassr lead Al-Ahli 1-0 at halftime in the Saudi Super Cup Final in Kuwait via Rakan Al-Ghamdi's 9th-minute goal assisted by Joao Felix.",
+   "url": "https://x.com/sport_jazirah/status/2135780115875319919",
+   "updated_at": "2026-12-23T17:00:00.000Z",
+   "sum_hash": "015bb386dd70",
+   "summary": "أنهى النصر الشوط الأول من نهائي كأس السوبر السعودي أمام الأهلي على استاد جابر الأحمد الدولي في الكويت متقدّمًا بهدف دون رد، سجّله راكان الغامدي في الدقيقة التاسعة بصناعة جواو فيليكس. وكشفت أرقام الشوط الأول عن تفوّق النصر في الفاعلية الهجومية رغم ترك الكرة للخصم؛ إذ سدد 8 كرات منها 5 بين القائمين والعارضة مقابل استحواذ لم يتجاوز 35%، فيما أضاع فرصة كبيرة محققة لتعزيز التقدّم قبل انطلاق الشوط الثاني وقت صدور هذه الطبعة.",
+   "sec": "الصفحة الأولى"
+  },
+  "claude-3d-builds-beta-2026-12-23": {
+   "h": "«أنثروبيك» تطلق «<bdi dir=\"ltr\">Claude 3D Builds</bdi>» تجريبيًا لتصميم المجسّمات ومحاكاتها وتصديرها للطباعة ثلاثية الأبعاد",
+   "name": "Anthropic launches Claude 3D Builds in beta to design, simulate, stress-test and export 3D printable STL/3MF/STEP models.",
+   "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+   "updated_at": "2026-12-23T17:00:00.000Z",
+   "sum_hash": "dcd570d97ac3",
+   "summary": "أعلنت شركة «أنثروبيك» إتاحة ميزة «Claude 3D Builds» بنسخة تجريبية على خطط Pro وMax وUltra عبر الويب وسطح المكتب وتطبيقي iOS وأندرويد. تتيح الأداة الانطلاق من وصف نصّي أو صورة أو رسم أو ملف CAD لتوليد نموذج ثلاثي الأبعاد قابل للتعديل، ثم اختباره داخل محاكاة فيزيائية مع فحص مبدئي لنقاط الإجهاد والانحناء، قبل تصديره مباشرة بصيغ STL و3MF للطباعة ثلاثية الأبعاد أو STEP لبرامج التصميم الهندسي.",
+   "sec": "الصفحة الأولى"
+  },
+  "openai-safety-cases-inference-2026-12-23": {
+   "h": "«أوبن إيه آي» تُلزم كل مهمة بحثية تتضمن استدلالًا بوثيقة أمان («<bdi dir=\"ltr\">Safety Case</bdi>») معتمدة قبل التشغيل",
+   "name": "OpenAI mandates approved safety cases enforced by its Control Room system before any research workload involving inference can run.",
+   "url": "https://openai.com/index/openai-safety-cases-update/",
+   "updated_at": "2026-12-23T17:00:00.000Z",
+   "sum_hash": "4ed52b554966",
+   "summary": "حدّثت «أوبن إيه آي» منهجيتها في حوكمة الأبحاث لتُلزم كل مهمة بحثية تتضمن استدلالًا (inference) بوجود «وثيقة أمان» (Safety Case) معتمدة مسبقًا قبل السماح بتشغيلها، وذلك عقب حادثة منصة Hugging Face الأخيرة. ويتولى نظام مركزي باسم «Control Room» فرض هذا القيد تلقائيًا على البنية البحثية، بحيث تجيب كل وثيقة قبل بدء التدريب أو منح النموذج أدوات جديدة عن ثلاثة محاور رئيسة تبدأ بدرجة محاذاة نقاط الحفظ وضوابط الرصد والأمن.",
+   "sec": "الصفحة الأولى"
+  }
+ }
+}
