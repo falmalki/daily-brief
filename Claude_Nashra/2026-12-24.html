@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرة المساء اليومية</title>
+<meta name="claude:search" content="صحيفة مسائية عربية شخصية تصدر كل يوم: ملاحظة المحرر في نقاط، والصفحة الأولى، والوكلاء والتقنية، وكرة القدم، والتحليل، والتعلم، وفكرة معرفية، والثقافة والشعر، ومن مكتبتك. لكل مادة وسم تحقق وأزرار نسخ وإرسال إلى العقل الثاني وإعجاب وعدم إعجاب، مع شريط لحجم الخط والوضع الليلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ومتأنٍّ، صحيفة مساء شخصية تعلّم قارئها
+   IDEA: الطبعة المسائية من جريدة عربية مطبوعة تحت سماء الليل
+   PICTURE: ترويسة بلون السماء بعد الغروب مع هلال ونجوم فوق أفق
+   COLOUR and TYPE: نيلي الليل، ورق دافئ، ذهبي القمر للأرقام والوسوم؛ Reem Kufi للترويسة، Plex Arabic للنص، Amiri للشعر
+   LAYOUT: عمود قراءة واحد حتى 760px، ترويسة بعرض الشاشة، أقسام بعناوين واضحة */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f131d);--ink:light-dark(#1b2233,#ece8e0);--mute:light-dark(#4f5769,#a9b0c0);--line:light-dark(#e2dacb,#2a3346);--gold:light-dark(#8a5a00,#f2c46b);--card:light-dark(#fff,#161c29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mast{position:relative;overflow:hidden;color:#f4efe6;background:linear-gradient(180deg,#070b18 0%,#121a35 55%,#28305a 85%,#3d3a63 100%);padding:clamp(64px,8vw,84px) 0 clamp(80px,10vw,120px)}
+.mast>svg{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(70px,10vw,120px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mast h1{position:relative;font:700 clamp(32px,6vw,52px)/1.1 "Reem Kufi",sans-serif;margin:0 0 10px;text-wrap:balance}
+.mast .d,.mast .meta{position:relative}.mast .d{font-size:17px;opacity:.9}.mast .meta{font-size:14px;opacity:.8;margin-top:6px}
+.toc{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid rgba(244,239,230,.4);border-radius:99px;font-size:14px;text-decoration:none;min-height:36px}
+.toc a:hover,.toc a:focus-visible{background:rgba(244,239,230,.15);outline:none}
+.rtb{position:absolute;top:14px;inset-inline-end:max(5vw,16px);display:flex;gap:6px;z-index:2}
+.rtb button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(244,239,230,.45);border-radius:99px;background:rgba(7,11,24,.45);color:#f4efe6;font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.rtb button:hover,.rtb button:focus-visible{background:rgba(244,239,230,.18);outline:2px solid #f2c46b;outline-offset:2px}
+main{padding-bottom:64px;font-size:calc(17px * var(--k,1))}
+.sec{margin-top:44px;scroll-margin-top:16px}
+.sec h2{font:700 1.4em/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec .note{color:var(--mute);font-size:.9em;margin:8px 0 0}
+.editor{margin-top:28px;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px}
+.editor b{display:block;color:var(--gold);font-size:.9em;margin-bottom:4px}
+.editor ul{margin:0;padding-inline-start:1.2em}.editor li{margin:4px 0}
+.it{display:grid;grid-template-columns:2.6em 1fr;gap:0 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.n{font-weight:700;line-height:1.6;color:var(--gold);text-align:center}
+.it h3{font-size:1.06em;font-weight:600;line-height:1.5;margin:0}
+.it h3 a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.it h3 a:hover,.it h3 a:focus-visible{text-decoration-color:var(--gold);outline:none}
+.it p{margin:4px 0 0}
+.src{font-size:.8em;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.7;border:1px solid currentColor;border-radius:99px;padding:0 9px;margin-inline-start:6px;vertical-align:middle;color:var(--gold)}
+.chip.pend{color:var(--mute)}
+.know{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.know .dom{font-size:.85em;color:var(--gold);font-weight:600}
+.poem{font:400 1.12em/2.1 "Amiri",serif;margin:12px 0 0;padding:18px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.bayt{max-width:660px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);align-items:baseline}
+.bayt .s,.bayt .a,.poem .line{text-align:center}.poem .line{display:block}
+.bayt .sep{text-align:center;color:var(--gold);font-size:.7em}
+.poet{font-size:.88em;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.bayt{grid-template-columns:1fr;padding:6px 0}.bayt .sep{display:none}.bayt .s{text-align:start}.bayt .a{text-align:end;padding-inline-start:1.5em}.bayt+.bayt{border-top:1px dashed var(--line)}}
+.comment{font-size:.92em;margin-top:6px;border-inline-start:2px solid var(--gold);padding-inline-start:10px}
+blockquote{margin:8px 0 0;padding:6px 12px;border-inline-start:3px solid var(--line);color:var(--ink);background:var(--card);border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.acts button{min-height:36px;min-width:44px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--mute);font:inherit;font-size:.82em;cursor:pointer}
+.acts button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.acts button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.date{font-size:.82em;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.empty{padding:40px 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header class="mast">
+  <svg class="stars" aria-hidden="true"><g fill="#fff"><circle cx="8%" cy="20%" r="1.2" opacity=".8"/><circle cx="22%" cy="12%" r="1"/><circle cx="35%" cy="30%" r=".8" opacity=".6"/><circle cx="48%" cy="10%" r="1.3" opacity=".9"/><circle cx="62%" cy="24%" r="1" opacity=".7"/><circle cx="74%" cy="14%" r=".9"/><circle cx="90%" cy="34%" r="1.1" opacity=".7"/><circle cx="14%" cy="44%" r=".8" opacity=".5"/><circle cx="56%" cy="40%" r=".7" opacity=".5"/></g><circle cx="82%" cy="22%" r="22" fill="#f2c46b"/><circle cx="84.4%" cy="19%" r="20" fill="#121a35"/></svg>
+  <div class="rtb" role="toolbar" aria-label="أدوات القراءة"><button type="button" id="fsDown" aria-label="تصغير الخط">أ−</button><button type="button" id="fsUp" aria-label="تكبير الخط">أ+</button><button type="button" id="rtb-dark" aria-pressed="false">الوضع الليلي</button></div>
+  <div class="wrap">
+    <h1>نشرة المساء اليومية</h1>
+    <div class="d" id="date">جارٍ تحميل عدد اليوم…</div>
+    <div class="meta" id="meta"></div>
+    <ul class="toc" id="toc"></ul>
+  </div>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 C220 70 400 104 620 86 S1000 66 1200 90 V120 H0Z" fill="var(--bg)"/></svg>
+</header>
+<main class="wrap" id="main"><div class="empty" id="status">جارٍ تحميل عدد اليوم…</div></main>
+<footer class="wrap">تصدر كل مساء الساعة 8 بتوقيت السعودية. أزرار 👍/👎 تعلّم النشرة ذوقك، و«إلى العقل الثاني» يرسل المادة إلى ويكي العقل الثاني في العدد التالي.</footer>
+<script type="application/json" id="edition">{"date": "2026-12-24", "displayDate": "الخميس 24 ديسمبر 2026", "generatedAt": "8:00 م بتوقيت السعودية", "editorNote": ["النصر يحسم نهائي السوبر 3-1 أمام الأهلي في الكويت، بعد خسارته نهائي العام الماضي أمام الفريق نفسه.", "مئة عام على «في الشعر الجاهلي»: كتاب جديد يقرأ المعركة على أنها معركة منهج.", "تمثال «الكحلاء» من قصر هشام يقرأه الكاتب بمفردات الغزل العربي.", "بريتشارد يفرّق بين مستوى الخطر وعمقه، وهي تفرقة تنفع في القرارات الكبيرة.", "الشنفرى في لاميته: في الأرض منأى للكريم عن الأذى.", "دويتشر: اللغات تختلف فيما تُلزمك بقوله، لا فيما تسمح لك به."], "items": [{"section": "📰 الصفحة الأولى", "title": "النصر يهزم الأهلي 3-1 في نهائي كأس السوبر بالكويت، ويرفع لقبه الثالث في البطولة", "verify": "مصدران مستقلان", "description": "على ملعب جابر الأحمد الدولي مساء أمس الأربعاء، افتتح راكان الغامدي التسجيل في الدقيقة 9 بتمريرة من جواو فيليكس، وعادل إيفان توني من ركلة جزاء قبل الساعة بعد مراجعة الفيديو، ثم أعاد رونالدو التقدم من ركلة جزاء في الدقيقة 72 بعد عرقلته، وختم ساديو ماني قبل النهاية بدقيقتين تقريباً. المباراة إعادة لنهائي هونغ كونغ في أغسطس 2025 الذي خسره النصر بركلات الترجيح (2-2 ثم 3-5). بحسب عرب نيوز هذا أول لقب محلي للنصر منذ وصول رونالدو أواخر 2022، وصار رونالدو (41 عاماً) على بعد ثمانية أهداف من الهدف الألف في مسيرته بحسب الجزيرة.", "url": "https://www.aljazeera.com/sports/2026/12/23/cristiano-ronaldo-goal-helps-al-nassr-beat-al-ahli-to-win-saudi-super-cup", "via": "الجزيرة الإنجليزية، وعرب نيوز", "n": 1}, {"section": "📰 الصفحة الأولى", "title": "مئة عام على «في الشعر الجاهلي»: كتاب جديد يرى أن معركة طه حسين كانت على المنهج لا على الشك", "verify": "مؤكد من المصدر", "description": "في «كتاب المحنة: معركة الشعر الجاهلي وأهل الكهف» (دار ديوان، القاهرة) يقرأ الناقد المصري ممدوح فرّاج النّابي أزمة كتاب طه حسين الصادر عام 1926. فكرته الأساسية أن الشك في صحة الشعر الجاهلي لم يكن جديداً، فقد سبق إليه نقاد قدماء، وأن الجديد كان تطبيق منهج نقدي صارم على التراث، تعلّمه طه حسين في الجامعة المصرية على مستشرقين مثل نالينو وسانتيلانا. يتتبع الكتاب كيف بدأت القضية محاضرات جامعية، ثم انتقلت إلى صحيفة «السياسة» الأسبوعية، ثم تحولت إلى هجوم على شخصه ودينه. و«أهل الكهف» في العنوان استعارة للمجتمع الذي يقدّس ما ورث ويرفض مراجعته. الكتاب في خمسة فصول، آخرها «طه حسين والمنهج».", "url": "https://aawsat.com/%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%88%D9%81%D9%86%D9%88%D9%86/%D9%83%D8%AA%D8%A8/5356154-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1-%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D9%84%D9%8A-%D9%8A%D9%88%D8%A7%D8%AC%D9%87-%D8%A3%D9%87%D9%84-%D8%A7%D9%84%D9%83%D9%87%D9%81", "via": "عمر شهريار، الشرق الأوسط", "n": 2}, {"section": "📰 الصفحة الأولى", "title": "«كحلاء قصر هشام»: تمثال أموي بالحجم الطبيعي يرسم الجمال بمفردات الشعر العربي", "verify": "مؤكد من المصدر", "description": "يقرأ محمود الزيباوي تمثالاً لامرأة واقفة طوله نحو متر ونصف، عُثر عليه مكسّراً في قصر هشام شمال أريحا وأعيد تجميعه، ومحفوظ في متحف روكفلر بالقدس. بقيت على طيّات إزاره آثار لون وردي باهت، وحول عينيه وحاجبيه أثر صبغ أسود هو سبب تسميته «الكحلاء». الرأس أكبر من نسبة الجسد كما في نحت تدمر، والشعر خصل متراكبة مع ضفيرتين على الطريقة الساسانية. حجة الكاتب أن البدانة المتماسكة والحاجب الهلالي والعين الواسعة الكحيلة هي مفردات الغزل عند عمر بن أبي ربيعة وجميل بثينة وعنترة، فالتمثال يجسّد بالحجر ما وصفه الشعراء بالكلمة.", "url": "https://aawsat.com/%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%88%D9%81%D9%86%D9%88%D9%86/5355882-%D9%83%D9%8E%D8%AD%D9%92%D9%84%D8%A7%D8%A1%D9%8F-%D9%82%D8%B5%D8%B1-%D9%87%D8%B4%D8%A7%D9%85", "via": "الشرق الأوسط", "n": 3}, {"section": "🧩 الوكلاء والبوتات", "title": "بوريس تشيرني، قائد فريق Claude Code: صار بناء البرنامج أسرع من التخطيط له، فتوقفنا عن خرائط الطريق الطويلة", "description": "في مقال تداوله Hacker News بأكثر من 780 نقطة، يقول تشيرني إن Claude كان يكتب نسبة لا تتجاوز آحاداً قليلة في المئة من الشفرة المدمجة في أنثروبيك عند إطلاق Claude Code في فبراير 2025، ثم تجاوز 80% بعد خمسة عشر شهراً، وهو الآن قريب من الكل. خرائط الطريق في فريقه انكمشت من 4–6 أشهر إلى شهر، ثم تُركت. الممارسات العملية التي يذكرها: عامل كل عطل كحالة اختبار تؤتمت حتى لا يعود، وأزل عنق الزجاجة التالي (المراجعة، الأذونات، الدمج) واحداً بعد آخر، واتفقوا على الهدف لا على الخطة التفصيلية. والقيود صريحة: التنسيق مع الفرق والإجراءات هو ما يبطئ الآن، والنماذج ما زالت تخطئ أخطاء جسيمة؛ فعطل في مارس جعل Claude كثير النسيان أسبوعين، واجتاز كل الفحوص البشرية والآلية، وعند إعادة تشغيله فات Opus 4.6 ولم يلتقطه إلا Opus 4.7 بعد عشرة أسابيع. والدرس لمن يبني بوتات وروتينات: أكثر العمل الباقي هو صياغة ما تريد وكيف تتحقق منه.", "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html", "n": 4}, {"section": "📚 تعلّم", "title": "«الزن في فن الرماية»: لماذا يفشل الرامي الذي يريد الهدف أكثر من اللازم؟", "description": "تعود ماريا بوبوفا إلى كتاب الفيلسوف الألماني أويغن هيريغل، الذي درّس في اليابان في عشرينيات القرن الماضي وتعلّم الرماية اليابانية على يد معلّم سنوات، ثم كتب تجربته بعد نحو عشرين عاماً. الفكرة أن الإصابة لا تأتي من القوة ولا من إتقان الحركة وحدهما، بل من إرخاء التوتر والانتباه للنَّفَس، وأن التشبث بالنتيجة يعطّلها. من وصايا المعلّم: «ركّز كلياً على تنفّسك كأن لا شيء آخر عليك فعله»، و«لن تنطلق الرمية سلسة إلا حين تفاجئ الرامي نفسه». الفائدة العملية لمن يدرّس أو يكتب أو يحلّ مسألة: التدريب الطويل يجعل المهارة تلقائية، ثم يأتي الأداء الجيد حين يكفّ صاحبه عن مراقبة نفسه أثناءه.", "url": "https://www.themarginalian.org/2026/12/22/zen-archery/", "via": "The Marginalian", "n": 5}, {"section": "💡 فكرة معرفية", "kind": "knowledge", "domain": "الفلسفة ونظرية القرار", "title": "هل الخطر احتمال؟ دنكن بريتشارد يميّز بين «مستوى» الخطر و«عمقه»", "description": "التعريف الشائع للخطر أنه احتمال وقوع الضرر: رمي أصابع الديناميت في الهواء خطِر لأن الانفجار مرجّح، ورمي البرتقال آمن. يرى دنكن بريتشارد، أستاذ الفلسفة في جامعة كاليفورنيا في إرفاين، أن هذا التعريف ينهار أمام مثال أليكس هونولد الذي تسلّق جدار إل كابيتان دون حبال. لو كان الخطر هو الاحتمال، فإما أن موت هونولد كان مرجّحاً، وهذا لا يتفق مع مهارته وسجله، وإما أن التسلق لم يكن خطِراً، وهذا عبث. البديل الذي يقترحه هو «الهشاشة»: مستوى الخطر يحدده مدى سهولة وقوع الحادث، أي هل يكفي تغيّر صغير في الظروف ليقع؟ في التسلق الحر تكفي زلّة واحدة، ولا تزيل المهارة هذه الهشاشة لأنها صفة في النشاط نفسه. ثم يضيف مفهوماً ثانياً هو «العمق»، أي احتمال الضرر لشخص بعينه، وهذا ما تخفضه المهارة والإعداد. فتسلق هونولد عالي المستوى منخفض العمق، أما الهاوي فكلاهما عنده مرتفع، ولهذا تكون محاولته حماقة. وتنفع هذه التفرقة في قرارات الحياة الكبيرة كالهجرة وتغيير المهنة: الخطر الذي لا تهوّر فيه هو الذي تبقى هشاشته عالية لأنه من طبيعة الأمر، لكن صاحبه يخفض عمقه بالإعداد، ويطلب به شيئاً ذا قيمة. ويسمي بريتشارد هذا النوع «مخاطر الأصالة» (authenticity risks). أما ترك الوظيفة فجأة لكتابة رواية دون أي إعداد فليس منها.", "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk", "via": "Aeon، 24 ديسمبر 2026", "n": 6}, {"section": "🕌 دين وتراث", "title": "ابن المبارك: «بيننا وبين القوم القوائم»، ومثاله العملي في نقد خبر عن البر بالوالدين", "description": "في مقدمة صحيح مسلم، بعد قول عبد الله بن المبارك المشهور «الإسناد من الدين، ولولا الإسناد لقال من شاء ما شاء»، تأتي جملته الأقل شهرة: «بيننا وبين القوم القوائم، يعني الإسناد»، أي أن الحديث كالدابة لا يقوم بلا قوائم. ثم يروي مسلم مثالاً عملياً: سأله إبراهيم الطالقاني عن حديث «إن من البر بعد البر أن تصلي لأبويك مع صلاتك وتصوم لهما مع صومك». فسأل ابن المبارك: عمّن؟ قال: عن شهاب بن خراش. قال: ثقة، عمّن؟ قال: عن الحجاج بن دينار. قال: ثقة، عمّن؟ قال: قال رسول الله ﷺ. فقال: «إن بين الحجاج بن دينار وبين النبي ﷺ مفاوز تنقطع فيها أعناق المطي»، أي أن في السند سقطاً طويلاً لا يُقبل معه الخبر. ثم أضاف: «ولكن ليس في الصدقة اختلاف». فرد الإسناد لم يمنعه من بيان أن أصل البر بالوالدين بالصدقة عنهما ثابت من طريق آخر. وهذا هو المنهج: تُفحص حلقات السند واحدة واحدة، ثم يُفصل بين ضعف الخبر وبين صحة المعنى إذا ثبت بدليل غيره.", "url": "https://app.turath.io/book/1727?page=28", "via": "صحيح مسلم، المقدمة، ت عبد الباقي", "n": 7}, {"section": "📜 ثقافة وأدب", "kind": "poem", "poet": "الشنفرى", "title": "الشنفرى في «لامية العرب»: في الأرض متّسع للكريم", "verses": [["وفي الأرض منأى للكريم عن الأذى", "وفيها لمن خاف القلى متحول"], ["لعمرك ما في الأرض ضيق على امرئ", "سرى راغبا أو راهبا وهو يعقل"]], "description": "من مطلع اللامية التي يودّع فيها الشاعر الصعلوك قومه: «أقيموا بني أمي صدور مطيكم». المنأى: المكان البعيد، والقلى: البغض، والمتحوَّل: المكان الذي يُتحوَّل إليه، ويُروى «متعزَّل». ينقل ابن هشام في «تخليص الشواهد» أن أهل الأدب كانوا يقولون إن أولى ما يُروَّض به الأبناء لامية العرب أو السبع الطوال، لأنها تفتق الألسن بالفصاحة وتهذّب الأخلاق. ويسمّيها البكري في «سمط اللآلي» القصيدة «المنسوبة إلى الشنفرى»، وهذه إشارة إلى خلاف قديم في نسبتها.", "url": "https://app.turath.io/book/17916?page=246", "via": "ابن هشام، تخليص الشواهد", "n": 8}, {"section": "🗂️ من مكتبتك", "libDate": "17 أبريل 2026", "title": "«عبر منظار اللغة» لغاي دويتشر: اللغات تختلف فيما تُلزمك بقوله، لا فيما تسمح لك به", "description": "من حفظك في أبريل. ينطلق دويتشر (2010) من عبارة ياكوبسون: «تختلف اللغات أساساً فيما يجب أن تنقله، لا فيما يمكن أن تنقله». ويرفض الصيغة القوية لفرضية سابير-وورف، أي أن غياب الكلمة يمنع الفهم، إذ لا دليل مقنعاً عليها. لكنه يرى أن ما تفرضه اللغة على المتكلم يصنع عادات ذهنية. مثاله الأشهر لغة غوغو يميذير في شمال كوينزلاند في أستراليا: ليس فيها «يمين» و«يسار»، فكل شيء يوصف بالجهات الأصلية حتى داخل البيت. ويتقن أطفالها هذا النظام بين السابعة والثامنة، ويحتفظ متكلموها بإحساس دائم بالشمال لا يعرفون كيف يفسرونه.", "url": "https://www.theparisreview.org/blog/2010/11/09/guy-deutscher-on-%E2%80%98through-the-language-glass%E2%80%99/", "via": "مقابلة The Paris Review مع المؤلف", "n": 9}, {"section": "🗂️ من مكتبتك", "libDate": "3 سبتمبر 2026", "title": "«فن الرياضيات: وقت القهوة في ممفيس» لبيلا بولوباش: 157 مسألة على طاولة القهوة", "description": "من حفظك في سبتمبر. جمع عالم التوافقيات المجري البريطاني بيلا بولوباش في هذا الكتاب (مطبعة جامعة كامبريدج، 2006) مسائل كان يطرحها على طلاب الدراسات العليا في جلسات القهوة بمكتبه في جامعة ممفيس. قسّمه ثلاثة أقسام: المسائل، ثم تلميحات قصيرة، ثم حلول مفصلة. من مسائله «الأسد والمسيحي»: أسد ورجل بالسرعة نفسها في حلبة دائرية مغلقة، فهل يستطيع الأسد دائماً أن يمسك بالرجل؟ ومنها: ما أكبر مساحة لمثلث داخل مربع وحدة، وما أصغر مساحة لمثلث يحوي المربع؟ وله جزء ثانٍ بعنوان «Take Two». وهو مادة جيدة لتمارين مفتوحة في مقرراتك.", "url": "https://plus.maths.org/art-mathematics", "via": "مراجعة Plus Magazine", "n": 10}, {"section": "🔥 الرائج في مصادرك", "title": "«Shellvetica»: نظام شبيه بيونكس يعمل داخل ملف خط (أكثر من 1100 نقطة على Hacker News)", "description": "تثبّت الخط وتختاره في محرر نصوص، ثم تكتب «$» وأمراً تنهيه بمسافة وشرطة مائلة عكسية، فيتحوّل النص أمامك إلى نتيجة الأمر. فيه أوامر مثل cut وgrep ومحرر الأسطر ed وصلاحيات ملفات على طريقة يونكس. كل ذلك يجري بقواعد «تشكيل» الحروف في خطوط TrueType، وهي القواعد نفسها التي تختار شكل الحرف العربي بحسب موضعه في الكلمة.", "url": "https://eieio.games/shellvetica/", "n": 11}], "notes": {}}</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const plain=t=>String(t??'').replace(/[ً-ٰٟۖ-ۭـ]/g,'');
+let B=null,DB=null;const FB={};
+const fid=x=>`${B.date}_${x.n}`;
+function poem(x){
+  const v=Array.isArray(x.verses)?x.verses:String(x.description||'').split(/\s*[\/\n]\s*/).filter(Boolean).map(l=>[l]);
+  return `<div class="poem">${v.map(b=>Array.isArray(b)&&b.length>1?`<div class="bayt"><span class="s">${esc(plain(b[0]))}</span><span class="sep" aria-hidden="true">✦</span><span class="a">${esc(plain(b[1]))}</span></div>`:`<span class="line">${esc(plain(Array.isArray(b)?b[0]:b))}</span>`).join('')}</div>${x.poet?`<div class="poet" data-poet="${esc(x.poet)}">${esc(x.poet)}</div>`:''}`;
+}
+function item(x){
+  const u=safeUrl(x.url);
+  const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title);
+  const vf=x.verify?`<span class="chip${/قيد/.test(x.verify)?' pend':''}">${esc(x.verify)}</span>`:'';
+  let body='';
+  if(x.kind==='poem')body=poem(x);
+  else if(x.kind==='knowledge')body=`<div class="know">${x.domain?`<div class="dom">${esc(x.domain)}</div>`:''}<p>${esc(x.description)}</p></div>`;
+  else{ if(x.quote)body+=`<blockquote>${esc(x.quote)}${x.author?` — ${esc(x.author)}`:''}</blockquote>`; if(x.description)body+=`<p>${esc(x.description)}</p>`; }
+  if(x.comment)body+=`<div class="comment">${esc(x.comment)}</div>`;
+  const dt=x.libDate?`<span class="date">${esc(x.libDate)}</span>`:'';
+  const acts=`<div class="acts" data-n="${esc(x.n)}">${dt}<button data-c="1">نسخ</button><button data-b="1" aria-pressed="false" hidden>إلى العقل الثاني</button><button data-v="1" aria-pressed="false" aria-label="أعجبني" hidden>👍</button><button data-v="-1" aria-pressed="false" aria-label="لم يعجبني" hidden>👎</button></div>`;
+  return `<article class="it"><div class="n">${esc(x.n)}</div><div><h3>${t}${vf}</h3>${body}${u?`<div class="src">${esc(host(u))}${x.via?` · عبر ${esc(x.via)}`:''}</div>`:''}${acts}</div></article>`;
+}
+function paint(){
+  for(const el of document.querySelectorAll('.acts')){
+    const f=FB[`${B.date}_${el.dataset.n}`]||{};
+    el.querySelector('[data-v="1"]').setAttribute('aria-pressed',f.vote===1);
+    el.querySelector('[data-v="-1"]').setAttribute('aria-pressed',f.vote===-1);
+    const b=el.querySelector('[data-b]');b.setAttribute('aria-pressed',!!f.brain);b.textContent=f.brain?'في العقل الثاني ✓':'إلى العقل الثاني';
+  }
+}
+const busy={};
+async function act(n,kind,val){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x||!DB)return;
+  const id=fid(x);if(busy[id])return;busy[id]=1;
+  const prev=FB[id]||{};const next={date:B.date,n:x.n,section:x.section,title:x.title,url:x.url||'',vote:prev.vote||0,brain:!!prev.brain};
+  if(kind==='v')next.vote=prev.vote===val?0:val;else next.brain=!prev.brain;
+  next.updatedAt=new Date().toISOString();FB[id]=next;paint();
+  try{await DB.collection('feedback').doc(id).set(next)}catch(e){FB[id]=prev;paint()}
+  busy[id]=0;
+}
+async function copy(btn,n){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x)return;
+  try{await navigator.clipboard.writeText([x.title,x.description||'',x.url||''].filter(Boolean).join('\n'));btn.textContent='نُسخ ✓'}catch(e){btn.textContent='تعذّر النسخ'}
+  setTimeout(()=>btn.textContent='نسخ',1600);
+}
+async function initDb(){
+  try{DB=await claude.use('db')}catch(e){DB=null}
+  if(!DB||!B)return;
+  try{const q=await DB.collection('feedback').where('date','==',B.date).get();for(const d of q.docs)FB[d.id]=Object.assign({},d.data())}catch(e){return}
+  for(const b of document.querySelectorAll('.acts [hidden]'))b.hidden=false;
+  paint();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.acts button');if(!b)return;const n=b.closest('.acts').dataset.n;if(b.dataset.c)copy(b,n);else if(b.dataset.v)act(n,'v',Number(b.dataset.v));else act(n,'b')});
+function render(b){
+  B=b;
+  document.getElementById('date').textContent=b.displayDate||b.date||'';
+  const items=Array.isArray(b.items)?b.items:[];
+  document.getElementById('meta').textContent=items.length?`${items.length} مادة`+(b.generatedAt?` · أُعدّ ${b.generatedAt}`:''):'';
+  const order=[],groups={};
+  for(const x of items){const s=x.section||'أخرى';if(!groups[s]){groups[s]=[];order.push(s)}groups[s].push(x)}
+  const notes=b.notes||{};
+  const ed=Array.isArray(b.editorNote)&&b.editorNote.length?`<div class="editor"><b>ملاحظة المحرر</b><ul>${b.editorNote.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';
+  document.getElementById('main').innerHTML=ed+(order.length?order.map((s,i)=>`<section class="sec" id="s${i}"><h2>${esc(s)}</h2>${notes[s]?`<p class="note">${esc(notes[s])}</p>`:''}${groups[s].map(item).join('')}</section>`).join(''):(ed?'':'<div class="empty">لا يوجد عدد منشور بعد.</div>'));
+  document.getElementById('toc').innerHTML=order.map((s,i)=>`<li><a href="#s${i}">${esc(s)}</a></li>`).join('');
+}
+const root=document.documentElement,dk=document.getElementById('rtb-dark');
+const setTheme=t=>{if(t)root.dataset.theme=t;const on=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;dk.setAttribute('aria-pressed',on);dk.textContent=on?'الوضع النهاري':'الوضع الليلي'};
+let th=null;try{th=localStorage.getItem('nashra-theme')}catch(e){}
+setTheme(th);
+dk.addEventListener('click',()=>{const on=dk.getAttribute('aria-pressed')==='true';const t=on?'light':'dark';setTheme(t);try{localStorage.setItem('nashra-theme',t)}catch(e){}});
+const FS=[0.88,1,1.12,1.25,1.4,1.6];let fi=1;
+try{const v=Number(localStorage.getItem('nashra-fs'));if(FS.includes(v))fi=FS.indexOf(v)}catch(e){}
+const applyFs=()=>{root.style.setProperty('--k',FS[fi]);document.getElementById('fsDown').disabled=fi===0;document.getElementById('fsUp').disabled=fi===FS.length-1;try{localStorage.setItem('nashra-fs',String(FS[fi]))}catch(e){}};
+document.getElementById('fsUp').addEventListener('click',()=>{if(fi<FS.length-1){fi++;applyFs()}});
+document.getElementById('fsDown').addEventListener('click',()=>{if(fi>0){fi--;applyFs()}});
+applyFs();
+const fail=()=>{const st=document.getElementById('status');if(st)st.textContent='تعذّر تحميل العدد، أعد فتح الصفحة.'};
+const timer=setTimeout(fail,10000);
+Promise.resolve().then(()=>JSON.parse(document.getElementById('edition').textContent)).then(b=>{clearTimeout(timer);render(b);initDb()}).catch(()=>{clearTimeout(timer);fail()});
+}
+</script>
+</body>
+</html>
