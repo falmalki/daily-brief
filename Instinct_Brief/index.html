@@ -27,7 +27,7 @@ bdi[dir="ltr"],.source-date{display:inline-block;max-width:100%;overflow-wrap:an
 .match-credit{display:block}
 a.src:hover{background:#eef4fb}
 footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:13px;color:#6b6252;text-align:center}
-.acts{margin-top:8px;display:flex;gap:6px}
+.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
 .act{font-family:inherit;font-size:12.5px;border:1px solid #c9b995;background:#faf7f0;color:#5d3f14;border-radius:12px;padding:1px 10px;cursor:pointer}
 .act:hover{background:#f0e8d8}
 .act.done{background:#d9f2df;color:#1c5e2b;border-color:#9ed3ab}
@@ -36,6 +36,7 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
 .fontctl button{font-family:inherit;font-size:13px;border:1px solid #b7a67f;background:#fff;color:#5d3f14;border-radius:14px;padding:2px 12px;margin:0 2px;cursor:pointer}
 .fontctl button.on{background:#7a4b1e;color:#fff;border-color:#7a4b1e}
 @media (max-width:480px){h1{font-size:25px}}
+blockquote.verse{margin:8px 0;padding:4px 12px 4px 0;border-inline-start:3px solid #9a7140;color:#333;line-height:2.05}.verse-line{display:block}.verse-line+.verse-line{margin-top:.25em}.verse-credit{color:#6b6252;font-size:.9em;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -43,7 +44,7 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
   <header>
     <h1>ما يستحق أن أعرفه اليوم</h1>
     <div class="meta">الخميس 24 ديسمبر 2026</div>
-    <div class="count">6 مواد</div>
+    <div class="count">29 مادة</div>
     <div class="fontctl">حجم الخط:
       <button type="button" data-s="16">صغير</button>
       <button type="button" data-s="18" class="on">متوسط</button>
@@ -93,13 +94,13 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
     </article>
   </section>
   <section>
-    <h2>✎ مقالات عربية</h2>
+    <h2>☆ فكرة اليوم</h2>
     <article class="card">
       <div class="num">4</div>
       <div class="body">
-        <h3>هل يخفض الاسترداد النقدي السعر فعلاً؟</h3>
-        <p>ينبّه محمد الأحيدب إلى أن وعد استرداد جزء من قيمة الشراء لا يكفي لمعرفة إن كان العرض أوفر: قد يبدأ من سعر أعلى من السعر المعتاد للسلعة، أو يستثني السلعة التي تريدها. والخلاصة: قارن السعر الذي ستدفعه فعلاً بعد الاسترداد، لا قيمة الاسترداد المعلنة وحدها. (الرياض عبر جريدة الجرائد في إيلاف، محمد الأحيدب، 23 ديسمبر)</p>
-        <a class="src" dir="ltr" href="https://elaph.com/Web/NewsPapers/2026/12/1613506.html">https://elaph.com/Web/NewsPapers/2026/12/1613506.html</a>
+        <h3>المهام التي ننجزها والقرارات التي نؤجلها</h3>
+        <p>يرتّب سيث غودين ما يشغلنا في ثلاث درجات: القرار، ثم المهمة، ثم القلق. ومن هذه الفكرة يمكن أن نجرّب سؤالاً: هل لديّ فعلاً مهمة يجب إنجازها، أم قرار ينبغي اتخاذه؟ (مدونة سيث غودين، سيث غودين، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://seths.blog/2026/12/moving-up-the-hierarchy/">https://seths.blog/2026/12/moving-up-the-hierarchy/</a>
         <div class="acts">
           <button type="button" class="act" data-act="copy" data-n="4">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="4">مشاركة</button>
@@ -107,12 +108,15 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
         </div>
       </div>
     </article>
+  </section>
+  <section>
+    <h2>◇ الثقافة</h2>
     <article class="card">
       <div class="num">5</div>
       <div class="body">
-        <h3>ما الذي يجعل المنطقة اللوجستية أكثر من موقع على الخريطة؟</h3>
-        <p>يرى بكر الهبوب أن قيمة المناطق اللوجستية السعودية تظهر حين تتكامل خدماتها: سرعة الترخيص والتخليص الجمركي، وإمكان إدخال المكوّنات ومعالجتها ثم إعادة تصديرها. ويقترح ربط مراكز التوزيع بالمقرّات الإقليمية، بحيث تجتمع عمليات الشحن مع فرق الإدارة والتمويل. (الاقتصادية، بكر الهبوب، 23 ديسمبر)</p>
-        <a class="src" dir="ltr" href="https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046">https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046</a>
+        <h3>دفاتر هوثورن: ماذا يحدث قبل أن تولد القصة؟</h3>
+        <p>يقرأ روبرت ليفين دفاتر ناثانيال هوثورن باعتبارها مكاناً لتجريب الأفكار: مشهد يلمحه الكاتب أو فرضية يلقيها في سطر. ومع أن معظم هذه الشذرات لم يتحوّل إلى قصص، يرى ليفين أنها تستحق القراءة مستقلةً؛ وأول ما قرأه الجمهور منها مرّ عبر تحرير زوجته صوفيا. (ليترري هب، روبرت س. ليفين، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process/">https://lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process/</a>
         <div class="acts">
           <button type="button" class="act" data-act="copy" data-n="5">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="5">مشاركة</button>
@@ -120,15 +124,12 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
         </div>
       </div>
     </article>
-  </section>
-  <section>
-    <h2>❀ التقويم الزراعي</h2>
     <article class="card">
       <div class="num">6</div>
       <div class="body">
-        <h3>اليوم الخامس من المرزم والسابع والأربعون من الربيع</h3>
-        <p>في نموذج التقويم الزراعي المحلي، الذي يتّبع دورة من 364 يوماً، نحن في اليوم الـ47 من الربيع البالغ 122 يوماً، والخامس من المرزم البالغ 12 يوماً. ويوافق ذلك أول «الرزوم»، وهي الأيام الأربعة الوسطى من المرزم في تقسيم سعيد الغفيري. (حساب التقويم الزراعي ليوم 24 ديسمبر؛ مدة المرزم وتقسيمه: سعيد الغفيري، تقرير 17 ديسمبر)</p>
-        <a class="src" dir="ltr" href="https://files.instinct.com/61nqaxb82vb5">https://files.instinct.com/61nqaxb82vb5</a>
+        <h3>روايات عربية عن الفقد ورعاية الحياة</h3>
+        <p>في حصيلة قراءات كتّاب «حبر»، يجد القارئ مدخلين مختلفين إلى الفقد: «البستانيون» تضع العناية بالنبات والحياة اليومية في صلب الحكاية، فيما نرى في «طرق متنوعة لقتل النمل» بيتاً يصعب على طفل في الصف الثالث أن يفهم منطقه. الاختيارات لا تقتصر على ما صدر هذا العام. (حبر، كتّاب حبر، 22 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.7iber.com/ماذا-قرأنا-من-الأدب-في-2026؟/">https://www.7iber.com/ماذا-قرأنا-من-الأدب-في-2026؟/</a>
         <div class="acts">
           <button type="button" class="act" data-act="copy" data-n="6">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="6">مشاركة</button>
@@ -136,11 +137,331 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
         </div>
       </div>
     </article>
+    <article class="card">
+      <div class="num">7</div>
+      <div class="body">
+        <h3>المحاضر الضيف يترك مسألةً لا مجرد عرض</h3>
+        <p>تقترح مانجاري شارما أن تنتهي محاضرة الضيف بسؤال عملي: ما المشكلة المهنية التي يستطيع طلابنا العمل عليها؟ يمكن أن يصير الجواب تكليفاً أو محاكاة، ثم يشارك المدرّس الضيفَ خلاصةَ ما تعلّمه الطلاب أو أسئلتهم، ليعلّق عليها أو يقترح مسألة أخرى. (تايمز هاير إديوكيشن، مانجاري شارما، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.timeshighereducation.com/campus/guest-lecture-should-be-start-industry-partnership-not-end">https://www.timeshighereducation.com/campus/guest-lecture-should-be-start-industry-partnership-not-end</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="7">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="7">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="7">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">8</div>
+      <div class="body">
+        <h3>لماذا يحتاج كل تخصّص إلى طريقته في تدريب المدرّسين؟</h3>
+        <p>في مقال عن تجربة كلية الأعمال في جامعة الأخوين بالمغرب، يقترح لاكشمي غويل وياسين بنرقية، وهما من فريق الكلية، أن يقود تدريب الذكاء الاصطناعي أستاذ من التخصّص نفسه. يبدأ مدرّس التمويل مثلاً بهدف تعلّم مثل تفسير البيانات وتقدير المخاطر، بدلاً من تلقّي وصفة عامة لكتابة الأوامر لا تقول له كيف يختبر فهم طلابه. (تايمز هاير إديوكيشن، لاكشمي غويل وياسين بنرقية، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.timeshighereducation.com/campus/subjectbased-champions-could-be-bridge-between-ai-and-learning">https://www.timeshighereducation.com/campus/subjectbased-champions-could-be-bridge-between-ai-and-learning</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="8">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="8">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="8">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">9</div>
+      <div class="body">
+        <h3>ماذا لو تعلّم طلاب الرياضيات البحث داخل مختبر؟</h3>
+        <p>يقترح كيفن بازارد في إمبريال كوليدج أن يعمل طلاب الدكتوراه وباحثو ما بعد الدكتوراه في فريق يتبادل فيه الأعضاء التدريس، ويتدرّبون على شرح البراهين لزملائهم. هدفه المعلن إعداد باحثين يفهمون الرياضيات، لا قياس نجاح المختبر بعدد البراهين التي تنتجها أدوات الذكاء الاصطناعي. (كيفن بازارد، عبر <bdi dir="ltr">Hacker News</bdi>، 22 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/">https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="9">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="9">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="9">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>◎ المعرفة والعلوم</h2>
+    <article class="card">
+      <div class="num">10</div>
+      <div class="body">
+        <h3>لغز الأعداد العشرة: أيّ مجموع اختفى؟</h3>
+        <p>عشرة أشخاص حول طاولة، وبين كل اثنين متجاورين ورقة تحمل عدداً مختلفاً من 1 إلى 10. يجمع كلّ شخص العددين على جانبيه، فتظهر عشرة مجاميع مختلفة. وبين أصغر مجموع وأكبره أحد عشر عدداً متتالياً إذا حسبنا الطرفين، لكن واحداً منها لا يظهر. ما العدد المفقود؟ (الغارديان، أليكس بيلوس، 21 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.theguardian.com/science/2026/dec/21/can-you-solve-it-a-right-box-of-crackers">https://www.theguardian.com/science/2026/dec/21/can-you-solve-it-a-right-box-of-crackers</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="10">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="10">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="10">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">11</div>
+      <div class="body">
+        <h3>كيف يساعد توجيه الضوء إلى الرقاقة من زوايا أوسع على رسم تفاصيل أدق؟</h3>
+        <p>تولّد آلة <bdi dir="ltr">ASML</bdi> ضوءاً فوق بنفسجي شديد القِصر باستخدام قطرات من القصدير؛ ولأن الهواء والزجاج يمتصّان هذا الضوء، ينتقل في فراغ وتوجّهه مرايا خاصّة. ويشرح إريك سوليفان كيف يساعد تركيز هذا الضوء على الرقاقة من زوايا أوسع في رسم تفاصيل أدق. (ساينتفك أميركان، إريك سوليفان، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.scientificamerican.com/article/asml-400-million-machine-prints-the-worlds-smallest-circuits/">https://www.scientificamerican.com/article/asml-400-million-machine-prints-the-worlds-smallest-circuits/</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="11">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="11">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="11">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">12</div>
+      <div class="body">
+        <h3>هل تكشف استجابة الجلد ما يفوت النبض أثناء التخدير؟</h3>
+        <p>في بحث استعرضه جيك كوري، التقطت قياسات التوصيل الكهربائي للجلد استجابات لبعض المنبّهات أثناء الجراحة لم يرصدها النبض دائماً. هذا يجعلها إشارة تستحق الدراسة، ولا يثبت أن استخدامها لضبط التخدير يحسّن نتيجة المريض. (نوتيلوس، جيك كوري، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://nautil.us/can-monitoring-sweating-help-fine-tune-anesthesia-1287880/">https://nautil.us/can-monitoring-sweating-help-fine-tune-anesthesia-1287880/</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="12">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="12">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="12">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">13</div>
+      <div class="body">
+        <h3>كيف وصل حاسوب بي بي سي إلى الفصول الدراسية؟</h3>
+        <p>في مقابلة حديثة عن بدايات الحوسبة التعليمية في بريطانيا، يستعيد أحد مسؤولي «أكورن» كيف مهّد برنامج بي بي سي التلفزيوني للتعريف بالحاسوب، ثم بقي سؤال أصعب: ماذا يستطيع المعلّم أو الطالب فعله بالجهاز فعلاً؟ (ذا ريجستر، ريتشارد سبيد، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224">https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="13">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="13">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="13">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">14</div>
+      <div class="body">
+        <h3>كيف تُنقل الثانية من المختبر إلى الأجهزة؟</h3>
+        <p>يزور ريتشارد سبيد المختبر الفيزيائي الوطني البريطاني، الذي صنع ساعة سيزيوم دقيقة عام 1955. واليوم يصون المختبر مرجعاً للتوقيت ويبحث كيف يوزّعه بطرق لا تعتمد كلّها على الإشارة نفسها، بحيث لا يتوقّف التوقيت الدقيق عند تعطل أحد المسارات. (ذا ريجستر، ريتشارد سبيد، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.theregister.com/offbeat/2026/12/23/a-visit-to-the-hidden-london-lab-that-built-the-worlds-first-accurate-cesium-clock-and-weighed-the-concorde/5317382">https://www.theregister.com/offbeat/2026/12/23/a-visit-to-the-hidden-london-lab-that-built-the-worlds-first-accurate-cesium-clock-and-weighed-the-concorde/5317382</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="14">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="14">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="14">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">15</div>
+      <div class="body">
+        <h3>ماذا يبقى لمواقع الويب بعد إيقاف واجهة بحث غوغل القديمة؟</h3>
+        <p>تقول وثائق غوغل إن مستخدمي واجهة البحث المخصّص الحالية أمامهم حتى 1 يناير 2027 للانتقال. ومن الخيارات التجريبية التي عرضها مطوّر على <bdi dir="ltr">Hacker News</bdi> خدمة <bdi dir="ltr">PriEco</bdi>: البحث في فهرسها أو تقييده بمواقع محدّدة، مع حصة مجانية يذكرها صاحب المشروع. (<bdi dir="ltr">JojoYou</bdi>، عبر <bdi dir="ltr">Hacker News</bdi>، 24 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://news.ycombinator.com/item?id=51030045">https://news.ycombinator.com/item?id=51030045</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="15">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="15">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="15">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">16</div>
+      <div class="body">
+        <h3>ماذا ينجز المساعد عندما ينتقل من الهاتف إلى النظارة؟</h3>
+        <p>في تجربة بون أشوورث، أنشأ المساعدان قوائم للتجهيز للسفر. لكن عند تسجيل الوصول لرحلته، أتمّ مساعد ميتا الإجراء على موقع الشركة في تلك الحالة، بينما عرض جيميني تذكيراً. الفارق الذي رآه كان في الخدمات التي يستطيع كل منهما الوصول إليها. (وايرد، بون أشوورث، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/">https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="16">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="16">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="16">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">17</div>
+      <div class="body">
+        <h3>كيف تعمل «اقتراحات التعديل» في مستند <bdi dir="ltr">Markdown</bdi> مشترك؟</h3>
+        <p>يعرض مطوّر <bdi dir="ltr">Paraph</bdi> محرّراً يستضيفه الفريق على خادمه، ويتيح العمل على النص نفسه مع تعليقات وتعديلات مقترحة. من يُمنح حق الاقتراح يمكنه تقديم صياغة بديلة، ولا يستطيع تغيير النص مباشرة. (<bdi dir="ltr">mr-karan</bdi>، عبر <bdi dir="ltr">Hacker News</bdi>، 22 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://news.ycombinator.com/item?id=51010129">https://news.ycombinator.com/item?id=51010129</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="17">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="17">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="17">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>❧ أدب</h2>
+    <article class="card">
+      <div class="num">18</div>
+      <div class="body">
+        <h3>الإمام الشافعي: دع الأيام تفعل ما تشاء</h3>
+        <blockquote class="verse"><span class="verse-line">دَعِ الأَيّامَ تَفعَلُ ما تَشاءُ، وَطِب نَفساً إِذا حَكَمَ القَضاءُ</span>
+<span class="verse-line">وَلا تَجزَع لِحادِثَةِ اللَيالي، فَما لِحَوادِثِ الدُنيا بَقاءُ</span></blockquote><p class="verse-credit">(الديوان، يُنسب إلى الإمام الشافعي، دون تاريخ نشر)</p>
+        <a class="src" dir="ltr" href="https://www.aldiwan.net/poem24737.html">https://www.aldiwan.net/poem24737.html</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="18">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="18">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="18">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">19</div>
+      <div class="body">
+        <h3>المتنبي: على قدر أهل العزم</h3>
+        <blockquote class="verse"><span class="verse-line">عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ، وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ</span>
+<span class="verse-line">وَتَعظُمُ في عَينِ الصَغيرِ صِغارُها، وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ</span></blockquote><p class="verse-credit">(الديوان، المتنبي، دون تاريخ نشر)</p>
+        <a class="src" dir="ltr" href="https://www.aldiwan.net/poem10524.html">https://www.aldiwan.net/poem10524.html</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="19">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="19">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="19">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">20</div>
+      <div class="body">
+        <h3>أبو القاسم الشابي: سر مع الدهر</h3>
+        <blockquote class="verse"><span class="verse-line">سِرْ مَعَ الدَّهْرِ لا تَصُدَّنَّكَ الأَهوالُ أَو تُفْزِعَنَّكَ الأَحداثُ</span>
+<span class="verse-line">سِرْ مَعَ الدَّهْرِ كيفما شاءتِ الدُّنيا ولا يخدعنَّكَ النَّفَّاثُ</span></blockquote><p class="verse-credit">(الديوان، أبو القاسم الشابي، دون تاريخ نشر)</p>
+        <a class="src" dir="ltr" href="https://www.aldiwan.net/poem38962.html">https://www.aldiwan.net/poem38962.html</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="20">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="20">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="20">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>♪ البودكاست</h2>
+    <article class="card">
+      <div class="num">21</div>
+      <div class="body">
+        <h3><bdi dir="ltr">Getting Things Done</bdi>: كيف ينظّم دان بينك عمله؟</h3>
+        <p>يتحدّث دان بينك مع ديفيد ألن عن مساره وأبحاثه في طبيعة العمل وكيف يستخدم بنفسه نظام «إنجاز المهام». الرابط للمقطع المنشور في الخلاصة؛ المحادثة الكاملة في خدمة البرنامج. (<bdi dir="ltr">Getting Things Done</bdi>، ديفيد ألن ودان بينك، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://gettingthingsdone.libsyn.com/ep-394-dan-pink-in-conversation">https://gettingthingsdone.libsyn.com/ep-394-dan-pink-in-conversation</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="21">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="21">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="21">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">22</div>
+      <div class="body">
+        <h3><bdi dir="ltr">Teaching in Higher Ed</bdi>: كيف تجعل خطوات التعلّم مرئية؟</h3>
+        <p>تراجع بوني ستاخوفياك سنة من التدريس وتربط بين حضور المدرّس، والوقت الذي يتطلّبه تصميم التعلّم، ووضوح خطوات العمل للطلاب. وتتناول في الحلقة إظهار مسار التعلّم في التقييم والتغذية الراجعة. (<bdi dir="ltr">Teaching in Higher Ed</bdi>، بوني ستاخوفياك، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://teachinginhighered.com/podcast/a-year-of-teaching-show-up-do-the-work-and-make-it-visible/">https://teachinginhighered.com/podcast/a-year-of-teaching-show-up-do-the-work-and-make-it-visible/</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="22">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="22">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="22">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">23</div>
+      <div class="body">
+        <h3><bdi dir="ltr">More or Less</bdi>: الرقم القياسي لا يفسّر الحصاد</h3>
+        <p>يتوقّف تيم هارفورد عند ادعاء عن أسوأ حصاد بريطاني؛ ويفكّك أرقام 2026 بالنظر إلى الجو واستخدام الأرض وأساليب الزراعة. يبدأ هذا الجزء قرب الدقيقة 8:29. (بي بي سي راديو 4، تيم هارفورد، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="http://www.bbc.co.uk/programmes/m0035sr7">http://www.bbc.co.uk/programmes/m0035sr7</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="23">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="23">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="23">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>✦ مقترحات</h2>
+    <article class="card">
+      <div class="num">24</div>
+      <div class="body">
+        <h3><bdi dir="ltr">Heptabase</bdi> تجمع حواشي <bdi dir="ltr">PDF</bdi> والملاحظات المكتوبة بالقلم</h3>
+        <p>أضافت <bdi dir="ltr">Heptabase</bdi> الكتابة والرسم مباشرة على ملفات <bdi dir="ltr">PDF</bdi> واللوحات، أو داخل بطاقات الملاحظات واليوميات. من يراجع بحثاً بقلمه يستطيع إبقاء تعليقاته مع المادة التي يقرأها بدلاً من نقلها إلى تطبيق آخر. (حساب <bdi dir="ltr">Heptabase</bdi> على <bdi dir="ltr">X</bdi>، 22 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://x.com/Heptabase/status/2135187898148221281">https://x.com/Heptabase/status/2135187898148221281</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="24">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="24">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="24">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>✎ مقالات عربية</h2>
+    <article class="card">
+      <div class="num">25</div>
+      <div class="body">
+        <h3>هل يخفض الاسترداد النقدي السعر فعلاً؟</h3>
+        <p>ينبّه محمد الأحيدب إلى أن وعد استرداد جزء من قيمة الشراء لا يكفي لمعرفة إن كان العرض أوفر: قد يبدأ من سعر أعلى من السعر المعتاد للسلعة، أو يستثني السلعة التي تريدها. والخلاصة: قارن السعر الذي ستدفعه فعلاً بعد الاسترداد، لا قيمة الاسترداد المعلنة وحدها. (الرياض عبر جريدة الجرائد في إيلاف، محمد الأحيدب، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://elaph.com/Web/NewsPapers/2026/12/1613506.html">https://elaph.com/Web/NewsPapers/2026/12/1613506.html</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="25">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="25">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="25">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">26</div>
+      <div class="body">
+        <h3>ما الذي يجعل المنطقة اللوجستية أكثر من موقع على الخريطة؟</h3>
+        <p>يرى بكر الهبوب أن قيمة المناطق اللوجستية السعودية تظهر حين تتكامل خدماتها: سرعة الترخيص والتخليص الجمركي، وإمكان إدخال المكوّنات ومعالجتها ثم إعادة تصديرها. ويقترح ربط مراكز التوزيع بالمقرّات الإقليمية، بحيث تجتمع عمليات الشحن مع فرق الإدارة والتمويل. (الاقتصادية، بكر الهبوب، 23 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046">https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="26">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="26">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="26">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">27</div>
+      <div class="body">
+        <h3>من يراجع إجابات الذكاء الاصطناعي؟</h3>
+        <p>يكتب مشاري الذايدي عن الأشخاص الذين يدرّبون نماذج الذكاء الاصطناعي ويقيّمون أجوبتها بعيداً عن الأنظار. ويسأل أيضاً عما لا تراه النماذج: جزء من المعرفة غير منشور على الإنترنت، وبعض المنشور ليس متاحاً لها. (الشرق الأوسط، مشاري الذايدي، 24 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://aawsat.com/%D8%A7%D9%84%D8%B1%D8%A3%D9%8A/5356274-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D9%84%D9%83%D9%86%D8%9F">https://aawsat.com/%D8%A7%D9%84%D8%B1%D8%A3%D9%8A/5356274-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D9%84%D9%83%D9%86%D8%9F</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="27">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="27">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="27">حفظ</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="num">28</div>
+      <div class="body">
+        <h3>إذا طلب الجميع نصيحة استثمارية من النماذج نفسها</h3>
+        <p>يحذّر يواخيم كليمنت من احتمال أن يتلقّى مستثمرون كثيرون إجابات متشابهة حتى عند استخدام خدمات مختلفة. وإذا أدّت تلك الإجابات إلى البيع أو الشراء في الاتجاه نفسه، فقد تزيد حركة السوق حدّة؛ هذا احتمال يناقشه الكاتب، لا نتيجة وقعت بالفعل. (الاقتصادية، يواخيم كليمنت، 22 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://www.aleqt.com/الرأي/كيف-يحول-الذكاء-الاصطناعي-المستثمرين-إلى-قطيع-17864">https://www.aleqt.com/الرأي/كيف-يحول-الذكاء-الاصطناعي-المستثمرين-إلى-قطيع-17864</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="28">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="28">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="28">حفظ</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2>❀ التقويم الزراعي</h2>
+    <article class="card">
+      <div class="num">29</div>
+      <div class="body">
+        <h3>اليوم الخامس من المرزم والسابع والأربعون من الربيع</h3>
+        <p>في نموذج التقويم الزراعي المحلي، الذي يتّبع دورة من 364 يوماً، نحن في اليوم الـ47 من الربيع البالغ 122 يوماً، والخامس من المرزم البالغ 12 يوماً. ويوافق ذلك أول «الرزوم»، وهي الأيام الأربعة الوسطى من المرزم في تقسيم سعيد الغفيري. (حساب التقويم الزراعي ليوم 24 ديسمبر؛ مدة المرزم وتقسيمه: سعيد الغفيري، تقرير 17 ديسمبر)</p>
+        <a class="src" dir="ltr" href="https://files.instinct.com/61nqaxb82vb5">https://files.instinct.com/61nqaxb82vb5</a>
+        <div class="acts">
+          <button type="button" class="act" data-act="copy" data-n="29">نسخ</button>
+          <button type="button" class="act" data-act="share" data-n="29">مشاركة</button>
+          <button type="button" class="act" data-act="save" data-n="29">حفظ</button>
+        </div>
+      </div>
+    </article>
   </section>
   <footer>يُحدَّث يومياً · الموجز الصباحي</footer>
 </main>
 <script>
-var ITEMS = [{"n": 1, "title": "كيف يؤثّر حاجز بلا أزهار في إنتاج البذور؟", "body": "في مقال حديث عن دراسة نُشرت في مايو، يشرح دونغبو لي كيف زاد عدد البذور أو وزنها لدى ثلاثة أنواع من النباتات التي يلقّحها النحل، حين وصل حاجز خالٍ من الأزهار بين مجموعتين منها في تجربة ميدانية. ويرجّح أن الحاجز أدّى دور علامة بصرية ترشد النحل من مجموعة إلى أخرى، مع أنه لا يقدّم رحيقاً ولا حبوب لقاح. (ذا كونفرسيشن، دونغبو لي، 23 ديسمبر)", "url": "https://theconversation.com/artificial-hedges-can-help-bees-pollinate-flowers-297210", "urls": ["https://theconversation.com/artificial-hedges-can-help-bees-pollinate-flowers-297210"], "section": "أهم 3"}, {"n": 2, "title": "مساعد تقني يشخّص الخلل ولا يغيّر النظام", "body": "يفحص مساعد لينكدإن الذكي في سلاك حالة بيئة كوبرنيتس الإنتاجية ويتقصّى أسباب الأعطال، بصلاحية قراءة فقط. ويفصل تقرير المساعد بين ما تثبته الأدلة، وما يرجّحه، وما لا يزال مجهولاً؛ أمّا قرار الإصلاح وتنفيذه فيبقيان للمهندسين. (ذا ريجستر، جوآب جاكسون، 23 ديسمبر)", "url": "https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331", "urls": ["https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331"], "section": "أهم 3"}, {"n": 3, "title": "كيف تستعيد وقت البحث عند العودة إلى التدريس؟", "body": "تقترح عبير الفيفي حجز وقت للبحث على امتداد العام بدل تأجيله حتى تنتهي أعمال التدريس والإرشاد. ولئلا يتوقّف العمل بانتظار نتيجة التحكيم، تقترح توزيع الأبحاث على مراحل: مسودّة تُكتب، وورقة قيد المراجعة، وأخرى قُبلت للنشر. وترى أن توزيع الجامعة للعبء التدريسي جزء من الحل. (تايمز هاير إديوكيشن، عبير الفيفي، 23 ديسمبر)", "url": "https://www.timeshighereducation.com/campus/how-reestablish-yourself-academic-after-time-away", "urls": ["https://www.timeshighereducation.com/campus/how-reestablish-yourself-academic-after-time-away"], "section": "أهم 3"}, {"n": 4, "title": "هل يخفض الاسترداد النقدي السعر فعلاً؟", "body": "ينبّه محمد الأحيدب إلى أن وعد استرداد جزء من قيمة الشراء لا يكفي لمعرفة إن كان العرض أوفر: قد يبدأ من سعر أعلى من السعر المعتاد للسلعة، أو يستثني السلعة التي تريدها. والخلاصة: قارن السعر الذي ستدفعه فعلاً بعد الاسترداد، لا قيمة الاسترداد المعلنة وحدها. (الرياض عبر جريدة الجرائد في إيلاف، محمد الأحيدب، 23 ديسمبر)", "url": "https://elaph.com/Web/NewsPapers/2026/12/1613506.html", "urls": ["https://elaph.com/Web/NewsPapers/2026/12/1613506.html"], "section": "مقالات عربية"}, {"n": 5, "title": "ما الذي يجعل المنطقة اللوجستية أكثر من موقع على الخريطة؟", "body": "يرى بكر الهبوب أن قيمة المناطق اللوجستية السعودية تظهر حين تتكامل خدماتها: سرعة الترخيص والتخليص الجمركي، وإمكان إدخال المكوّنات ومعالجتها ثم إعادة تصديرها. ويقترح ربط مراكز التوزيع بالمقرّات الإقليمية، بحيث تجتمع عمليات الشحن مع فرق الإدارة والتمويل. (الاقتصادية، بكر الهبوب، 23 ديسمبر)", "url": "https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046", "urls": ["https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046"], "section": "مقالات عربية"}, {"n": 6, "title": "اليوم الخامس من المرزم والسابع والأربعون من الربيع", "body": "في نموذج التقويم الزراعي المحلي، الذي يتّبع دورة من 364 يوماً، نحن في اليوم الـ47 من الربيع البالغ 122 يوماً، والخامس من المرزم البالغ 12 يوماً. ويوافق ذلك أول «الرزوم»، وهي الأيام الأربعة الوسطى من المرزم في تقسيم سعيد الغفيري. (حساب التقويم الزراعي ليوم 24 ديسمبر؛ مدة المرزم وتقسيمه: سعيد الغفيري، تقرير 17 ديسمبر)", "url": "https://files.instinct.com/61nqaxb82vb5", "urls": ["https://files.instinct.com/61nqaxb82vb5"], "section": "التقويم الزراعي"}];
+var ITEMS = [{"n": 1, "title": "كيف يؤثّر حاجز بلا أزهار في إنتاج البذور؟", "body": "في مقال حديث عن دراسة نُشرت في مايو، يشرح دونغبو لي كيف زاد عدد البذور أو وزنها لدى ثلاثة أنواع من النباتات التي يلقّحها النحل، حين وصل حاجز خالٍ من الأزهار بين مجموعتين منها في تجربة ميدانية. ويرجّح أن الحاجز أدّى دور علامة بصرية ترشد النحل من مجموعة إلى أخرى، مع أنه لا يقدّم رحيقاً ولا حبوب لقاح. (ذا كونفرسيشن، دونغبو لي، 23 ديسمبر)", "url": "https://theconversation.com/artificial-hedges-can-help-bees-pollinate-flowers-297210", "urls": ["https://theconversation.com/artificial-hedges-can-help-bees-pollinate-flowers-297210"], "section": "أهم 3"}, {"n": 2, "title": "مساعد تقني يشخّص الخلل ولا يغيّر النظام", "body": "يفحص مساعد لينكدإن الذكي في سلاك حالة بيئة كوبرنيتس الإنتاجية ويتقصّى أسباب الأعطال، بصلاحية قراءة فقط. ويفصل تقرير المساعد بين ما تثبته الأدلة، وما يرجّحه، وما لا يزال مجهولاً؛ أمّا قرار الإصلاح وتنفيذه فيبقيان للمهندسين. (ذا ريجستر، جوآب جاكسون، 23 ديسمبر)", "url": "https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331", "urls": ["https://www.theregister.com/devops/2026/12/23/developers-share-3-ways-to-keep-your-ai-agents-from-going-rogue/5318331"], "section": "أهم 3"}, {"n": 3, "title": "كيف تستعيد وقت البحث عند العودة إلى التدريس؟", "body": "تقترح عبير الفيفي حجز وقت للبحث على امتداد العام بدل تأجيله حتى تنتهي أعمال التدريس والإرشاد. ولئلا يتوقّف العمل بانتظار نتيجة التحكيم، تقترح توزيع الأبحاث على مراحل: مسودّة تُكتب، وورقة قيد المراجعة، وأخرى قُبلت للنشر. وترى أن توزيع الجامعة للعبء التدريسي جزء من الحل. (تايمز هاير إديوكيشن، عبير الفيفي، 23 ديسمبر)", "url": "https://www.timeshighereducation.com/campus/how-reestablish-yourself-academic-after-time-away", "urls": ["https://www.timeshighereducation.com/campus/how-reestablish-yourself-academic-after-time-away"], "section": "أهم 3"}, {"n": 4, "title": "المهام التي ننجزها والقرارات التي نؤجلها", "body": "يرتّب سيث غودين ما يشغلنا في ثلاث درجات: القرار، ثم المهمة، ثم القلق. ومن هذه الفكرة يمكن أن نجرّب سؤالاً: هل لديّ فعلاً مهمة يجب إنجازها، أم قرار ينبغي اتخاذه؟ (مدونة سيث غودين، سيث غودين، 23 ديسمبر)", "url": "https://seths.blog/2026/12/moving-up-the-hierarchy/", "urls": ["https://seths.blog/2026/12/moving-up-the-hierarchy/"], "section": "فكرة اليوم"}, {"n": 5, "title": "دفاتر هوثورن: ماذا يحدث قبل أن تولد القصة؟", "body": "يقرأ روبرت ليفين دفاتر ناثانيال هوثورن باعتبارها مكاناً لتجريب الأفكار: مشهد يلمحه الكاتب أو فرضية يلقيها في سطر. ومع أن معظم هذه الشذرات لم يتحوّل إلى قصص، يرى ليفين أنها تستحق القراءة مستقلةً؛ وأول ما قرأه الجمهور منها مرّ عبر تحرير زوجته صوفيا. (ليترري هب، روبرت س. ليفين، 23 ديسمبر)", "url": "https://lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process/", "urls": ["https://lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process/"], "section": "الثقافة"}, {"n": 6, "title": "روايات عربية عن الفقد ورعاية الحياة", "body": "في حصيلة قراءات كتّاب «حبر»، يجد القارئ مدخلين مختلفين إلى الفقد: «البستانيون» تضع العناية بالنبات والحياة اليومية في صلب الحكاية، فيما نرى في «طرق متنوعة لقتل النمل» بيتاً يصعب على طفل في الصف الثالث أن يفهم منطقه. الاختيارات لا تقتصر على ما صدر هذا العام. (حبر، كتّاب حبر، 22 ديسمبر)", "url": "https://www.7iber.com/ماذا-قرأنا-من-الأدب-في-2026؟/", "urls": ["https://www.7iber.com/ماذا-قرأنا-من-الأدب-في-2026؟/"], "section": "الثقافة"}, {"n": 7, "title": "المحاضر الضيف يترك مسألةً لا مجرد عرض", "body": "تقترح مانجاري شارما أن تنتهي محاضرة الضيف بسؤال عملي: ما المشكلة المهنية التي يستطيع طلابنا العمل عليها؟ يمكن أن يصير الجواب تكليفاً أو محاكاة، ثم يشارك المدرّس الضيفَ خلاصةَ ما تعلّمه الطلاب أو أسئلتهم، ليعلّق عليها أو يقترح مسألة أخرى. (تايمز هاير إديوكيشن، مانجاري شارما، 23 ديسمبر)", "url": "https://www.timeshighereducation.com/campus/guest-lecture-should-be-start-industry-partnership-not-end", "urls": ["https://www.timeshighereducation.com/campus/guest-lecture-should-be-start-industry-partnership-not-end"], "section": "الثقافة"}, {"n": 8, "title": "لماذا يحتاج كل تخصّص إلى طريقته في تدريب المدرّسين؟", "body": "في مقال عن تجربة كلية الأعمال في جامعة الأخوين بالمغرب، يقترح لاكشمي غويل وياسين بنرقية، وهما من فريق الكلية، أن يقود تدريب الذكاء الاصطناعي أستاذ من التخصّص نفسه. يبدأ مدرّس التمويل مثلاً بهدف تعلّم مثل تفسير البيانات وتقدير المخاطر، بدلاً من تلقّي وصفة عامة لكتابة الأوامر لا تقول له كيف يختبر فهم طلابه. (تايمز هاير إديوكيشن، لاكشمي غويل وياسين بنرقية، 23 ديسمبر)", "url": "https://www.timeshighereducation.com/campus/subjectbased-champions-could-be-bridge-between-ai-and-learning", "urls": ["https://www.timeshighereducation.com/campus/subjectbased-champions-could-be-bridge-between-ai-and-learning"], "section": "الثقافة"}, {"n": 9, "title": "ماذا لو تعلّم طلاب الرياضيات البحث داخل مختبر؟", "body": "يقترح كيفن بازارد في إمبريال كوليدج أن يعمل طلاب الدكتوراه وباحثو ما بعد الدكتوراه في فريق يتبادل فيه الأعضاء التدريس، ويتدرّبون على شرح البراهين لزملائهم. هدفه المعلن إعداد باحثين يفهمون الرياضيات، لا قياس نجاح المختبر بعدد البراهين التي تنتجها أدوات الذكاء الاصطناعي. (كيفن بازارد، عبر Hacker News، 22 ديسمبر)", "url": "https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/", "urls": ["https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/"], "section": "الثقافة"}, {"n": 10, "title": "لغز الأعداد العشرة: أيّ مجموع اختفى؟", "body": "عشرة أشخاص حول طاولة، وبين كل اثنين متجاورين ورقة تحمل عدداً مختلفاً من 1 إلى 10. يجمع كلّ شخص العددين على جانبيه، فتظهر عشرة مجاميع مختلفة. وبين أصغر مجموع وأكبره أحد عشر عدداً متتالياً إذا حسبنا الطرفين، لكن واحداً منها لا يظهر. ما العدد المفقود؟ (الغارديان، أليكس بيلوس، 21 ديسمبر)", "url": "https://www.theguardian.com/science/2026/dec/21/can-you-solve-it-a-right-box-of-crackers", "urls": ["https://www.theguardian.com/science/2026/dec/21/can-you-solve-it-a-right-box-of-crackers"], "section": "المعرفة والعلوم"}, {"n": 11, "title": "كيف يساعد توجيه الضوء إلى الرقاقة من زوايا أوسع على رسم تفاصيل أدق؟", "body": "تولّد آلة ASML ضوءاً فوق بنفسجي شديد القِصر باستخدام قطرات من القصدير؛ ولأن الهواء والزجاج يمتصّان هذا الضوء، ينتقل في فراغ وتوجّهه مرايا خاصّة. ويشرح إريك سوليفان كيف يساعد تركيز هذا الضوء على الرقاقة من زوايا أوسع في رسم تفاصيل أدق. (ساينتفك أميركان، إريك سوليفان، 23 ديسمبر)", "url": "https://www.scientificamerican.com/article/asml-400-million-machine-prints-the-worlds-smallest-circuits/", "urls": ["https://www.scientificamerican.com/article/asml-400-million-machine-prints-the-worlds-smallest-circuits/"], "section": "المعرفة والعلوم"}, {"n": 12, "title": "هل تكشف استجابة الجلد ما يفوت النبض أثناء التخدير؟", "body": "في بحث استعرضه جيك كوري، التقطت قياسات التوصيل الكهربائي للجلد استجابات لبعض المنبّهات أثناء الجراحة لم يرصدها النبض دائماً. هذا يجعلها إشارة تستحق الدراسة، ولا يثبت أن استخدامها لضبط التخدير يحسّن نتيجة المريض. (نوتيلوس، جيك كوري، 23 ديسمبر)", "url": "https://nautil.us/can-monitoring-sweating-help-fine-tune-anesthesia-1287880/", "urls": ["https://nautil.us/can-monitoring-sweating-help-fine-tune-anesthesia-1287880/"], "section": "المعرفة والعلوم"}, {"n": 13, "title": "كيف وصل حاسوب بي بي سي إلى الفصول الدراسية؟", "body": "في مقابلة حديثة عن بدايات الحوسبة التعليمية في بريطانيا، يستعيد أحد مسؤولي «أكورن» كيف مهّد برنامج بي بي سي التلفزيوني للتعريف بالحاسوب، ثم بقي سؤال أصعب: ماذا يستطيع المعلّم أو الطالب فعله بالجهاز فعلاً؟ (ذا ريجستر، ريتشارد سبيد، 23 ديسمبر)", "url": "https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224", "urls": ["https://www.theregister.com/offbeat/2026/12/23/former-acorn-bigwig-on-taking-the-bbc-micro-to-market/5311224"], "section": "المعرفة والعلوم"}, {"n": 14, "title": "كيف تُنقل الثانية من المختبر إلى الأجهزة؟", "body": "يزور ريتشارد سبيد المختبر الفيزيائي الوطني البريطاني، الذي صنع ساعة سيزيوم دقيقة عام 1955. واليوم يصون المختبر مرجعاً للتوقيت ويبحث كيف يوزّعه بطرق لا تعتمد كلّها على الإشارة نفسها، بحيث لا يتوقّف التوقيت الدقيق عند تعطل أحد المسارات. (ذا ريجستر، ريتشارد سبيد، 23 ديسمبر)", "url": "https://www.theregister.com/offbeat/2026/12/23/a-visit-to-the-hidden-london-lab-that-built-the-worlds-first-accurate-cesium-clock-and-weighed-the-concorde/5317382", "urls": ["https://www.theregister.com/offbeat/2026/12/23/a-visit-to-the-hidden-london-lab-that-built-the-worlds-first-accurate-cesium-clock-and-weighed-the-concorde/5317382"], "section": "المعرفة والعلوم"}, {"n": 15, "title": "ماذا يبقى لمواقع الويب بعد إيقاف واجهة بحث غوغل القديمة؟", "body": "تقول وثائق غوغل إن مستخدمي واجهة البحث المخصّص الحالية أمامهم حتى 1 يناير 2027 للانتقال. ومن الخيارات التجريبية التي عرضها مطوّر على Hacker News خدمة PriEco: البحث في فهرسها أو تقييده بمواقع محدّدة، مع حصة مجانية يذكرها صاحب المشروع. (JojoYou، عبر Hacker News، 24 ديسمبر)", "url": "https://news.ycombinator.com/item?id=51030045", "urls": ["https://news.ycombinator.com/item?id=51030045"], "section": "المعرفة والعلوم"}, {"n": 16, "title": "ماذا ينجز المساعد عندما ينتقل من الهاتف إلى النظارة؟", "body": "في تجربة بون أشوورث، أنشأ المساعدان قوائم للتجهيز للسفر. لكن عند تسجيل الوصول لرحلته، أتمّ مساعد ميتا الإجراء على موقع الشركة في تلك الحالة، بينما عرض جيميني تذكيراً. الفارق الذي رآه كان في الخدمات التي يستطيع كل منهما الوصول إليها. (وايرد، بون أشوورث، 23 ديسمبر)", "url": "https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/", "urls": ["https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/"], "section": "المعرفة والعلوم"}, {"n": 17, "title": "كيف تعمل «اقتراحات التعديل» في مستند Markdown مشترك؟", "body": "يعرض مطوّر Paraph محرّراً يستضيفه الفريق على خادمه، ويتيح العمل على النص نفسه مع تعليقات وتعديلات مقترحة. من يُمنح حق الاقتراح يمكنه تقديم صياغة بديلة، ولا يستطيع تغيير النص مباشرة. (mr-karan، عبر Hacker News، 22 ديسمبر)", "url": "https://news.ycombinator.com/item?id=51010129", "urls": ["https://news.ycombinator.com/item?id=51010129"], "section": "المعرفة والعلوم"}, {"n": 18, "title": "الإمام الشافعي: دع الأيام تفعل ما تشاء", "body": "دَعِ الأَيّامَ تَفعَلُ ما تَشاءُ، وَطِب نَفساً إِذا حَكَمَ القَضاءُ\nوَلا تَجزَع لِحادِثَةِ اللَيالي، فَما لِحَوادِثِ الدُنيا بَقاءُ\n(الديوان، يُنسب إلى الإمام الشافعي، دون تاريخ نشر)", "url": "https://www.aldiwan.net/poem24737.html", "urls": ["https://www.aldiwan.net/poem24737.html"], "section": "أدب"}, {"n": 19, "title": "المتنبي: على قدر أهل العزم", "body": "عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ، وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ\nوَتَعظُمُ في عَينِ الصَغيرِ صِغارُها، وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ\n(الديوان، المتنبي، دون تاريخ نشر)", "url": "https://www.aldiwan.net/poem10524.html", "urls": ["https://www.aldiwan.net/poem10524.html"], "section": "أدب"}, {"n": 20, "title": "أبو القاسم الشابي: سر مع الدهر", "body": "سِرْ مَعَ الدَّهْرِ لا تَصُدَّنَّكَ الأَهوالُ أَو تُفْزِعَنَّكَ الأَحداثُ\nسِرْ مَعَ الدَّهْرِ كيفما شاءتِ الدُّنيا ولا يخدعنَّكَ النَّفَّاثُ\n(الديوان، أبو القاسم الشابي، دون تاريخ نشر)", "url": "https://www.aldiwan.net/poem38962.html", "urls": ["https://www.aldiwan.net/poem38962.html"], "section": "أدب"}, {"n": 21, "title": "Getting Things Done: كيف ينظّم دان بينك عمله؟", "body": "يتحدّث دان بينك مع ديفيد ألن عن مساره وأبحاثه في طبيعة العمل وكيف يستخدم بنفسه نظام «إنجاز المهام». الرابط للمقطع المنشور في الخلاصة؛ المحادثة الكاملة في خدمة البرنامج. (Getting Things Done، ديفيد ألن ودان بينك، 23 ديسمبر)", "url": "https://gettingthingsdone.libsyn.com/ep-394-dan-pink-in-conversation", "urls": ["https://gettingthingsdone.libsyn.com/ep-394-dan-pink-in-conversation"], "section": "البودكاست"}, {"n": 22, "title": "Teaching in Higher Ed: كيف تجعل خطوات التعلّم مرئية؟", "body": "تراجع بوني ستاخوفياك سنة من التدريس وتربط بين حضور المدرّس، والوقت الذي يتطلّبه تصميم التعلّم، ووضوح خطوات العمل للطلاب. وتتناول في الحلقة إظهار مسار التعلّم في التقييم والتغذية الراجعة. (Teaching in Higher Ed، بوني ستاخوفياك، 23 ديسمبر)", "url": "https://teachinginhighered.com/podcast/a-year-of-teaching-show-up-do-the-work-and-make-it-visible/", "urls": ["https://teachinginhighered.com/podcast/a-year-of-teaching-show-up-do-the-work-and-make-it-visible/"], "section": "البودكاست"}, {"n": 23, "title": "More or Less: الرقم القياسي لا يفسّر الحصاد", "body": "يتوقّف تيم هارفورد عند ادعاء عن أسوأ حصاد بريطاني؛ ويفكّك أرقام 2026 بالنظر إلى الجو واستخدام الأرض وأساليب الزراعة. يبدأ هذا الجزء قرب الدقيقة 8:29. (بي بي سي راديو 4، تيم هارفورد، 23 ديسمبر)", "url": "http://www.bbc.co.uk/programmes/m0035sr7", "urls": ["http://www.bbc.co.uk/programmes/m0035sr7"], "section": "البودكاست"}, {"n": 24, "title": "Heptabase تجمع حواشي PDF والملاحظات المكتوبة بالقلم", "body": "أضافت Heptabase الكتابة والرسم مباشرة على ملفات PDF واللوحات، أو داخل بطاقات الملاحظات واليوميات. من يراجع بحثاً بقلمه يستطيع إبقاء تعليقاته مع المادة التي يقرأها بدلاً من نقلها إلى تطبيق آخر. (حساب Heptabase على X، 22 ديسمبر)", "url": "https://x.com/Heptabase/status/2135187898148221281", "urls": ["https://x.com/Heptabase/status/2135187898148221281"], "section": "مقترحات"}, {"n": 25, "title": "هل يخفض الاسترداد النقدي السعر فعلاً؟", "body": "ينبّه محمد الأحيدب إلى أن وعد استرداد جزء من قيمة الشراء لا يكفي لمعرفة إن كان العرض أوفر: قد يبدأ من سعر أعلى من السعر المعتاد للسلعة، أو يستثني السلعة التي تريدها. والخلاصة: قارن السعر الذي ستدفعه فعلاً بعد الاسترداد، لا قيمة الاسترداد المعلنة وحدها. (الرياض عبر جريدة الجرائد في إيلاف، محمد الأحيدب، 23 ديسمبر)", "url": "https://elaph.com/Web/NewsPapers/2026/12/1613506.html", "urls": ["https://elaph.com/Web/NewsPapers/2026/12/1613506.html"], "section": "مقالات عربية"}, {"n": 26, "title": "ما الذي يجعل المنطقة اللوجستية أكثر من موقع على الخريطة؟", "body": "يرى بكر الهبوب أن قيمة المناطق اللوجستية السعودية تظهر حين تتكامل خدماتها: سرعة الترخيص والتخليص الجمركي، وإمكان إدخال المكوّنات ومعالجتها ثم إعادة تصديرها. ويقترح ربط مراكز التوزيع بالمقرّات الإقليمية، بحيث تجتمع عمليات الشحن مع فرق الإدارة والتمويل. (الاقتصادية، بكر الهبوب، 23 ديسمبر)", "url": "https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046", "urls": ["https://www.aleqt.com/الرأي/استثمر-من-السعودية-3000046"], "section": "مقالات عربية"}, {"n": 27, "title": "من يراجع إجابات الذكاء الاصطناعي؟", "body": "يكتب مشاري الذايدي عن الأشخاص الذين يدرّبون نماذج الذكاء الاصطناعي ويقيّمون أجوبتها بعيداً عن الأنظار. ويسأل أيضاً عما لا تراه النماذج: جزء من المعرفة غير منشور على الإنترنت، وبعض المنشور ليس متاحاً لها. (الشرق الأوسط، مشاري الذايدي، 24 ديسمبر)", "url": "https://aawsat.com/%D8%A7%D9%84%D8%B1%D8%A3%D9%8A/5356274-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D9%84%D9%83%D9%86%D8%9F", "urls": ["https://aawsat.com/%D8%A7%D9%84%D8%B1%D8%A3%D9%8A/5356274-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D9%84%D9%83%D9%86%D8%9F"], "section": "مقالات عربية"}, {"n": 28, "title": "إذا طلب الجميع نصيحة استثمارية من النماذج نفسها", "body": "يحذّر يواخيم كليمنت من احتمال أن يتلقّى مستثمرون كثيرون إجابات متشابهة حتى عند استخدام خدمات مختلفة. وإذا أدّت تلك الإجابات إلى البيع أو الشراء في الاتجاه نفسه، فقد تزيد حركة السوق حدّة؛ هذا احتمال يناقشه الكاتب، لا نتيجة وقعت بالفعل. (الاقتصادية، يواخيم كليمنت، 22 ديسمبر)", "url": "https://www.aleqt.com/الرأي/كيف-يحول-الذكاء-الاصطناعي-المستثمرين-إلى-قطيع-17864", "urls": ["https://www.aleqt.com/الرأي/كيف-يحول-الذكاء-الاصطناعي-المستثمرين-إلى-قطيع-17864"], "section": "مقالات عربية"}, {"n": 29, "title": "اليوم الخامس من المرزم والسابع والأربعون من الربيع", "body": "في نموذج التقويم الزراعي المحلي، الذي يتّبع دورة من 364 يوماً، نحن في اليوم الـ47 من الربيع البالغ 122 يوماً، والخامس من المرزم البالغ 12 يوماً. ويوافق ذلك أول «الرزوم»، وهي الأيام الأربعة الوسطى من المرزم في تقسيم سعيد الغفيري. (حساب التقويم الزراعي ليوم 24 ديسمبر؛ مدة المرزم وتقسيمه: سعيد الغفيري، تقرير 17 ديسمبر)", "url": "https://files.instinct.com/61nqaxb82vb5", "urls": ["https://files.instinct.com/61nqaxb82vb5"], "section": "التقويم الزراعي"}];
 var ISSUE_DATE = '2026-12-24';
 var SAVE_URL = 'https://likes-save.fai392392.workers.dev/brief-save';
 var LRI = String.fromCharCode(0x2066), PDI = String.fromCharCode(0x2069);
