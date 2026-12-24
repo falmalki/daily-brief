@@ -29,8 +29,12 @@ bdi[dir="ltr"],.source-date{display:inline-block;max-width:100%;overflow-wrap:an
 a.src:hover{background:#eef4fb}
 footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:13px;color:#6b6252;text-align:center}
 .acts{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.act.things{display:inline-flex;align-items:center;gap:3px;text-decoration:none;line-height:normal;white-space:nowrap;min-height:27px}
+.act.things{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;min-height:27px}
 .act.things svg{flex:none;width:13px;height:13px}
+.act.things[disabled]{cursor:default}
+.things-status{margin:4px 0 0;font-size:.84em;line-height:1.5;color:#563b18}
+.things-status:empty{margin:0}
+.things-status.done{color:#1c5e2b}
 .act{font-family:inherit;font-size:12.5px;border:1px solid #c9b995;background:#faf7f0;color:#5d3f14;border-radius:12px;padding:1px 10px;cursor:pointer}
 .act:hover{background:#f0e8d8}
 .act.done{background:#d9f2df;color:#1c5e2b;border-color:#9ed3ab}
@@ -65,8 +69,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="1">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="1">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="1">حفظ</button>
-          <a class="act things" data-act="things" data-n="1" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D9%83%D9%8A%D9%81%20%D9%8A%D8%A4%D8%AB%D9%91%D8%B1%20%D8%AD%D8%A7%D8%AC%D8%B2%20%D8%A8%D9%84%D8%A7%20%D8%A3%D8%B2%D9%87%D8%A7%D8%B1%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%A8%D8%B0%D9%88%D8%B1%D8%9F&amp;notes=%D9%83%D9%8A%D9%81%20%D9%8A%D8%A4%D8%AB%D9%91%D8%B1%20%D8%AD%D8%A7%D8%AC%D8%B2%20%D8%A8%D9%84%D8%A7%20%D8%A3%D8%B2%D9%87%D8%A7%D8%B1%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%20%D8%A7%D9%84%D8%A8%D8%B0%D9%88%D8%B1%D8%9F%0Ahttps%3A%2F%2Ftheconversation.com%2Fartificial-hedges-can-help-bees-pollinate-flowers-297210"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="1" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
     <article class="card">
@@ -79,8 +84,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="2">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="2">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="2">حفظ</button>
-          <a class="act things" data-act="things" data-n="2" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%AA%D9%82%D9%86%D9%8A%20%D9%8A%D8%B4%D8%AE%D9%91%D8%B5%20%D8%A7%D9%84%D8%AE%D9%84%D9%84%20%D9%88%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D9%91%D8%B1%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85&amp;notes=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%AA%D9%82%D9%86%D9%8A%20%D9%8A%D8%B4%D8%AE%D9%91%D8%B5%20%D8%A7%D9%84%D8%AE%D9%84%D9%84%20%D9%88%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D9%91%D8%B1%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%0Ahttps%3A%2F%2Fwww.theregister.com%2Fdevops%2F2026%2F12%2F23%2Fdevelopers-share-3-ways-to-keep-your-ai-agents-from-going-rogue%2F5318331"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="2" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
     <article class="card">
@@ -93,8 +99,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="3">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="3">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="3">حفظ</button>
-          <a class="act things" data-act="things" data-n="3" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D9%83%D9%8A%D9%81%20%D8%AA%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF%20%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%B9%D9%88%D8%AF%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%B3%D8%9F&amp;notes=%D9%83%D9%8A%D9%81%20%D8%AA%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF%20%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%B9%D9%88%D8%AF%D8%A9%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%B3%D8%9F%0Ahttps%3A%2F%2Fwww.timeshighereducation.com%2Fcampus%2Fhow-reestablish-yourself-academic-after-time-away"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="3" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
   </section>
@@ -110,8 +117,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="4">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="4">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="4">حفظ</button>
-          <a class="act things" data-act="things" data-n="4" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D9%87%D9%84%20%D9%8A%D8%AE%D9%81%D8%B6%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%81%D8%B9%D9%84%D8%A7%D9%8B%D8%9F&amp;notes=%D9%87%D9%84%20%D9%8A%D8%AE%D9%81%D8%B6%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%81%D8%B9%D9%84%D8%A7%D9%8B%D8%9F%0Ahttps%3A%2F%2Felaph.com%2FWeb%2FNewsPapers%2F2026%2F12%2F1613506.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="4" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
     <article class="card">
@@ -124,8 +132,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="5">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="5">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="5">حفظ</button>
-          <a class="act things" data-act="things" data-n="5" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9%20%D8%A3%D9%83%D8%AB%D8%B1%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%D8%9F&amp;notes=%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9%20%D8%A3%D9%83%D8%AB%D8%B1%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9%D8%9F%0Ahttps%3A%2F%2Fwww.aleqt.com%2F%D8%A7%D9%84%D8%B1%D8%A3%D9%8A%2F%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-3000046"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="5" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
   </section>
@@ -141,8 +150,9 @@ footer{margin-top:36px;border-top:1px solid #d8cfbd;padding-top:10px;font-size:1
           <button type="button" class="act" data-act="copy" data-n="6">نسخ</button>
           <button type="button" class="act" data-act="share" data-n="6">مشاركة</button>
           <button type="button" class="act" data-act="save" data-n="6">حفظ</button>
-          <a class="act things" data-act="things" data-n="6" aria-label="إضافة إلى Things" title="إضافة إلى Things" href="things:///add?title=%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D8%B2%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D9%88%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9&amp;notes=%D8%A7%D9%84%D9%8A%D9%88%D9%85%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D8%B2%D9%85%20%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D9%88%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%0Ahttps%3A%2F%2Ffiles.instinct.com%2F61nqaxb82vb5"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></a>
+          <button type="button" class="act things" data-act="things" data-n="6" aria-label="إرسال الموضوع إلى Things" title="إرسال الموضوع إلى Things"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="1.7" width="12.6" height="12.6" rx="3"/><path d="m4.8 8 2.2 2.2 4.2-4.4"/></svg><span dir="ltr">Things</span></button>
         </div>
+        <div class="things-status" role="status" aria-live="polite"></div>
       </div>
     </article>
   </section>
@@ -194,14 +204,40 @@ function flash(btn, label){
   btn.classList.add('done');
   setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
 }
+function thingsItem(b, it){
+  var status = b.closest('.body').querySelector('.things-status');
+  function message(text, done){ status.classList.toggle('done',Boolean(done)); status.textContent=text; }
+  var key = saveKey();
+  if (!key) { message('اربط هذا المتصفح بالموجز لتتمكن من الإرسال إلى Things.'); return; }
+  b.disabled=true;
+  message('جارٍ الإرسال إلى Things…');
+  var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},25000);
+  fetch('https://brief-things-send.fai392392.workers.dev/things-send',{
+    method:'POST', headers:{'content-type':'application/json','x-save-token':key},
+    body:JSON.stringify({date:ISSUE_DATE,n:it.n}), credentials:'omit', cache:'no-store', signal:controller.signal
+  }).then(function(r){
+    return r.json().then(function(p){
+      if(r.ok && p.code==='sent'){ b.classList.add('done'); message('أُرسل إلى Things',true); return; }
+      if(r.ok && p.code==='already'){ b.classList.add('done'); message('أُرسل إلى Things سابقاً',true); return; }
+      b.disabled=false;
+      if(p.code==='unpaired'){ message('ربط المتصفح غير صالح. اطلب رابط ربط جديداً.'); }
+      else if(p.code==='stale'){ message('حدّث صفحة الموجز ثم جرّب من جديد.'); }
+      else if(p.code==='limited'){ message('بلغ الإرسال حدّه اليوم. جرّب لاحقاً.'); }
+      else if(p.code==='uncertain'){ message('لم يتأكد الإرسال. تحقّق من صندوق Things.'); }
+      else { message('تعذّر الإرسال الآن. جرّب لاحقاً.'); }
+    });
+  }).catch(function(){ b.disabled=false; message('لم يتأكد الإرسال. تحقّق من صندوق Things.'); })
+    .finally(function(){clearTimeout(timer);});
+}
 function wire(){
-  var bs = document.querySelectorAll('button.act');
+  var bs = document.querySelectorAll('.act');
   for (var i = 0; i < bs.length; i++) {
     bs[i].onclick = (function(b){ return function(){
       var it = null;
       for (var j = 0; j < ITEMS.length; j++) if (String(ITEMS[j].n) === b.getAttribute('data-n')) it = ITEMS[j];
       if (!it) return;
       if (b.getAttribute('data-act') === 'save') { saveItem(b, it); return; }
+      if (b.getAttribute('data-act') === 'things') { thingsItem(b, it); return; }
       var txt = itemText(it, true);
       if (b.getAttribute('data-act') === 'share' && navigator.share) {
         navigator.share({title: it.title, text: (it.urls && it.urls.length > 1) ? itemText(it, true) : itemText(it, false), url: it.url || undefined}).catch(function(){});
