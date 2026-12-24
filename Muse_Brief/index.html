@@ -46,7 +46,11 @@ body{font-size:var(--fs);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-hei
 .foot{color:#888;font-size:.75em;text-align:center;margin-top:44px}
 @media (max-width:820px){.top3,.sacred,.grid{grid-template-columns:1fr}}
 </style>
-
+<script>
+window.__BRAIN_SAVE={url:'https://brain-save.fai392392.workers.dev/save',sitekey:'0x4AAAAAAGIV8sJS9pXQ753_',widget:null};
+window.__onTurnstileLoad=function(){try{window.__BRAIN_SAVE.widget=turnstile.render('#ts-holder',{sitekey:window.__BRAIN_SAVE.sitekey,size:'invisible'});}catch(e){}};
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__onTurnstileLoad&render=explicit" async defer></script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -99,7 +103,44 @@ function copyText(text,okMsg){
     navigator.clipboard.writeText(text).then(done).catch(fallback);
   }else{fallback();}
 }
-
+function saveToBrain(card,title,url,desc,btn){
+  function fallbackCopy(){copyText('احفظ: '+title+'\n'+desc+'\n'+url,'تم النسخ — الصقه في محادثة مارلي ليُحفظ في العقل الثاني');}
+  var cfg=window.__BRAIN_SAVE||{};
+  if(typeof turnstile==='undefined'||!cfg.widget||!cfg.url){fallbackCopy();return;}
+  btn.disabled=true;
+  var done=function(){btn.disabled=false;};
+  var p=null;
+  try{p=turnstile.execute(cfg.widget);}catch(e){done();fallbackCopy();return;}
+  Promise.resolve(p).then(function(token){
+    if(!token){done();fallbackCopy();return;}
+    return fetch(cfg.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title,url:url,desc:desc,section:card.dataset.section||'',token:token})});
+  }).then(function(res){
+    done();
+    if(res&&res.ok){showToast('تم الحفظ في العقل الثاني');}
+    else{fallbackCopy();}
+  }).catch(function(){done();fallbackCopy();});
+}
+function sendToThings(card,title,url,desc,btn){
+  var cfg=window.__BRAIN_SAVE||{};
+  if(typeof turnstile==='undefined'||!cfg.widget||!cfg.url){
+    showToast('تعذّرت الإضافة إلى Things');return;
+  }
+  btn.disabled=true;
+  var done=function(){btn.disabled=false;};
+  var p=null;
+  try{p=turnstile.execute(cfg.widget);}catch(e){done();showToast('تعذّرت الإضافة إلى Things');return;}
+  Promise.resolve(p).then(function(token){
+    if(!token){done();showToast('تعذّرت الإضافة إلى Things');return null;}
+    return fetch(cfg.url.replace(/\/save$/,'/things'),{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({title:title,url:url,desc:desc,
+        section:card.dataset.section||'',token:token})});
+  }).then(function(res){
+    done();
+    if(res&&res.ok){showToast('تم الإرسال إلى Things');}
+    else if(res){showToast('تعذّرت الإضافة إلى Things');}
+  }).catch(function(){done();showToast('تعذّرت الإضافة إلى Things');});
+}
 document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-act]');if(!btn)return;
   var card=btn.closest('[data-title]');if(!card)return;
@@ -110,12 +151,8 @@ document.addEventListener('click',function(e){
     if(navigator.share){navigator.share({title:title,text:desc,url:url}).catch(function(){});}
     else{copyText(url,'تم نسخ الرابط');}
   }
-  else if(act==='things'){
-    var notes=desc+(url?'\n\n'+url:'');
-    window.location.href='things:///add?title='+encodeURIComponent(title)
-      +'&notes='+encodeURIComponent(notes);
-  }
-  else if(act==='save'){copyText('احفظ: '+title+'\n'+desc+'\n'+url,'تم النسخ — الصقه في محادثة مارلي ليُحفظ في العقل الثاني');}
+  else if(act==='things'){sendToThings(card,title,url,desc,btn);}
+  else if(act==='save'){saveToBrain(card,title,url,desc,btn);}
 });
 })();
 </script>
