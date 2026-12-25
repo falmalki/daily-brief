@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرة المساء اليومية</title>
+<meta name="claude:search" content="صحيفة مسائية عربية شخصية تصدر كل يوم: ملاحظة المحرر في نقاط، والصفحة الأولى، والوكلاء والتقنية، وكرة القدم، والتحليل، والتعلم، وفكرة معرفية، والثقافة والشعر، ومن مكتبتك. لكل مادة وسم تحقق وأزرار نسخ وإرسال إلى العقل الثاني وإعجاب وعدم إعجاب، مع شريط لحجم الخط والوضع الليلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ومتأنٍّ، صحيفة مساء شخصية تعلّم قارئها
+   IDEA: الطبعة المسائية من جريدة عربية مطبوعة تحت سماء الليل
+   PICTURE: ترويسة بلون السماء بعد الغروب مع هلال ونجوم فوق أفق
+   COLOUR and TYPE: نيلي الليل، ورق دافئ، ذهبي القمر للأرقام والوسوم؛ Reem Kufi للترويسة، Plex Arabic للنص، Amiri للشعر
+   LAYOUT: عمود قراءة واحد حتى 760px، ترويسة بعرض الشاشة، أقسام بعناوين واضحة */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f131d);--ink:light-dark(#1b2233,#ece8e0);--mute:light-dark(#4f5769,#a9b0c0);--line:light-dark(#e2dacb,#2a3346);--gold:light-dark(#8a5a00,#f2c46b);--card:light-dark(#fff,#161c29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mast{position:relative;overflow:hidden;color:#f4efe6;background:linear-gradient(180deg,#070b18 0%,#121a35 55%,#28305a 85%,#3d3a63 100%);padding:clamp(64px,8vw,84px) 0 clamp(80px,10vw,120px)}
+.mast>svg{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(70px,10vw,120px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mast h1{position:relative;font:700 clamp(32px,6vw,52px)/1.1 "Reem Kufi",sans-serif;margin:0 0 10px;text-wrap:balance}
+.mast .d,.mast .meta{position:relative}.mast .d{font-size:17px;opacity:.9}.mast .meta{font-size:14px;opacity:.8;margin-top:6px}
+.toc{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border:1px solid rgba(244,239,230,.4);border-radius:99px;font-size:14px;text-decoration:none;min-height:36px}
+.toc a:hover,.toc a:focus-visible{background:rgba(244,239,230,.15);outline:none}
+.rtb{position:absolute;top:14px;inset-inline-end:max(5vw,16px);display:flex;gap:6px;z-index:2}
+.rtb button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(244,239,230,.45);border-radius:99px;background:rgba(7,11,24,.45);color:#f4efe6;font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.rtb button:hover,.rtb button:focus-visible{background:rgba(244,239,230,.18);outline:2px solid #f2c46b;outline-offset:2px}
+main{padding-bottom:64px;font-size:calc(17px * var(--k,1))}
+.sec{margin-top:44px;scroll-margin-top:16px}
+.sec h2{font:700 1.4em/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec .note{color:var(--mute);font-size:.9em;margin:8px 0 0}
+.editor{margin-top:28px;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px}
+.editor b{display:block;color:var(--gold);font-size:.9em;margin-bottom:4px}
+.editor ul{margin:0;padding-inline-start:1.2em}.editor li{margin:4px 0}
+.it{display:grid;grid-template-columns:2.6em 1fr;gap:0 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.n{font-weight:700;line-height:1.6;color:var(--gold);text-align:center}
+.it h3{font-size:1.06em;font-weight:600;line-height:1.5;margin:0}
+.it h3 a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.it h3 a:hover,.it h3 a:focus-visible{text-decoration-color:var(--gold);outline:none}
+.it p{margin:4px 0 0}
+.src{font-size:.8em;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.7;border:1px solid currentColor;border-radius:99px;padding:0 9px;margin-inline-start:6px;vertical-align:middle;color:var(--gold)}
+.chip.pend{color:var(--mute)}
+.know{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.know .dom{font-size:.85em;color:var(--gold);font-weight:600}
+.poem{font:400 1.12em/2.1 "Amiri",serif;margin:12px 0 0;padding:18px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.bayt{max-width:660px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);align-items:baseline}
+.bayt .s,.bayt .a,.poem .line{text-align:center}.poem .line{display:block}
+.bayt .sep{text-align:center;color:var(--gold);font-size:.7em}
+.poet{font-size:.88em;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.bayt{grid-template-columns:1fr;padding:6px 0}.bayt .sep{display:none}.bayt .s{text-align:start}.bayt .a{text-align:end;padding-inline-start:1.5em}.bayt+.bayt{border-top:1px dashed var(--line)}}
+.comment{font-size:.92em;margin-top:6px;border-inline-start:2px solid var(--gold);padding-inline-start:10px}
+blockquote{margin:8px 0 0;padding:6px 12px;border-inline-start:3px solid var(--line);color:var(--ink);background:var(--card);border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.acts button{min-height:36px;min-width:44px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--mute);font:inherit;font-size:.82em;cursor:pointer}
+.acts button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.acts button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.date{font-size:.82em;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.empty{padding:40px 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header class="mast">
+  <svg class="stars" aria-hidden="true"><g fill="#fff"><circle cx="8%" cy="20%" r="1.2" opacity=".8"/><circle cx="22%" cy="12%" r="1"/><circle cx="35%" cy="30%" r=".8" opacity=".6"/><circle cx="48%" cy="10%" r="1.3" opacity=".9"/><circle cx="62%" cy="24%" r="1" opacity=".7"/><circle cx="74%" cy="14%" r=".9"/><circle cx="90%" cy="34%" r="1.1" opacity=".7"/><circle cx="14%" cy="44%" r=".8" opacity=".5"/><circle cx="56%" cy="40%" r=".7" opacity=".5"/></g><circle cx="82%" cy="22%" r="22" fill="#f2c46b"/><circle cx="84.4%" cy="19%" r="20" fill="#121a35"/></svg>
+  <div class="rtb" role="toolbar" aria-label="أدوات القراءة"><button type="button" id="fsDown" aria-label="تصغير الخط">أ−</button><button type="button" id="fsUp" aria-label="تكبير الخط">أ+</button><button type="button" id="rtb-dark" aria-pressed="false">الوضع الليلي</button></div>
+  <div class="wrap">
+    <h1>نشرة المساء اليومية</h1>
+    <div class="d" id="date">جارٍ تحميل عدد اليوم…</div>
+    <div class="meta" id="meta"></div>
+    <ul class="toc" id="toc"></ul>
+  </div>
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 C220 70 400 104 620 86 S1000 66 1200 90 V120 H0Z" fill="var(--bg)"/></svg>
+</header>
+<main class="wrap" id="main"><div class="empty" id="status">جارٍ تحميل عدد اليوم…</div></main>
+<footer class="wrap">تصدر كل مساء الساعة 8 بتوقيت السعودية. أزرار 👍/👎 تعلّم النشرة ذوقك، و«إلى العقل الثاني» يرسل المادة إلى ويكي العقل الثاني في العدد التالي.</footer>
+<script type="application/json" id="edition">{"date": "2026-12-25", "displayDate": "الجمعة 25 ديسمبر 2026", "generatedAt": "8:00 م بتوقيت السعودية", "editorNote": ["باب خلفي في أداة anacron بقي نحو عام في دبيان، وكشفه تدقيق لأمن غوغل.", "كتاب جديد يقرأ اختفاء أغاثا كريستي أحد عشر يوماً عام 1926 بوصفه انهياراً نفسياً لا حيلة دعائية.", "ابن خلدون يشرح الجبر والمقابلة: الشيء والمال والعدد، والمعادلات الست.", "ابن الرومي يُطلب منه بيع داره، فيفسّر لماذا نحنّ إلى الأوطان.", "«حسن السؤال نصف العلم»: لماذا عدّ الشرّاح السؤال الجيد علماً لا جهلاً."], "items": [{"n": 1, "section": "📰 الصفحة الأولى", "title": "باب خلفي في anacron عاش نحو عام في دبيان: ملف من 4 كيلوبايت في /tmp يكفي لتشغيل أوامر بصلاحيات الجذر", "verify": "مصدران مستقلان", "description": "أعلن فريق أمن غوغل في قائمة oss-security ليلة 23 ديسمبر بتوقيت أمريكا (صباح 24 بتوقيت الرياض) أنه وجد، أثناء تدقيق حزم دبيان، باباً خلفياً في anacron، وهي الأداة التي تشغّل المهام الدورية على الأجهزة التي لا تعمل طوال اليوم، في الإصدارات من 2.3-46 إلى 2.3-53. دخل الباب عبر تعديل قُدّم على أنه إصلاح لعلّة مسجّلة، فأضاف فحصاً بالبصمة، لكنه خبّأ بصمة سرية مموّهة داخل مصفوفة رسائل الخطأ في الملف readtab.c. الآلية: إذا وجد البرنامج في /tmp ملفاً باسم anacron- تتبعه سبعة أحرف حجمه 4 كيلوبايت بالضبط وتطابقت بصمته SHA-256 مع البصمة المخبّأة، نفّذ محتواه أمراً بصلاحيات الجذر وأخفى المهمة من السجلات. فهو رفع صلاحيات لمن يملك حساباً على الجهاز، لا اختراق عن بعد. وعنوان الإعلان يؤرخ الباب منذ ديسمبر 2025، ويقول ماثيو غاريت إنه ووصل إلى فرع Testing في دبيان وإلى Ubuntu 26.10، وخلافاً لباب xz لم يترك أثراً في الأداء يلفت الانتباه. ويذكر غاريت أن نموذجاً لغوياً من الفئة المتوسطة عدّ التعديل مريباً، وأن أصغر نموذج من المورّد نفسه وجد الباب في الملف الثنائي دون قراءة المصدر، ويطرح سؤالاً مفتوحاً: هل يصح أن يعتمد حماة البرمجيات الحرة على نماذج مغلقة؟ لم يذكر الإعلان بعدُ رقم ثغرة ولا الإصدار المصحَّح.", "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12", "via": "إعلان أمن غوغل في oss-security، ومقال ماثيو غاريت «Anacron was backdoored, what now» (codon.org.uk/~mjg59)"}, {"n": 2, "section": "📰 الصفحة الأولى", "title": "«أحد عشر يوماً»: لورا تومسون تقرأ اختفاء أغاثا كريستي عام 1926 بوصفه انهياراً لا حيلة", "verify": "مؤكد من المصدر", "description": "في كتابها الجديد «أحد عشر يوماً» (224 صفحة) تعود الناقدة البريطانية لورا تومسون إلى أشهر اختفاء في تاريخ الأدب. ليلة 3 ديسمبر 1926 خرجت كريستي، وعمرها 36 عاماً، من بيتها في سانينغديل بسيارتها «موريس كاولي»، فوُجدت السيارة صباح اليوم التالي مهجورة عند حافة حفرة طباشير، واختلفت الصحف في وصف مكانها. وبعد نحو أحد عشر يوماً من البحث عُثر عليها في فندق «ذا سوان» بهاروغيت في يوركشاير، نازلة باسم تيريزا نيل، مستعيرةً لقب نانسي نيل، المرأة التي أراد زوجها الزواج بها. ترفض تومسون تفسيرَي الحيلة الدعائية ومحاولة توريط الزوج، وترى الحادثة ذروة عام من الانكسارات: موت أمها، والانتقال إلى بيت لم تألفه، وتوقفها عن الكتابة، ثم طلب زوجها الطلاق. وتستند إلى رسالة أرسلتها كريستي إلى شقيق زوجها تخبره بوجهتها، وإلى روايتها «بورتريه غير مكتمل»، وإلى أحاديث سابقة مع ابنتها روزاليند هيكس. نُشر العرض في 23 ديسمبر.", "url": "https://aawsat.com/%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%88%D9%81%D9%86%D9%88%D9%86/%D9%83%D8%AA%D8%A8/5355998-%D8%B9%D9%84%D9%89-%D8%AE%D8%B7%D9%89-%D9%85%D9%84%D9%83%D8%A9-%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9-11-%D9%8A%D9%88%D9%85%D8%A7%D9%8B-%D9%81%D9%8A-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A3%D8%BA%D8%A7%D8%AB%D8%A7-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A-%D9%88%D8%AA%D8%B4%D8%B1%D9%8A%D8%AD-%D8%A3%D8%B3%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1", "via": "الشرق الأوسط"}, {"n": 3, "section": "🧩 الوكلاء والبوتات", "title": "كيف تجرّب النماذج المفتوحة في بوتاتك؟ دليل عملي تصدّر Hacker News بأكثر من 1200 نقطة", "description": "كتب صاحب الحساب abalashov على GitHub دليلاً قصيراً لمن اعتاد Claude Code ويريد تجربة النماذج المفتوحة. في السحابة عبر OpenRouter يقترح Kimi K3 للفئة العليا، ويعدّ GLM 5.3 وDeepSeek V4 Pro بدائل متقاربة. وللاستعمال اليومي DeepSeek V4.1 Flash أو GLM 5.3 Flash، ويقدّر أنهما يبلغان نحو 90% من جودة النماذج العليا، مع توفير كبير حين تُعاد مقدمة الطلب نفسها فتُقرأ من الذاكرة المخبّأة. محلياً: على ماك بذاكرة 64–128 جيجابايت نموذج Qwen4-35B-A3B بنسخة MLX مضغوطة إلى 4 بتات، وعلى بطاقة NVIDIA منزلية Qwen3.8-27B مضغوطاً عبر vLLM. والمصطلحان اللذان ينصح بتعلّمهما: MLX لأجهزة أبل وGGUF لغيرها. ومن الأحزمة: OpenCode أقربها لمستعمل Claude Code، وGoose له تطبيق مكتبي ويعمل أيضاً بلا واجهة خلف البوتات، وReasonix مصمم ليستفيد من ذاكرة DeepSeek المخبّأة في السياقات الطويلة، وينبّه إلى أن بياناته تذهب إلى الصين. ويكفي رصيد 10–20 دولاراً للتجربة. وتحفّظاته: لا تعتمد على المقاييس العامة، والخصوصية ثقة بالمزوّد لا يمكن التحقق منها. لمن يشغّل بوتات مجدولة مثل روتيناتك، فإن تشغيل المهمة نفسها على نموذج Flash ومقارنة الناتج طريقة رخيصة لمعرفة أين يكفي النموذج الأرخص.", "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0"}, {"n": 4, "section": "🧭 تحليل ورأي", "title": "لماذا يرى بعض الناس «المشكلة الصعبة للوعي» لغزاً عميقاً ويراها آخرون لا شيء؟ سكوت ألكسندر اختبر فرضيته فسقطت", "description": "«المشكلة الصعبة» سؤال الفيلسوف ديفيد تشالمرز: كيف تنشأ التجربة الذاتية من مادة فيزيائية؟ ينقسم الناس حولها انقساماً حاداً، فخمّن سكوت ألكسندر أن الانقسام يعكس فروقاً نفسية: فقدان القدرة على التخيّل البصري، أو الإحساس بانفصال الذات عن الواقع، أو ضعف الإحساس بإشارات الجسد. سأل قرّاء مدونته في استبيانها السنوي أن يقدّروا المشكلة من 1 («بلا معنى») إلى 5 («حقيقية ومدهشة»). المتوسط 3.33، وجاء فاقدو التخيل البصري 3.36 والمكتئبون 3.35، أي لا فرق يُذكر، ولم يؤثر الجنس ولا الذكاء ولا الاتجاه السياسي. أوضح الفروق: المتدينون والروحانيون يجدونها أكثر غموضاً، ومن يرى النماذج اللغوية واعية يميل إلى الاستخفاف بها. وما يستحق التعلّم هنا الأمانة المنهجية: فرضية جميلة، واختبار بسيط، ونتيجة سلبية منشورة كما هي، مع تنبيهه إلى أن بعض الفروق الصغيرة قد يكون من عادات المجيبين في الاستبيان لا من موقفهم الفلسفي. الحدّ: العينة قرّاء مدونة واحدة لا تمثّل الناس.", "url": "https://www.astralcodexten.com/p/the-hard-problem-of-consciousness", "author": "سكوت ألكسندر"}, {"n": 5, "section": "📚 تعلّم", "title": "«الافتتان لا يُصنع»: باتريك كري يشرح لماذا يختفي السحر حين نحاول التحكم فيه", "description": "تعرض ماريا بوبوفا كتاب «الفن والافتتان: كيف تعمل الدهشة» للأنثروبولوجي باتريك كري، وتطبّقه على الحب. فكرته المركزية: «الافتتان ليس شيئاً تفعله، بل شيء يحدث لك»؛ فحين نحاول صناعته، أو نريد من الآخر أن يتصرف كما نشاء، يتبدد. وهو «علائقي في جوهره»، ينشأ بين طرفين، وغالباً عبر الاختلاف لا التشابه، وقد تكون الصداقة فيه عميقة كالحب. وتفرّق بوبوفا بين افتتان صادق يأتي من غير توقع ويقاوم السيطرة، وافتتان زائف، كما تنقل عن أودن، نريد فيه أن نمتلك الآخر أو أن يمتلكنا. والتشبيه الذي تختم به: علاقة العازف بالموسيقى، تقترب منها وتتلقاها لكنك لا تمتلكها. ويصلح هذا للمعلّم أيضاً: ما يُنتظر بإكراه، كالدهشة عند الطالب، يُهيَّأ له المكان ولا يُفرض.", "url": "https://www.themarginalian.org/2026/12/23/love-enchantment/"}, {"n": 6, "section": "💡 فكرة معرفية", "kind": "knowledge", "domain": "رياضيات", "title": "ابن خلدون يشرح «الجبر والمقابلة»: ثلاثة أجناس ومعادلات ست", "description": "يعرّف ابن خلدون الجبر في مقدمته بأنه «صناعة يُستخرج بها العدد المجهول من قِبَل المعلوم المفروض إذا كان بينهما نسبة تقتضي ذلك». ثم يشرح المصطلحات: المجهول يُسمّى «الشيء» لأن كل مجهول من جهة إبهامه شيء، وهو أيضاً «الجذر»، ومربعه «المال»، والثابت «العدد». فالمسألة تتحول إلى معادلة بين هذه الأجناس، ثم تأتي العمليتان اللتان أعطتا العلم اسمه: «يقابلون بعضها ببعض» أي يحذفون المقادير المتماثلة من الطرفين، و«يجبرون ما فيها من الكسر حتى يصير صحيحاً» أي يتمّمون الناقص، ثم «يحطّون المراتب إلى أقل الأسوس» حتى لا يبقى إلا الأجناس الثلاثة. وعندها لا تبقى إلا ست صور، لأن المعادلة «بين عدد وجذر ومال مفردة أو مركبة تجيء ستة»: ثلاث بسيطة (مال يعدل جذوراً، مال يعدل عدداً، جذور تعدل عدداً)، وثلاث مركبة يجتمع فيها جنسان في طرف. ومثال الخوارزمي المشهور من الصور المركبة: «مال وعشرة أجذار يعدل تسعة وثلاثين درهماً»، أي س² + 10س = 39، وجوابه 3. ويذكر ابن خلدون أن أول من كتب فيه الخوارزمي ثم أبو كامل شجاع بن أسلم، وأنه بلغه أن بعض رياضيي المشرق تجاوز الصور الست إلى أكثر من عشرين، وأتبعها ببراهين هندسية؛ وهو وصف يطابق عمل عمر الخيام في معادلات الدرجة الثالثة، وإن لم يسمّه. وكلمة algebra نفسها جاءت من «الجبر»، والعمليتان ما زالتا خطوتين أساسيتين في حل أي معادلة.", "url": "https://app.turath.io/book/12320?page=634", "via": "ابن خلدون، المقدمة، فصل العلوم العددية"}, {"n": 7, "section": "🕌 دين وتراث", "title": "«حسن السؤال نصف العلم»: كيف يكون السؤال علماً وهو صادر عن جهل؟", "description": "العبارة محفوظة من كلام التابعين، فقد رواها ابن أبي الدنيا عن الحسن البصري، ورُويت عن سليمان بن يسار؛ أما رفعها إلى النبي ﷺ، كما عند البيهقي في «شعب الإيمان» والطبراني، فلا يصح، فقد قال أبو حاتم الرازي إن إسنادها «باطل» وفيه راويان مجهولان. والأهم شرح معناها. يقول الطيبي: السائل الفطن «يسأل عما يهمّه وما هو بشأنه أعنى، وهذا يحتاج إلى فضل تمييز بين مسؤول ومسؤول»، فإذا ظفر بجوابه كمل علمه. ويزيد عبد الحق الدهلوي في «لمعات التنقيح»: «العلم سؤال وجواب، وحسن السؤال عبارة عن تنقيح المسؤول وتحقيقه بجميع الشقوق والاحتمالات حتى يأتي الجواب وافياً»، فلا يصح الاعتراض بأن السؤال ناشئ عن جهل. ويذكر الطيبي أن قولهم «لا أدري نصف العلم» يُحمل على المعنى نفسه: أن تعرف حدود ما تعرف. ولهذا عدّ أصحاب كتب آداب الطلب، كالخطيب البغدادي في «الفقيه والمتفقه» والنووي، التلطفَ في السؤال وحسن الخطاب من أدب التلميذ مع شيخه. وهي قاعدة يعرفها كل مشرف على طالب دراسات عليا: نصف البحث صياغة السؤال.", "url": "https://app.turath.io/book/145212?page=4750", "via": "عبد الحق الدهلوي، لمعات التنقيح في شرح مشكاة المصابيح"}, {"n": 8, "section": "📜 ثقافة وأدب", "kind": "poem", "poet": "ابن الرومي", "title": "ابن الرومي حين أُريد على بيع داره: لماذا نحنّ إلى الأوطان؟", "verses": [["فقد ألفته النفس حتى كأنه", "لها جسد إن غاب غودرت هالكا"], ["وحبب أوطان الرجال إليهم", "مآرب قضاها الشباب هنالكا"]], "description": "يورد الزمخشري في «ربيع الأبرار» هذه الأبيات تحت عنوان «ابن الرومي وقد أريد على بيع منزله»، أي ضُغط عليه ليبيع داره، ويفتتحها بقَسَم: «ولي وطن آليت أن لا أبيعه / وأن لا أرى غيري له الدهر مالكا». في البيت الأول هنا يجعل الدار جسداً للنفس: إن غاب عنها هلكت. والبيت الثاني هو المشهور، وفيه تعليل لا وصف: الأوطان لا تُحبّ لذاتها، بل لأن الشباب قضى فيها «مآربه» أي حاجاته وأوطاره، ويتمّه بيت بعده: «إذا ذكروا أوطانهم ذكّرتهم / عهود الصبا فيها فحنّوا لذلكا». ولهذا قال النويري في «نهاية الأرب» إن ابن الرومي «أول من بيّن السبب في حب الوطن». وللآمدي في «الموازنة» رأي آخر: أن ابن الرومي أخذ المعنى من بيت بشار: «تذكّر من أحببت إذ أنت يافع / غلام فمغناه إليك حبيب».", "url": "https://app.turath.io/book/10668?page=294", "via": "الزمخشري، ربيع الأبرار؛ والنويري، نهاية الأرب"}, {"n": 9, "section": "🗂️ من مكتبتك", "libDate": "9 فبراير 2026", "title": "«موسوعة السرد العربي: سيرة كتاب»: عبد الله إبراهيم يكتب قصة كتابه هو", "description": "من مداخل مكتبتك تغريدة تصف الكتاب بأنه من نوادر التأليف العربي: أديب يكتب سيرة كتاب ألّفه. الناقد العراقي عبد الله إبراهيم بدأ مشروعه بذرةً في الثمانينيات، وصدر أول مرة بعنوان «السردية العربية» مطلع 1992، ثم كبر حتى صار «موسوعة السرد العربي» في تسعة أجزاء صدرت طبعتها الأخيرة عن مؤسسة محمد بن راشد آل مكتوم عام 2016، وعاش المؤلف المشروع بين العراق وليبيا وقطر. في «سيرة كتاب» (المؤسسة العربية للدراسات والنشر، بيروت، 2021) يتتبع نمو الموسوعة وإعدادها المنهجي، ومصطلحاته مثل «التخيّل التأريخي»، ويُلحق يومياته وتقريرين لخبيرين في دار الشؤون الثقافية ببغداد، التي اشترطت تعديلاً جذرياً لصفحات من الكتاب لنشره، فاتجه به إلى بيروت. يسمّي المؤلف هذا النوع «السيرة الخاصة»: لا ذاتية ولا غيرية.", "url": "https://www.alquds.co.uk/موسوعة-السرد-العربي-سيرة-كتاب/", "via": "فاضل عبود التميمي، القدس العربي"}, {"n": 10, "section": "🗂️ من مكتبتك", "libDate": "3 يوليو 2025", "title": "«رياضيات بلا أعداد» لميلو بيكمان: جولة مصوّرة في الطوبولوجيا والتحليل والجبر", "description": "حفظتَ تغريدة تصف الكتاب بأنه «غريب وجميل» يعرض الأبعاد واللانهاية والمجموعات بأسلوب بصري بلا معادلات. بحسب ناشره (بنغوين، 2021) أنهى بيكمان مقررات رياضيات للدراسات العليا وهو في السادسة عشرة طالباً في هارفارد، والكتاب «جولة مصوّرة في البنى والأنماط التي نسميها رياضيات» عبر فروعها المجردة الثلاثة: الطوبولوجيا والتحليل والجبر، بأسئلة مثل «كم شكلاً يوجد؟» و«هل يوجد ما هو أكبر من اللانهاية؟». ويصلح مصدراً لصور ذهنية وأسئلة افتتاحية قبل الرموز، كأن يبدأ مقرر الجبر الخطي بسؤال: ما معنى أن يكون للفضاء بُعد؟", "url": "https://www.penguinrandomhouse.com/books/609844/math-without-numbers-by-milo-beckman/"}], "notes": {}}</script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const plain=t=>String(t??'').replace(/[ً-ٰٟۖ-ۭـ]/g,'');
+let B=null,DB=null;const FB={};
+const fid=x=>`${B.date}_${x.n}`;
+function poem(x){
+  const v=Array.isArray(x.verses)?x.verses:String(x.description||'').split(/\s*[\/\n]\s*/).filter(Boolean).map(l=>[l]);
+  return `<div class="poem">${v.map(b=>Array.isArray(b)&&b.length>1?`<div class="bayt"><span class="s">${esc(plain(b[0]))}</span><span class="sep" aria-hidden="true">✦</span><span class="a">${esc(plain(b[1]))}</span></div>`:`<span class="line">${esc(plain(Array.isArray(b)?b[0]:b))}</span>`).join('')}</div>${x.poet?`<div class="poet" data-poet="${esc(x.poet)}">${esc(x.poet)}</div>`:''}`;
+}
+function item(x){
+  const u=safeUrl(x.url);
+  const t=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title);
+  const vf=x.verify?`<span class="chip${/قيد/.test(x.verify)?' pend':''}">${esc(x.verify)}</span>`:'';
+  let body='';
+  if(x.kind==='poem')body=poem(x);
+  else if(x.kind==='knowledge')body=`<div class="know">${x.domain?`<div class="dom">${esc(x.domain)}</div>`:''}<p>${esc(x.description)}</p></div>`;
+  else{ if(x.quote)body+=`<blockquote>${esc(x.quote)}${x.author?` — ${esc(x.author)}`:''}</blockquote>`; if(x.description)body+=`<p>${esc(x.description)}</p>`; }
+  if(x.comment)body+=`<div class="comment">${esc(x.comment)}</div>`;
+  const dt=x.libDate?`<span class="date">${esc(x.libDate)}</span>`:'';
+  const acts=`<div class="acts" data-n="${esc(x.n)}">${dt}<button data-c="1">نسخ</button><button data-b="1" aria-pressed="false" hidden>إلى العقل الثاني</button><button data-v="1" aria-pressed="false" aria-label="أعجبني" hidden>👍</button><button data-v="-1" aria-pressed="false" aria-label="لم يعجبني" hidden>👎</button></div>`;
+  return `<article class="it"><div class="n">${esc(x.n)}</div><div><h3>${t}${vf}</h3>${body}${u?`<div class="src">${esc(host(u))}${x.via?` · عبر ${esc(x.via)}`:''}</div>`:''}${acts}</div></article>`;
+}
+function paint(){
+  for(const el of document.querySelectorAll('.acts')){
+    const f=FB[`${B.date}_${el.dataset.n}`]||{};
+    el.querySelector('[data-v="1"]').setAttribute('aria-pressed',f.vote===1);
+    el.querySelector('[data-v="-1"]').setAttribute('aria-pressed',f.vote===-1);
+    const b=el.querySelector('[data-b]');b.setAttribute('aria-pressed',!!f.brain);b.textContent=f.brain?'في العقل الثاني ✓':'إلى العقل الثاني';
+  }
+}
+const busy={};
+async function act(n,kind,val){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x||!DB)return;
+  const id=fid(x);if(busy[id])return;busy[id]=1;
+  const prev=FB[id]||{};const next={date:B.date,n:x.n,section:x.section,title:x.title,url:x.url||'',vote:prev.vote||0,brain:!!prev.brain};
+  if(kind==='v')next.vote=prev.vote===val?0:val;else next.brain=!prev.brain;
+  next.updatedAt=new Date().toISOString();FB[id]=next;paint();
+  try{await DB.collection('feedback').doc(id).set(next)}catch(e){FB[id]=prev;paint()}
+  busy[id]=0;
+}
+async function copy(btn,n){
+  const x=B.items.find(i=>String(i.n)===String(n));if(!x)return;
+  try{await navigator.clipboard.writeText([x.title,x.description||'',x.url||''].filter(Boolean).join('\n'));btn.textContent='نُسخ ✓'}catch(e){btn.textContent='تعذّر النسخ'}
+  setTimeout(()=>btn.textContent='نسخ',1600);
+}
+async function initDb(){
+  try{DB=await claude.use('db')}catch(e){DB=null}
+  if(!DB||!B)return;
+  try{const q=await DB.collection('feedback').where('date','==',B.date).get();for(const d of q.docs)FB[d.id]=Object.assign({},d.data())}catch(e){return}
+  for(const b of document.querySelectorAll('.acts [hidden]'))b.hidden=false;
+  paint();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.acts button');if(!b)return;const n=b.closest('.acts').dataset.n;if(b.dataset.c)copy(b,n);else if(b.dataset.v)act(n,'v',Number(b.dataset.v));else act(n,'b')});
+function render(b){
+  B=b;
+  document.getElementById('date').textContent=b.displayDate||b.date||'';
+  const items=Array.isArray(b.items)?b.items:[];
+  document.getElementById('meta').textContent=items.length?`${items.length} مادة`+(b.generatedAt?` · أُعدّ ${b.generatedAt}`:''):'';
+  const order=[],groups={};
+  for(const x of items){const s=x.section||'أخرى';if(!groups[s]){groups[s]=[];order.push(s)}groups[s].push(x)}
+  const notes=b.notes||{};
+  const ed=Array.isArray(b.editorNote)&&b.editorNote.length?`<div class="editor"><b>ملاحظة المحرر</b><ul>${b.editorNote.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';
+  document.getElementById('main').innerHTML=ed+(order.length?order.map((s,i)=>`<section class="sec" id="s${i}"><h2>${esc(s)}</h2>${notes[s]?`<p class="note">${esc(notes[s])}</p>`:''}${groups[s].map(item).join('')}</section>`).join(''):(ed?'':'<div class="empty">لا يوجد عدد منشور بعد.</div>'));
+  document.getElementById('toc').innerHTML=order.map((s,i)=>`<li><a href="#s${i}">${esc(s)}</a></li>`).join('');
+}
+const root=document.documentElement,dk=document.getElementById('rtb-dark');
+const setTheme=t=>{if(t)root.dataset.theme=t;const on=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;dk.setAttribute('aria-pressed',on);dk.textContent=on?'الوضع النهاري':'الوضع الليلي'};
+let th=null;try{th=localStorage.getItem('nashra-theme')}catch(e){}
+setTheme(th);
+dk.addEventListener('click',()=>{const on=dk.getAttribute('aria-pressed')==='true';const t=on?'light':'dark';setTheme(t);try{localStorage.setItem('nashra-theme',t)}catch(e){}});
+const FS=[0.88,1,1.12,1.25,1.4,1.6];let fi=1;
+try{const v=Number(localStorage.getItem('nashra-fs'));if(FS.includes(v))fi=FS.indexOf(v)}catch(e){}
+const applyFs=()=>{root.style.setProperty('--k',FS[fi]);document.getElementById('fsDown').disabled=fi===0;document.getElementById('fsUp').disabled=fi===FS.length-1;try{localStorage.setItem('nashra-fs',String(FS[fi]))}catch(e){}};
+document.getElementById('fsUp').addEventListener('click',()=>{if(fi<FS.length-1){fi++;applyFs()}});
+document.getElementById('fsDown').addEventListener('click',()=>{if(fi>0){fi--;applyFs()}});
+applyFs();
+const fail=()=>{const st=document.getElementById('status');if(st)st.textContent='تعذّر تحميل العدد، أعد فتح الصفحة.'};
+const timer=setTimeout(fail,10000);
+Promise.resolve().then(()=>JSON.parse(document.getElementById('edition').textContent)).then(b=>{clearTimeout(timer);render(b);initDb()}).catch(()=>{clearTimeout(timer);fail()});
+}
+</script>
+</body>
+</html>
