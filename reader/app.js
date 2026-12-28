@@ -7,7 +7,7 @@ const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const AG={'claude-am':['موجز Claude الصباحي','Claude صباحًا'],muse:['موجز Muse','Muse'],instinct:['موجز Instinct','Instinct'],'claude-pm':['نشرة Claude المسائية','Claude مساءً'],grok:['نشرة تويتر من Grok','Grok'],hermes:['نشرة Hermes التجريبية','Hermes'],early:['الموجز الصباحي الأول','الموجز الأول'],podcast:['حلقات البودكاست','بودكاست'],evening:['قراءات المساء','قراءات المساء'],fawaid:['الفوائد','الفوائد'],prompts:['البرومبتات','البرومبتات'],digest:['الموجز','الموجز']};
 const EDN={noon:'طبعة الظهيرة',trial:'طبعة تجريبية موسعة',reads:'قراءات المساء',first:'النسخة الأولى'};
-const TP={ai:'الذكاء الاصطناعي',dev:'البرمجة والأدوات',sci:'الرياضيات والعلوم',soc:'المجتمع والاقتصاد',cul:'الثقافة والكتب',her:'التراث والدين',poe:'شعر',spo:'كرة القدم',lib:'من محفوظاتك في X',pod:'البودكاست',nxt:'مواعيد ومتابعة'};
+const TP={ai:'الذكاء الاصطناعي',dev:'البرمجة والأدوات',sci:'الرياضيات والعلوم',soc:'المجتمع والاقتصاد',cul:'الثقافة والكتب',her:'التراث والدين',poe:'شعر',lib:'من محفوظاتك في X',pod:'البودكاست',nxt:'مواعيد ومتابعة',spo:'كرة القدم'};
 const PM=a=>/^(claude-pm|grok|hermes|podcast|evening|fawaid)$/.test(a);
 const RK=['claude-am','muse','instinct','early','claude-pm','grok','hermes','evening','fawaid','podcast'];
 const MN='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' '),DN='الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت'.split(' ');
@@ -66,7 +66,7 @@ function sink(id){
   const g=e.parentElement,root=$('pl')||$('fw')||app.querySelector('.w');let z=root.querySelector('.rdz');
   if(!z){root.insertAdjacentHTML('beforeend',zone(['']));z=root.querySelector('.rdz');z.querySelector('summary span').textContent=0}
   e.classList.remove('big');z.querySelector('.g').prepend(e);const c=z.querySelector('summary span');c.textContent=+c.textContent+1;
-  if(!g.querySelector('.it')&&!g.querySelector('.rest')){g.hidden=true;const h=g.previousElementSibling;if(h&&/^H[23]$/.test(h.tagName))h.hidden=true}
+  if(!g.querySelector('.it,.fx')&&!g.querySelector('.rest')){g.hidden=true;const h=g.previousElementSibling;if(h&&/^H[23]$/.test(h.tagName))h.hidden=true}
 }
 async function mark(id){
   const on=READ[id];if(!await write('read',id,on?null:{at:new Date().toISOString()},READ))return;
@@ -146,6 +146,29 @@ const sh=(a,b)=>{let n=0;for(const w of a)if(w.length>3&&b.has(w))n++;return n};
 function liking(x){const T=taste(),w=tk(x.t);let p=0;
   for(const d of T.dn){const n=sh(w,d);if(n>=2)p-=n}for(const u of T.up)if(sh(w,u)>=2)p+=1;
   if((T.net.s[x.s]||0)<=-2)p-=2;if((T.net.h[host(x.u)]||0)<=-2)p-=2;return p}
+/* تبويب العدد: التقويم في رأس العدد، والمباريات في جدول واحد آخره */
+const FB=/×|مباراة|مباريات|مواجهة|مواجهتي|مواجهتَي|الدوري|دوري أبطال/;
+function fixt(t,d){
+  const m=/^\s*([^×]{2,30}?)\s*×\s*(.+)$/.exec(t);if(!m)return null;
+  const b=m[2].split(/\s*(?:—|–|\(|،|:|\d|\s-\s|\s(?:غد|الليلة|اليوم|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت))/)[0].trim(),c=/(\d{1,2}):(\d{2})\s*(م|ص)/.exec(t);if(!b||!c)return null;
+  const x=new RegExp('(\\d{1,2})\\s+('+MN.join('|')+')(?:\\s+(\\d{4}))?').exec(t),w=D(d);let D0;
+  if(x){const mo=MN.indexOf(x[2]);D0=new Date(+x[3]||w.getFullYear()+(mo<w.getMonth()-6?1:0),mo,+x[1])}else{D0=new Date(w);if(/غد/.test(t))D0.setDate(D0.getDate()+1)}
+  D0.setHours(+c[1]%12+(c[3]==='م'?12:0),+c[2]);
+  const P=[...t.matchAll(/\(([^)]*)\)/g)].map(z=>z[1]),tv=P.find(z=>/bein|ssc|mbc|شاهد|قناة|starz|ثمانية|dazn/i.test(z))||'';
+  return {h:m[1].replace(/^نتيجة\s+/,'').trim(),a:b,at:D0,tv:tv.replace(/SPORTS\s*/i,'')}}
+function desk(LL,live){
+  const A=[],F={};
+  const L=LL.map(({s,i})=>({s,i:{...i,items:i.items.flatMap(x=>{
+    if(x.k==='alm'||/^التقويم (الزراعي|الشعبي)$/.test(x.s||'')){A.push({x,s});return []}
+    if(x.k!=='nxt'||!FB.test(x.t))return [x];
+    const f=fixt(x.t,s.date);if(f){const k=[norm(f.h),norm(f.a)].sort().join('|')+iso(f.at);if(!F[k]||!F[k].tv&&f.tv)F[k]={...f,u:x.u||(F[k]||{}).u}}
+    if(f&&!/:\s*\S{3}/.test(x.t.replace(/\d:\d/g,''))||/^(بقية )?مباريات/.test(x.t))return [];
+    return [{...x,k:'spo'}]})}}));
+  const fx=Object.values(F).filter(f=>!live||f.at>Date.now()-2*36e5).sort((a,b)=>a.at-b.at);
+  const al=A.sort((a,b)=>b.s.date.localeCompare(a.s.date));
+  return {L,al:al.filter(z=>z.s.date===al[0].s.date),fx}}
+const almanac=A=>{if(!A.length)return '';const m=A.find(z=>/زراعي/.test(z.x.s))||A[0];return `<details class="alm"><summary><span>${ic('nxt')}</span><b>التقويم الزراعي</b><em>${esc(m.x.t)}</em></summary>${A.map(z=>`<p>${esc(z.x.d||z.x.t)}${safe(z.x.u)?` <a href="${esc(z.x.u)}" target="_blank" rel="noopener">المصدر</a>`:''}</p>`).join('')}</details>`};
+const fxCard=F=>{if(!F.length)return '';let d='';return `<article class="it fx"><h3>المباريات القادمة</h3><p class="mt">بتوقيت السعودية</p>${F.map(f=>{const q=iso(f.at),n=q!==d;d=q;return `${n?`<h4>${esc(long(q))}</h4>`:''}<div><time>${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')}</time><span>${esc(f.h)} × ${esc(f.a)}</span><small dir="auto">${esc(f.tv)}</small></div>`}).join('')}</article>`};
 const sec=(k,t,n)=>`<h2 class="tp" id="t-${k}"><i>${ic(k)}</i>${esc(t)}${n?`<small>${n}</small>`:''}</h2>`;
 const fail='<div class="w msg">تعذّر فتح هذه الصفحة. أعد المحاولة بعد لحظات.</div>';
 const WAIT=['claude-am','muse','instinct','claude-pm','grok','evening','fawaid','prompts'];
@@ -167,13 +190,13 @@ async function auto(d,t){
   const all=days(),k=all.indexOf(d);let ss=ofDay(d),old=[];
   if(k===all.length-1&&k)old=ofDay(all[k-1]).filter(s=>PM(s.a)&&s.a!=='podcast'&&!ss.some(z=>z.a===s.a));
   const LL=await Promise.all(ss.concat(old).map(async s=>({s,i:await issue(s)})));if(t!==tok)return;
-  const MA=merge(LL.filter(z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a))),M=MA.filter(z=>!isR(z.x,z.ids)),MR=MA.filter(z=>isR(z.x,z.ids)),nb=z=>new Set([...z.in].map(base)).size;for(const z of MA)z.lk=liking(z.x);const low=M.filter(z=>z.lk<0).length,kn=taste().net.k;
+  const DK=desk(LL.filter(z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a)),k===all.length-1),MA=merge(DK.L),M=MA.filter(z=>!isR(z.x,z.ids)),MR=MA.filter(z=>isR(z.x,z.ids)),nb=z=>new Set([...z.in].map(base)).size;for(const z of MA)z.lk=liking(z.x);const low=M.filter(z=>z.lk<0).length,kn=taste().net.k;
   const top=M.filter(z=>z.lk>=0&&nb(z)>1&&!/nxt|spo|pod/.test(z.k)).sort((a,b)=>nb(b)-nb(a)||len(b.x)-len(a.x)).slice(0,3);
   for(const z of M)if(z.lk>=0&&top.length<3&&!top.includes(z)&&/أهم 3|الصفحة الأولى/.test(z.x.s)&&z.k!=='spo'&&!top.some(y=>y.s.a===z.s.a))top.push(z);
-  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||b.lk-a.lk)]).filter(g=>g[1].length).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
+  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&DK.fx.length)).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
   const f=(z,c)=>item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),cut=innerWidth<760?4:6;
-  app.innerHTML=`<div class="chips"><nav aria-label="موضوعات اليوم">${(top.length?[['top','الأبرز']]:[]).concat(G.map(g=>[g[0],TP[g[0]]])).map(([k,n])=>`<button type="button" data-j="${k}">${ic(k)}${esc(n)}</button>`).join('')}</nav></div><div class="w">${top.length?sec('top','الأبرز')+`<div class="g tops">${top.map((z,i)=>f(z,i?'':'big')).join('')}</div>`:''}
-  ${G.map(([k,g])=>{more[k]=()=>g.slice(cut).map(z=>f(z)).join('');return sec(k,TP[k],g.length)+`<div class="g">${g.slice(0,cut).map(z=>f(z)).join('')}${g.length>cut?`<button type="button" class="rest" data-rest="${k}">اعرض الباقي (${g.length-cut})</button>`:''}</div>`}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
+  app.innerHTML=`<div class="chips"><nav aria-label="موضوعات اليوم">${(top.length?[['top','الأبرز']]:[]).concat(G.map(g=>[g[0],TP[g[0]]])).map(([k,n])=>`<button type="button" data-j="${k}">${ic(k)}${esc(n)}</button>`).join('')}</nav></div><div class="w">${almanac(DK.al)}${top.length?sec('top','الأبرز')+`<div class="g tops">${top.map((z,i)=>f(z,i?'':'big')).join('')}</div>`:''}
+  ${G.map(([k,g])=>{more[k]=()=>g.slice(cut).map(z=>f(z)).join('');return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx):''}${g.slice(0,cut).map(z=>f(z)).join('')}${g.length>cut?`<button type="button" class="rest" data-rest="${k}">اعرض الباقي (${g.length-cut})</button>`:''}</div>`}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
 }
 
 /* قراءات المساء */
