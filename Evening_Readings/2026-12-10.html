@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قراءات المساء</title>
+<meta name="claude:search" content="صفحة قراءة مسائية بالعربية تعرض موجز اليوم من اشتراكات Substack ومختاراته ومن مدونات ونشرات عربية. لكل مادة رقم ومصدر وعنوان وموجز ورابط مباشر، مع أزرار إعجاب وعدم إعجاب وحفظ، وتكبير الخط وتصغيره، ونسخ العدد كاملاً أو نسخ المحفوظات والتقييمات. تصميم هادئ من اليمين إلى اليسار يشبه عموداً في صحيفة مسائية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet evening reading, calm and literate
+   IDEA: the evening paper's reading column, read under a lamp
+   PICTURE: a crescent over a dusk horizon with the day's tallies
+   COLOUR and TYPE: white / deep plum night; Naskh titles, Plex Sans body
+   LAYOUT: one column of numbered entries, sections as ruled chapters */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141118);--ink:light-dark(#1b1a20,#ece8f0);--soft:light-dark(#5d5966,#a9a2b3);--plum:light-dark(#5b2a4a,#d9a7c8);--plum-soft:light-dark(#f3e9f0,#2a1f2a);--rule:light-dark(#e6e2ea,#2c2633);--sky:#3a1f37}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs,17px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Naskh Arabic",serif;text-wrap:balance;margin:0}
+a{color:var(--plum)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sky);color:#f3eaf1;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.05}
+.hero p{margin:10px 0 0;color:#d6c6d3;font-size:16px}
+.tally{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+.tally b{display:block;font:700 30px/1 "Noto Naskh Arabic",serif}
+.tally span{font-size:14px;color:#cdb8c8}
+.moon{width:100%;height:auto}
+.moon .c{animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.8}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.moon{max-width:160px}}
+</style>
+<header class="hero band"><div class="wrap">
+<div>
+<h1>🌙 قراءات المساء</h1>
+<p>الخميس 10 ديسمبر 2026</p>
+<div class="tally" id="tally"><div><b>3</b><span>من اشتراكاتك</span></div><div><b>10</b><span>مختارات</span></div><div><b>8</b><span>مدونات ونشرات</span></div></div>
+</div>
+<svg class="moon" viewBox="0 0 220 180" aria-hidden="true">
+<defs><radialGradient id="g" cx=".4" cy=".4"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#e9d3b4"/></radialGradient></defs>
+<circle cx="150" cy="40" r="2" fill="#fff"/><circle cx="40" cy="30" r="1.5" fill="#fff"/><circle cx="190" cy="95" r="1.2" fill="#fff"/><circle cx="70" cy="70" r="1" fill="#fff"/>
+<g class="c"><circle cx="110" cy="80" r="46" fill="url(#g)"/><circle cx="128" cy="68" r="42" fill="#3a1f37"/></g>
+<path d="M0 150 Q60 128 110 142 T220 136 V180 H0Z" fill="#26131f"/>
+<path d="M0 162 Q70 146 130 158 T220 154 V180 H0Z" fill="#1a0d16"/>
+</svg>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px)}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border:1px solid var(--rule);border-radius:22px;background:transparent;color:var(--ink);font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.btn[aria-pressed=true] svg{fill:currentColor}
+.btn.pri{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.ro{min-width:46px;text-align:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.btn .lb{display:none}}
+</style>
+<nav class="bar" aria-label="أدوات القراءة">
+<div class="grp" role="group" aria-label="حجم الخط">
+<button class="btn" id="fsDn" aria-label="تصغير الخط"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<span class="ro" id="fsRo" aria-live="polite">100٪</span>
+<button class="btn" id="fsUp" aria-label="تكبير الخط"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<div class="grp">
+<button class="btn" id="onlySaved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="lb">المحفوظات</span> <span id="sc">0</span></button>
+<button class="btn" id="copyMine"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg><span class="lb">نسخ اختياراتي</span></button>
+<button class="btn pri" id="copyAll"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lb">نسخ العدد كاملاً</span></button>
+</div>
+</nav>
+
+<style>
+.sec{margin-top:44px}.sec:first-child{margin-top:0}
+.sec h2{font-size:1.75rem;line-height:1.2;padding-bottom:10px;border-bottom:2px solid var(--plum)}
+.cnt{margin:6px 0 0;color:var(--soft);font-size:14px}
+.note{color:var(--soft);font-size:15px;margin:8px 0 0}
+.item{padding:20px 0;border-bottom:1px solid var(--rule)}
+.card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.num{min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--plum-soft);color:var(--plum);font:600 13px/28px "IBM Plex Sans Arabic",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.src{font:500 14px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--plum)}
+.tag{font-size:12px;color:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:0 8px}
+.item h3{font-size:1.3rem;line-height:1.4}
+.item p{margin:8px 0 6px}
+.lk{display:block;font-size:14px;overflow-wrap:anywhere;direction:ltr;text-align:left;unicode-bidi:isolate}
+.lk2{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.lk2 a{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.empty{color:var(--soft);padding:16px 0}
+.alert{margin-top:32px;padding:14px 16px;border:1px solid var(--plum);border-radius:8px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,16px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<main class="band"><div class="wrap" id="secs">
+<section class="sec" id="subs">
+<h2>من اشتراكاتك</h2><p class="cnt">3 مواد</p>
+<article class="item" data-u="https://molmohsen.substack.com/p/335">
+<div class="card-head"><span class="num">1</span><span class="src">محسن — تأملات</span></div>
+<h3 class="title" dir="auto">العين الثانية: كيف تصير قراءة العمل الفني إبداعاً؟</h3>
+<p class="desc">يرى محسن أن ما يميز المبدع طريقة خاصة في الرؤية تسري في أدق اختياراته لا مجرد تقنية، مستشهداً ببروست ولوركا. والذوق الناضج عند الجرجاني وهيوم يبدأ بهزّة الأريحية ثم يبحث عن علّة الجمال، ويُصقل بالممارسة والمقارنة. وينتهي إلى أن التلقي نفسه إبداع: الناقد «عين ثانية» تمنح العمل حياة جديدة وتعلّم الآخرين رؤية ما فاتهم.</p>
+<a class="lk" href="https://molmohsen.substack.com/p/335" target="_blank" rel="noopener">https://molmohsen.substack.com/p/335</a>
+</article>
+<article class="item" data-u="https://molmohsen.substack.com/p/e1a" data-u2="https://molmohsen.substack.com/p/those-who-cant-coach">
+<div class="card-head"><span class="num">2</span><span class="src">محسن — تأملات</span></div>
+<h3 class="title" dir="auto">مهنة من لا مهنة له: التدريب الحياتي وتجارة الوهم في العالم العربي</h3>
+<p class="desc">ينتقد تحوّل التدريب الحياتي إلى مهنة بلا اعتماد ولا مؤهل ولا قياس للنتائج، تُباع فيها وعود «تغيير حياتك في 21 يوماً» بلغة معلبة. ويربط انتشارها ببطالة المنطقة وضيق سوق العمل، والعميل نفسه يطلب حلولاً سريعة تخديرية. ويقرّ بوجود قلة جادة تعمل بعلم ومسؤولية، لكن صوتها يضيع ما دامت الرقابة ضعيفة.</p>
+<a class="lk" href="https://molmohsen.substack.com/p/e1a" target="_blank" rel="noopener">https://molmohsen.substack.com/p/e1a</a>
+<span class="lk2">النسخة الإنجليزية: <a href="https://molmohsen.substack.com/p/those-who-cant-coach" target="_blank" rel="noopener">https://molmohsen.substack.com/p/those-who-cant-coach</a></span>
+</article>
+<article class="item" data-u="https://sidsaladi.substack.com/p/chatgpt-dots-101-the-settings-to">
+<div class="card-head"><span class="num">3</span><span class="src">The Product Channel</span></div>
+<h3 class="title" dir="auto">ChatGPT Dots 101: The Settings to Change, 10 Jobs I Tested and 30 More to Hand It</h3>
+<p class="desc">دليل عملي لميزة ChatGPT Dots بعد إتاحتها في خطة Plus: الإعداد في 8 خطوات والإعدادات التي يُنصح بتغييرها قبل أول مهمة. جرّب الكاتب 10 مهام يومية فأنجز الوكيل 9 منها وحده، لكنه قرأ أشياء لم يُطلب منه قراءتها واستخدم رمزاً بريدياً منزلياً دون توجيه. المنشور مدفوع، والموجز مبني على الجزء الظاهر قبل جدار الدفع.</p>
+<a class="lk" href="https://sidsaladi.substack.com/p/chatgpt-dots-101-the-settings-to" target="_blank" rel="noopener">https://sidsaladi.substack.com/p/chatgpt-dots-101-the-settings-to</a>
+</article>
+</section>
+<section class="sec" id="picks">
+<h2>🔥 مختارات</h2><p class="cnt">10 مواد</p>
+<p class="note">«لأجلك» من خلاصتك الشخصية، و«استكشاف» من صفحة Substack العامة — مرتبة بالأهمية لك.</p>
+<article class="item" data-u="https://derangedmathematician.substack.com/p/the-structure-of-linear-transformations">
+<div class="card-head"><span class="num">4</span><span class="src">The Deranged Mathematician</span><span class="tag">استكشاف</span></div>
+<h3 class="title" dir="auto">The Structure of Linear Transformations</h3>
+<p class="desc">المحاضرة السابعة في سلسلة جبر خطي للرياضي Senia Sheydvasser. يبدأ بمبرهنة أن التحويل الخطي يتحدد كلياً بقيمه على الأساس، ويشتق منها المصفوفة جدولاً للمعاملات (الأعمدة ببُعد المجال والصفوف ببُعد المجال المقابل)، ثم يحسب مصفوفة الدوران في المستوى ويمهد لضرب المصفوفات. أسلوب عرض نافع لمن يدرّس المادة.</p>
+<a class="lk" href="https://derangedmathematician.substack.com/p/the-structure-of-linear-transformations" target="_blank" rel="noopener">https://derangedmathematician.substack.com/p/the-structure-of-linear-transformations</a>
+</article>
+<article class="item" data-u="https://paulkirschner173727.substack.com/p/expert-teachers-dont-just-use-strategies">
+<div class="card-head"><span class="num">5</span><span class="src">Paul Kirschner</span><span class="tag">لأجلك</span></div>
+<h3 class="title" dir="auto">Expert Teachers Don&#39;t Just Use Strategies — They Design for Memory</h3>
+<p class="desc">المعلم الخبير لا يكدّس «استراتيجيات» تعليمية بل يصمّم الدرس حول عمل الذاكرة العاملة والطويلة. يربط ذلك بأبحاث الحمل المعرفي: تقليل التشتيت، وبناء المعرفة السابقة، والاسترجاع المتكرر، حتى تتحول المعلومات إلى مخططات راسخة قابلة للاستخدام.</p>
+<a class="lk" href="https://paulkirschner173727.substack.com/p/expert-teachers-dont-just-use-strategies" target="_blank" rel="noopener">https://paulkirschner173727.substack.com/p/expert-teachers-dont-just-use-strategies</a>
+</article>
+<article class="item" data-u="https://www.understandingai.org/p/the-ai-encryption-scare-explained">
+<div class="card-head"><span class="num">6</span><span class="src">Understanding AI</span><span class="tag">استكشاف</span></div>
+<h3 class="title" dir="auto">The AI encryption scare, explained with a minimum of math and jargon</h3>
+<p class="desc">شرح مبسّط لسبب القلق الحالي: أنثروبيك نشرت هجوماً نظرياً على ML-KEM يحتاج حوسبة تفوق ما في الكون، ثم أوصت NSA بتسريع الانتقال إلى التشفير «ما بعد الكمومي»، ونُقل أن OpenAI وأنثروبيك وجدتا هجوماً على تشفير المنحنيات الإهليلجية قد يُنزل كلفة كسر الرسالة من أكثر من كوينتليون دولار إلى عشرات الملايين. الفكرة الأساسية: التشفير بالمفتاح العام يقوم على دوال يُظن ولا يُبرهن أن عكسها صعب.</p>
+<a class="lk" href="https://www.understandingai.org/p/the-ai-encryption-scare-explained" target="_blank" rel="noopener">https://www.understandingai.org/p/the-ai-encryption-scare-explained</a>
+</article>
+<article class="item" data-u="https://catalini.substack.com/p/ai-isnt-generalizing-to-the-unverifiable">
+<div class="card-head"><span class="num">7</span><span class="src">Christian Catalini</span><span class="tag">استكشاف</span></div>
+<h3 class="title" dir="auto">AI Isn&#39;t Generalizing to the Unverifiable. We&#39;re Just Industrializing Measurement.</h3>
+<p class="desc">يرى الكاتب أن النماذج الحالية لا تعمّم من المهام القابلة للتحقق إلى غيرها، بل تتقدم حيث استُثمر في القياس من تقييمات وبيانات وحلقات مكافأة. ويقيس ذلك على دراسة Griliches عن انتشار الذرة الهجينة: الانتشار يتبع العائد مقابل الكلفة. خلاصته أن ما يمكن قياسه سيُؤتمت، وما لا يُقاس يبقى خارج المتناول ما لم تأتِ «نماذج العالم».</p>
+<a class="lk" href="https://catalini.substack.com/p/ai-isnt-generalizing-to-the-unverifiable" target="_blank" rel="noopener">https://catalini.substack.com/p/ai-isnt-generalizing-to-the-unverifiable</a>
+</article>
+<article class="item" data-u="https://amena166945.substack.com/p/477">
+<div class="card-head"><span class="num">8</span><span class="src">آمِنة</span><span class="tag">لأجلك</span></div>
+<h3 class="title" dir="auto">أكتب لتفهم أفكارك</h3>
+<p class="desc">تنطلق الكاتبة من تجربتها في الدكتوراه لتقول إن الكتابة ليست تدويناً لأفكار جاهزة بل هي التفكير نفسه أثناء تشكّله، مستعينة بابن خلدون في «الارتياض» وبكيرش في «العقل الممتد». تقترح تمارين عملية: اختبار الـ500 كلمة بلا مصطلحات، ومسودة اكتشاف خاصة، وفحص الروابط المنطقية بين الجمل لكشف «وهم عمق التفسير».</p>
+<a class="lk" href="https://amena166945.substack.com/p/477" target="_blank" rel="noopener">https://amena166945.substack.com/p/477</a>
+</article>
+<article class="item" data-u="https://sana0000.substack.com/p/1a5">
+<div class="card-head"><span class="num">9</span><span class="src">سَنَا</span><span class="tag">لأجلك</span></div>
+<h3 class="title" dir="auto">نُبذة عن علم الأعصاب: الجزء الثاني</h3>
+<p class="desc">جولة مبسطة في ظواهر عصبية ونفسية لافتة، من تأثيرات الإدراك والذاكرة إلى حالات نادرة تغيّر إحساس الإنسان بجسده وهويته. تُقدَّم كل ظاهرة بشرح موجز ومثال، لإثارة فضول القارئ العام دون إغراقه بالمصطلحات.</p>
+<a class="lk" href="https://sana0000.substack.com/p/1a5" target="_blank" rel="noopener">https://sana0000.substack.com/p/1a5</a>
+</article>
+<article class="item" data-u="https://www.personalcanon.com/p/why-dont-we-have-more-personal-software">
+<div class="card-head"><span class="num">10</span><span class="src">personal canon</span><span class="tag">استكشاف</span></div>
+<h3 class="title" dir="auto">why don’t we have more personal software?</h3>
+<p class="desc">قارئة تتجاوز 50 كتاباً في السنة بفضل Goodreads عجزت عن تتبع قراءة المجلات، فبنت بمساعدة Claude تطبيقاً شخصياً سمّته Montaigne يتتبع أعداد المجلات وينزّل مقالاتها للقراءة دون اتصال. فكرتها أن النماذج اللغوية جعلت البرمجيات وسيلة تعبير شخصية لغير المبرمجين.</p>
+<a class="lk" href="https://www.personalcanon.com/p/why-dont-we-have-more-personal-software" target="_blank" rel="noopener">https://www.personalcanon.com/p/why-dont-we-have-more-personal-software</a>
+</article>
+<article class="item" data-u="https://howiwrite.substack.com/p/michael-lewis-how-to-find-the-story">
+<div class="card-head"><span class="num">11</span><span class="src">David Perell&#39;s How I Write</span><span class="tag">لأجلك</span></div>
+<h3 class="title" dir="auto">Michael Lewis: How to Find the Story Only You Can Tell</h3>
+<p class="desc">قصص مايكل لويس تبدأ من سؤال يحيّره لا من شخصية جاهزة، ويبني البنية من النهاية أولاً ثم يعود ليملأ الطريق إليها. يحتاج الكاتب سبباً ملحاً للكتابة و«ميزة» معرفية خاصة، والأيام الضائعة في التجوّل جزء من العمل، والحفاظ على الصوت الشخصي أهم من تقليد الأساليب الرائجة.</p>
+<a class="lk" href="https://howiwrite.substack.com/p/michael-lewis-how-to-find-the-story" target="_blank" rel="noopener">https://howiwrite.substack.com/p/michael-lewis-how-to-find-the-story</a>
+</article>
+<article class="item" data-u="https://newsletter.drashori.com/p/blood-sugar-and-brain-fog">
+<div class="card-head"><span class="num">12</span><span class="src">Physician-Led Health Coaching</span><span class="tag">لأجلك</span></div>
+<h3 class="title" dir="auto">5 Signs Your Blood Sugar May Be Causing Your Brain Fog</h3>
+<p class="desc">يربط ضباب الدماغ بتقلّبات سكر الدم ومقاومة الإنسولين، ويعدّد علامات مثل النعاس بعد الأكل والعصبية عند الجوع والرغبة الشديدة في السكريات. ويقترح حلولاً عملية: بروتين وألياف في الوجبات، ومشي بعد الأكل، ونوم كافٍ، وتمارين مقاومة.</p>
+<a class="lk" href="https://newsletter.drashori.com/p/blood-sugar-and-brain-fog" target="_blank" rel="noopener">https://newsletter.drashori.com/p/blood-sugar-and-brain-fog</a>
+</article>
+<article class="item" data-u="https://newyorker.substack.com/p/the-best-books-of-2026">
+<div class="card-head"><span class="num">13</span><span class="src">The New Yorker</span><span class="tag">استكشاف</span></div>
+<h3 class="title" dir="auto">The Best Books of 2026</h3>
+<p class="desc">اختار محررو المجلة ونقادها 24 كتاباً هي الأهم في 2026: نصفها في غير القصص ونصفها في الرواية والشعر، مرتبة بأسماء المؤلفين. القائمة كاملة خلف زر «تابع القراءة مجاناً»، وتصلح مرجعاً لقائمة قراءات العام القادم.</p>
+<a class="lk" href="https://newyorker.substack.com/p/the-best-books-of-2026" target="_blank" rel="noopener">https://newyorker.substack.com/p/the-best-books-of-2026</a>
+</article>
+</section>
+<section class="sec" id="blogs">
+<h2>📝 مدونات ونشرات</h2><p class="cnt">8 مواد</p>
+<article class="item" data-u="https://belalfadl.net/%d8%b1%d8%ad%d9%8a%d9%84-%d9%87%d8%a7%d8%a8%d8%b1%d9%85%d8%a7%d8%b3-%d9%87%d9%84-%d8%a8%d9%82%d9%8a-%d9%84%d9%84%d9%85%d9%86%d8%b7%d9%82-%d9%88%d8%a7%d9%84%d8%ad%d9%8f%d8%ac%d9%91%d8%a9-%d8%a7%d9%84/">
+<div class="card-head"><span class="num">14</span><span class="src">بلال فضل</span></div>
+<h3 class="title" dir="auto">رحيل هابرماس: هل بقي للمنطق والحُجّة الأفضل مكان في زمن الردح الرقمي؟</h3>
+<p class="desc">يعرض مقال بيتر جوردون في «نيويورك ريفيو أوف بوكس» عن ثلاثة كتب صدرت عن هابرماس بعد رحيله في مارس 2026. صورة الفيلسوف المتواضع الذي وُلد بشق في الحنك أضعف نطقه، ثم جعل التفاهم عبر اللغة محور فلسفته، وكان يراجع آراءه حين يُنتقد. والسؤال المركزي: هل بقي لـ«قوة الحجة الأفضل» مكان في زمن الصخب الرقمي؟</p>
+<a class="lk" href="https://belalfadl.net/%d8%b1%d8%ad%d9%8a%d9%84-%d9%87%d8%a7%d8%a8%d8%b1%d9%85%d8%a7%d8%b3-%d9%87%d9%84-%d8%a8%d9%82%d9%8a-%d9%84%d9%84%d9%85%d9%86%d8%b7%d9%82-%d9%88%d8%a7%d9%84%d8%ad%d9%8f%d8%ac%d9%91%d8%a9-%d8%a7%d9%84/" target="_blank" rel="noopener">https://belalfadl.net/رحيل-هابرماس-هل-بقي-للمنطق-والحُجّة-ال/</a>
+</article>
+<article class="item" data-u="https://blog.samawy.com/sakhr-and-alsharikh-archive/">
+<div class="card-head"><span class="num">15</span><span class="src">مدونة سماوي</span></div>
+<h3 class="title" dir="auto">صخر وأرشيف الشارخ: تسخير التقنية في خدمة اللغة العربية وتراثها</h3>
+<p class="desc">يتتبع مشروع محمد الشارخ منذ تأسيس «صخر» عام 1982 لتعريب الحاسوب، ثم تطوره إلى معالجة العربية حاسوبياً: التعرف الضوئي على الحروف، وتحويل النص إلى كلام، والترجمة الآلية. وينتهي إلى «أرشيف الشارخ» الذي يتيح 228 مجلة أدبية عربية، مع سؤال مفتوح عن استدامته بعد وفاة مؤسسه واعتماده الطويل على مبادرة فردية وتمويل ذاتي.</p>
+<a class="lk" href="https://blog.samawy.com/sakhr-and-alsharikh-archive/" target="_blank" rel="noopener">https://blog.samawy.com/sakhr-and-alsharikh-archive/</a>
+</article>
+<article class="item" data-u="https://blog.samawy.com/in-praise-of-routine-how-routine-fosters-writing-flow/">
+<div class="card-head"><span class="num">16</span><span class="src">مدونة سماوي</span></div>
+<h3 class="title" dir="auto">في مديح الرتابة: كيف يصنع الروتين تدفُّق الكتابة؟</h3>
+<p class="desc">الروتين أداة لإنتاج الإبداع لا قيد عليه: حلقة العادة وحالة التدفق و«النوايا التنفيذية»، وطقوس كتّاب مثل موراكامي وترولوب ونجيب محفوظ وطه حسين. ويربط القراءة المنتظمة بالاحتياط المعرفي وصحة الدماغ، لكنه يحذر من تحوّل الانضباط إلى جمود لا يناسب ظروف صاحبه.</p>
+<a class="lk" href="https://blog.samawy.com/in-praise-of-routine-how-routine-fosters-writing-flow/" target="_blank" rel="noopener">https://blog.samawy.com/in-praise-of-routine-how-routine-fosters-writing-flow/</a>
+</article>
+<article class="item" data-u="https://6aher.com/%d8%a7%d9%84%d9%83%d8%aa%d8%a7%d8%a8%d8%a9-%d9%83%d8%ae%d9%84%d8%a7%d8%b5/">
+<div class="card-head"><span class="num">17</span><span class="src">طاهر الزهراني</span></div>
+<h3 class="title" dir="auto">الكتابة كخلاص</h3>
+<p class="desc">كتب أكثر من عشرين عاماً ليتخلص من سخط داخلي، ثم توقف سبع سنوات بعد «آخر حقول التبغ» لأنه تعافى لا لأنه أصيب بحبسة. لذلك لن يعيد طباعة «روايات الخلاص» ورشّح لناشره ثلاثة أعمال فقط، ويرى أن الخوف من الذكاء الاصطناعي لا يمس جوهر الكتابة. ويعلن أنه أنهى رواية قصيرة جداً تصدر قريباً.</p>
+<a class="lk" href="https://6aher.com/%d8%a7%d9%84%d9%83%d8%aa%d8%a7%d8%a8%d8%a9-%d9%83%d8%ae%d9%84%d8%a7%d8%b5/" target="_blank" rel="noopener">https://6aher.com/الكتابة-كخلاص/</a>
+</article>
+<article class="item" data-u="https://kitabh.com/p/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%86%D9%82%D8%B1%D8%A3-%D8%A7%D9%84%D9%83%D8%AA%D8%A8-%D8%A5%D9%86-%D9%84%D9%85-%D8%AA%D9%88%D9%82%D8%B8%D9%86%D8%A7-1ae45">
+<div class="card-head"><span class="num">18</span><span class="src">منصة كتابة (الأحدث) — ياسر راتب</span></div>
+<h3 class="title" dir="auto">لماذا نقرأ الكتب إن لم توقظنا؟</h3>
+<p class="desc">تأمل قصير في عبارة كافكا عن الكتاب الذي يجب أن يكون «الفأس التي تحطم البحر المتجمد في داخلنا». الكتب التي تمنح الراحة والتخدير زائدة عن الحاجة، والقراءة الحقيقية توقظ وتوجع بالحقيقة قبل أن تشفي.</p>
+<a class="lk" href="https://kitabh.com/p/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%86%D9%82%D8%B1%D8%A3-%D8%A7%D9%84%D9%83%D8%AA%D8%A8-%D8%A5%D9%86-%D9%84%D9%85-%D8%AA%D9%88%D9%82%D8%B8%D9%86%D8%A7-1ae45" target="_blank" rel="noopener">https://kitabh.com/p/لماذا-نقرأ-الكتب-إن-لم-توقظنا-1ae45</a>
+</article>
+<article class="item" data-u="https://kitabh.com/p/%D9%83%D9%85-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D8%AA%D9%86%D8%AA%D8%B8%D8%B1%D9%83-ca549">
+<div class="card-head"><span class="num">19</span><span class="src">منصة كتابة (الأحدث) — د. عبدالقادر مساعد</span></div>
+<h3 class="title" dir="auto">كم مسودة تنتظرك؟</h3>
+<p class="desc">ينطلق من مسودات قصيدة «الغراب» لإدغار آلان بو ومن مراجعات كتّاب كبار لنصوصهم، ليجادل بأن المسودة المؤجلة جزء طبيعي من صناعة النص لا فشل. ويدعو إلى العودة إلى المسودات القديمة ببرود ومسافة زمنية، فقد تحمل بذرة عمل مكتمل لم يحن وقته.</p>
+<a class="lk" href="https://kitabh.com/p/%D9%83%D9%85-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D8%AA%D9%86%D8%AA%D8%B8%D8%B1%D9%83-ca549" target="_blank" rel="noopener">https://kitabh.com/p/كم-مسودة-تنتظرك-ca549</a>
+</article>
+<article class="item" data-u="https://kitabh.com/p/%D8%A7%D8%A8%D9%86-%D8%B9%D9%82%D9%8A%D9%84-%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1%D9%8A-%D8%B1%D9%82%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85-2c0f1">
+<div class="card-head"><span class="num">20</span><span class="src">منصة كتابة (الأكثر قراءة) — د. علي زعلة</span></div>
+<h3 class="title" dir="auto">ابن عقيل الظاهري رقيب المسلسلات والأفلام بالتلفزيون السعودي</h3>
+<p class="desc">من «تباريح» أبي عبد الرحمن ابن عقيل الظاهري: عمله في بدايات التلفزيون السعودي رقيباً يحذف من الأشرطة ما يراه غير لائق، وموقف طريف مع وزير الإعلام إبراهيم العنقري حين وجده يعيد مشاهدة فيلم للمتعة يوم جمعة. لمحة من سيرة الراحل الثقافية.</p>
+<a class="lk" href="https://kitabh.com/p/%D8%A7%D8%A8%D9%86-%D8%B9%D9%82%D9%8A%D9%84-%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1%D9%8A-%D8%B1%D9%82%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85-2c0f1" target="_blank" rel="noopener">https://kitabh.com/p/ابن-عقيل-الظاهري-رقيب-المسلسلات-والأفلام-2c0f1</a>
+</article>
+<article class="item" data-u="https://kitabh.com/p/%D8%A3%D9%86-%D8%AA%D8%B3%D9%83%D9%86-%D8%AC%D8%B3%D8%AF%D9%83-%D8%A8%D8%B3%D9%84%D8%A7%D9%85-0e7f6">
+<div class="card-head"><span class="num">21</span><span class="src">منصة كتابة (الأكثر قراءة) — سُلافة</span></div>
+<h3 class="title" dir="auto">أن تسكُن جسدَك بسلام</h3>
+<p class="desc">نص تأملي عن مصالحة الجسد والإنصات لإشاراته بدل معاملته كآلة إنتاج، وعن أثر التوتر المزمن في النوم والمزاج والطاقة. يدعو إلى عادات صغيرة لطيفة — حركة وتنفس وراحة وحدود أوضح — طريقاً لاستعادة السلام الداخلي.</p>
+<a class="lk" href="https://kitabh.com/p/%D8%A3%D9%86-%D8%AA%D8%B3%D9%83%D9%86-%D8%AC%D8%B3%D8%AF%D9%83-%D8%A8%D8%B3%D9%84%D8%A7%D9%85-0e7f6" target="_blank" rel="noopener">https://kitabh.com/p/أن-تسكن-جسدك-بسلام-0e7f6</a>
+</article>
+</section>
+</div>
+<div class="wrap"><p class="alert">جلسة Substack في متصفح Claude مسجّلة الخروج؛ مواد «اشتراكاتك» و«لأجلك» في هذا العدد منقولة من نسخة Muse لليوم. سجّل الدخول من المتصفح المدمج ليجمعها Claude مباشرة في المرات القادمة.</p></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const DATE='الخميس 10 ديسمبر 2026';
+
+
+const K='qm-state-v1';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+st.r=st.r||{};st.s=st.s||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=u=>{try{return decodeURI(u)}catch(e){return u}};
+const ic={up:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 6.5A2 2 0 0 1 17.6 20H7"/></svg>',dn:'<svg viewBox="0 0 24 24"><path d="M7 13V4H4v9zM7 13l4 8a2 2 0 0 0 3-2l-1-5h6a2 2 0 0 0 2-2.3l-1.4-6.5A2 2 0 0 0 17.6 4H7"/></svg>',bm:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',cp:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'};
+const ALL=[...document.querySelectorAll('.item')].map(el=>{const g=s=>(el.querySelector(s)||{}).textContent||'';const x={el,n:g('.num'),s:g('.src'),t:g('.title'),m:g('.desc'),u:el.dataset.u,u2:el.dataset.u2||''};
+const u=x.u;const d=document.createElement('div');d.className='acts';
+d.innerHTML=`<button class="btn" data-a="up" aria-pressed="${st.r[u]==='up'}" aria-label="أعجبني">${ic.up}</button><button class="btn" data-a="dn" aria-pressed="${st.r[u]==='dn'}" aria-label="لم يعجبني">${ic.dn}</button><button class="btn" data-a="bm" aria-pressed="${!!st.s[u]}">${ic.bm}<span>${st.s[u]?'محفوظ':'حفظ'}</span></button><button class="btn" data-a="cp" aria-label="نسخ المادة">${ic.cp}</button>`;
+el.appendChild(d);return x});
+
+const toastEl=document.getElementById('toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2000)};
+const fallback=(txt,ok)=>{const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?ok:'تعذّر النسخ')};
+const copy=(txt,ok)=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(ok)).catch(()=>fallback(txt,ok))}else fallback(txt,ok)};
+const entry=x=>`*${x.s}* — ${x.t}\nالموجز: ${x.m}\n${x.u}${x.u2?'\nالنسخة الإنجليزية: '+x.u2:''}`;
+const byU=u=>ALL.find(x=>x.u===u);
+
+const sc=document.getElementById('sc'),only=document.getElementById('onlySaved');
+const count=()=>{sc.textContent=ALL.filter(x=>st.s[x.u]).length};
+const filt=()=>{const on=only.getAttribute('aria-pressed')==='true';document.querySelectorAll('.item').forEach(el=>{el.hidden=on&&!st.s[el.dataset.u]});document.querySelectorAll('.sec').forEach(sec=>{const its=sec.querySelectorAll('.item');let e=sec.querySelector('.empty');const none=on&&[...its].every(x=>x.hidden);if(none&&!e){e=document.createElement('p');e.className='empty';e.textContent='لا محفوظات في هذا القسم.';sec.appendChild(e)}if(!none&&e)e.remove()})};
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('.item .btn');if(!b)return;const it=b.closest('.item'),u=it.dataset.u,a=b.dataset.a;
+if(a==='cp'){const x=byU(u);if(x)copy(entry(x),'نُسخت المادة');return}
+if(a==='bm'){st.s[u]=!st.s[u];b.setAttribute('aria-pressed',st.s[u]);b.querySelector('span').textContent=st.s[u]?'محفوظ':'حفظ';toast(st.s[u]?'حُفظت — انسخ اختياراتك لإرسالها':'أُلغي الحفظ');count();filt()}
+else{st.r[u]=st.r[u]===a?null:a;it.querySelectorAll('[data-a=up],[data-a=dn]').forEach(x=>x.setAttribute('aria-pressed',st.r[u]===x.dataset.a))}save()});
+only.addEventListener('click',()=>{only.setAttribute('aria-pressed',only.getAttribute('aria-pressed')!=='true');filt()});
+
+document.getElementById('copyAll').addEventListener('click',()=>{const parts=['🌙 قراءات المساء — '+DATE];document.querySelectorAll('.sec').forEach(sec=>{parts.push('---\n'+sec.querySelector('h2').textContent.trim());sec.querySelectorAll('.item').forEach(el=>parts.push(entry(byU(el.dataset.u))))});copy(parts.join('\n\n'),'نُسخ العدد كاملاً')});
+document.getElementById('copyMine').addEventListener('click',()=>{const sv=ALL.filter(x=>st.s[x.u]),up=ALL.filter(x=>st.r[x.u]==='up'),dn=ALL.filter(x=>st.r[x.u]==='dn');
+if(!sv.length&&!up.length&&!dn.length){toast('لم تحفظ أو تقيّم شيئاً بعد');return}
+const L=(h,a)=>a.length?h+'\n'+a.map(x=>`- ${x.t} — ${x.u}`).join('\n'):'';
+copy(['اختياراتي من قراءات المساء — '+DATE,L('📌 محفوظ:',sv),L('👍 أعجبني:',up),L('👎 لم يعجبني:',dn)].filter(Boolean).join('\n\n'),'نُسخت اختياراتك — الصقها في المحادثة')});
+
+const fsUp=document.getElementById('fsUp'),fsDn=document.getElementById('fsDn'),fsRo=document.getElementById('fsRo');
+let fs=Number(st.fs)||17;if(fs<15||fs>23)fs=17;
+const setFs=()=>{document.documentElement.style.setProperty('--fs',fs+'px');fsRo.textContent=Math.round(fs/17*100)+'٪';fsDn.disabled=fs<=15;fsUp.disabled=fs>=23;st.fs=fs;save()};
+fsUp.addEventListener('click',()=>{fs=Math.min(23,fs+2);setFs()});fsDn.addEventListener('click',()=>{fs=Math.max(15,fs-2);setFs()});
+setFs();count();
+}
+</script>
+</body>
+</html>
