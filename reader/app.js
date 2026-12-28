@@ -285,7 +285,6 @@ $('askn').oninput=askL;$('askx').onclick=()=>$('ask').close();
 for(const k of 'dw')$('ask'+k).addEventListener('click',()=>{clip(askP(k),'نُسخ الطلب أيضًا. إن فُتح Claude فارغًا فالصقه.');setTimeout(()=>$('ask').close(),300)});
 let SMP;const smp=async()=>{if(OUT)return null;if(SMP===undefined)SMP=await Promise.race([claude.use('sample').catch(()=>null),new Promise(r=>setTimeout(()=>r(null),20000))]);return SMP};
 const smpErr=e=>toast(e&&e.code==='rate_limited'?'بلغت حد الاستخدام الآن. حاول لاحقًا.':e&&e.code==='not_granted'?'لم يُسمح للصفحة بسؤال Claude.':'تعذّر الوصول إلى Claude. أعد المحاولة.');
-const locked=t=>{tok++;$('h').textContent=t;app.innerHTML=`<div class="w"><p class="msg" style="padding-bottom:0">هذه الصفحة خاصة بك، فلا تظهر في الموقع العام. افتحها من نسختك داخل Claude.</p>${go(HOME,'افتح نسختي الخاصة','تحتاج إلى تسجيل الدخول في Claude')}</div>`};
 
 /* حفظ الفوائد في نوشن: قاعدة «الفوائد» */
 const FDS='44465b44-7182-816a-be5e-000bb06b1c7e',FDB='https://app.notion.com/p/44465b447182813295e7f82b5f1358d3';
@@ -406,16 +405,18 @@ async function rate(id){
   }catch(e){smpErr(e)}finally{ibusy='';if(tab()==='ideas')ideas()}
 }
 
-/* بحثي */
+/* بحثي. PF: ملفات «مساحتي» المنشورة في الموقع العام */
+const PF={};
 let rk='';
 const stamp=s=>{const t=new Date(s);return long(iso(t))+'، '+clock('0000-00-00 '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'))};
 function research(){
-  if(OUT)return locked('نشاطي البحثي');tok++;$('h').textContent='نشاطي البحثي';
+  tok++;$('h').textContent='نشاطي البحثي';
+  if(OUT&&!PF.r){PF.r=1;get('data/research.json').then(o=>{Object.assign(RES,o);PF.r=2}).catch(()=>{PF.r=0;toast('تعذّر فتح الملخص. تأكد من الاتصال.')}).finally(()=>{if(PF.r&&tab()==='research')research()})}
   const K=Object.keys(RES).sort().reverse(),r=RES[K.includes(rk)?rk:K[0]];
-  const up=`https://claude.ai/new?q=${encodeURIComponent('حدّث صفحة «نشاطي البحثي» في '+HOME+'\nراجع محادثاتي معك خلال آخر 24 ساعة، ثم أضف مستندًا جديدًا إلى قاعدة الصفحة في مجموعة research، معرّفه تاريخ اليوم (YYYY-MM-DD)، وبنفس حقول أحدث مستند فيها. اكتب بنود البحث بالإنجليزية وبقية الأعمال بالعربية. اذكر ما تحقق فعلًا وما لم يُراجع، ولا تخمّن.')}`;
+  const up=`https://claude.ai/new?q=${encodeURIComponent('حدّث صفحة «نشاطي البحثي» في '+HOME+'\nراجع محادثاتي معك خلال آخر 24 ساعة، ثم أضف مستندًا جديدًا إلى قاعدة الصفحة في مجموعة research، معرّفه تاريخ اليوم (YYYY-MM-DD)، وبنفس حقول أحدث مستند فيها. اكتب بنود البحث بالإنجليزية وبقية الأعمال بالعربية. اذكر ما تحقق فعلًا وما لم يُراجع، ولا تخمّن.\nثم أضف المستند نفسه إلى الملف reader/data/research.json في مستودع falmalki/daily-brief ليظهر في الموقع العام.')}`;
   app.innerHTML=`<div class="w">${r?`<p class="mt" style="padding-top:20px">من ${esc(stamp(r.from))} إلى ${esc(stamp(r.to))}</p>${K.length>1?`<div class="tabs">${K.slice(0,14).map(k=>`<button type="button" class="tab" data-rk="${esc(k)}" aria-pressed="${RES[k]===r}">${esc(long(k))}</button>`).join('')}</div>`:''}<div class="g" dir="ltr" style="margin-top:12px">${(r.items||[]).map((x,n)=>`<article class="it rs"><p class="stq">${esc(x.s)}</p><h3>${esc(x.t)}</h3><ul>${(x.d||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${x.n?`<p class="nx"><b>Next:</b> ${esc(x.n)}</p>`:''}<div class="bts" dir="rtl">${safe(x.u)?`<a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">افتح المحادثة</a>`:''}${askBtn('r-'+n,x.t,(x.d||[]).join('\n')+(x.n?'\nNext: '+x.n:'')+(x.u?'\n'+x.u:''))}</div></article>`).join('')||'<p class="msg" dir="rtl">لا نشاط بحثي في هذه المدة.</p>'}</div>
   ${(r.ask||[]).length?`<h2 class="tp">ينتظر جوابك</h2><ul class="qs" dir="ltr">${r.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
-  ${(r.other||[]).length?`<h2 class="tp">أعمال أخرى مع Claude</h2>${r.other.map(o=>`<a class="stl" href="${esc(safe(o.u)||HOME)}" target="_blank" rel="noopener"><b>${esc(o.t)}</b><span>${esc(o.d)}</span></a>`).join('')}`:''}`:`<p class="msg">${dbOn?'لا ملخص بعد.':'جارٍ فتح الملخص…'}</p>`}
+  ${(r.other||[]).length?`<h2 class="tp">أعمال أخرى مع Claude</h2>${r.other.map(o=>`<a class="stl" href="${esc(safe(o.u)||HOME)}" target="_blank" rel="noopener"><b>${esc(o.t)}</b><span>${esc(o.d)}</span></a>`).join('')}`:''}`:`<p class="msg">${dbOn&&(!OUT||PF.r===2)?'لا ملخص بعد.':'جارٍ فتح الملخص…'}</p>`}
   <a class="ok" href="${up}" target="_blank" rel="noopener" style="margin-top:26px;display:grid;place-items:center">لخّص آخر 24 ساعة الآن</a><p class="mt" style="margin-top:8px">يفتح محادثة في Claude تراجع عملك وتكتب الملخص هنا.</p></div>`;
 }
 
@@ -448,12 +449,13 @@ function stats(m){
   const R=(EXP[m]||{}).rows||[],sp=spend(R),inc=sum(R.filter(r=>r.in&&r.k&&r.cu==='SAR')),tot=sum(sp),[y,x]=m.split('-').map(Number),E=new Date(y,x,0).getDate(),cur=m===nowM(),td=cur?new Date().getDate():E;
   const f=R.length?Math.min(...R.map(r=>+r.at.slice(8,10))):1,dn=Math.max(1,td-(m===M0?f-1:0)),avg=tot/dn;
   const g={};for(const r of sp){const k=r.at.slice(0,10)+'|'+norm(r.n)+'|'+r.a;(g[k]=g[k]||[]).push(r)}
-  return {R,sp,inc,tot,E,cur,td,avg,exp:tot+avg*(E-td),dup:Object.values(g).map(z=>z.filter((r,i)=>z.some((q,j)=>j!==i&&Math.abs(new Date(r.at.replace(' ','T'))-new Date(q.at.replace(' ','T')))<=12e5))).filter(z=>z.length>1&&z[0].a>=10),cat:by(sp,r=>r.c)};
+  return {R,sp,inc,tot,E,cur,td,avg,exp:tot+avg*(E-td),dup:Object.values(g).map(z=>z.filter((r,i)=>z.some((q,j)=>j!==i&&Math.abs(new Date(r.at.replace(' ','T'))-new Date(q.at.replace(' ','T')))<=12e5&&(r.at.length>10||r.dp&&q.dp)))).filter(z=>z.length>1&&z[0].a>=10),cat:by(sp,r=>r.c)};
 }
 function money(){
-  if(OUT)return locked('مصروفاتي');tok++;mo=mo||nowM();$('h').textContent='مصروفاتي';
+  tok++;mo=mo||nowM();$('h').textContent='مصروفاتي';
   const m=mo,X=EXP[m],s=stats(m),B=BUD.budget||{},T=+B.total||0,C=B.cats||{},[y,x]=m.split('-').map(Number);
-  if(dbOn&&!mtry[m]&&!mload&&(!X||Date.now()-new Date(X.at)>6e5)&&(!X||m===nowM())){mtry[m]=1;setTimeout(()=>loadM(m))}
+  if(OUT){if(!PF[m]){PF[m]=1;get('data/exp/'+m+'.json').then(o=>{EXP[m]=o}).catch(()=>{}).finally(()=>{PF[m]=2;if(tab()==='money')money()})}}
+  else if(dbOn&&!mtry[m]&&!mload&&(!X||Date.now()-new Date(X.at)>6e5)&&(!X||m===nowM())){mtry[m]=1;setTimeout(()=>loadM(m))}
   const P=EXP[addM(m,-1)],pv=P?sum(spend(P.rows).filter(r=>!s.cur||+r.at.slice(8,10)<=s.td)):0;
   const day=Array(s.E).fill(0);for(const r of s.sp)day[+r.at.slice(8,10)-1]+=r.a;const mx=Math.max(...day,1),md=day.indexOf(Math.max(...day));
   const al=[];
@@ -462,19 +464,19 @@ function money(){
   for(const z of s.dup.slice(0,3))al.push(`${z[0].n}: ${z.length===2?'عمليتان متقاربتان':z.length+' عمليات متقاربة'} بالمبلغ نفسه (${m2(z[0].a)} ر.س)، ${long(z[0].at.slice(0,10))}. تأكد أنها ليست مكررة.`);
   const pc=Math.min(100,T?s.tot/T*100:0),left=T-s.tot,rem=s.E-s.td+1,fx=s.R.filter(r=>r.cu!=='SAR').length;
   app.innerHTML=`<div class="w mny"><div class="mh"><button type="button" class="nv" data-mm="1" aria-label="الشهر التالي"${m>=nowM()?' disabled':''}>${sv('M9 5l7 7-7 7')}</button><h2>${MN[x-1]} ${y}</h2><button type="button" class="nv" data-mm="-1" aria-label="الشهر السابق"${m<=M0?' disabled':''}>${sv('M15 5l-7 7 7 7')}</button></div>
-  <p class="mt syn">${mload?'يقرأ من نوشن…':merr?esc(merr)+(X?' تظهر آخر نسخة محفوظة.':''):''} ${X&&!mload?'آخر قراءة من نوشن: '+esc(stamp(X.at)):''} ${mload?'':'<button type="button" class="lk" data-mre>اقرأ الآن</button>'}</p>
-  ${!X?`<p class="msg">${mload?'':dbOn?'لا بيانات لهذا الشهر بعد.':'جارٍ الفتح…'}</p>`:`
+  <p class="mt syn">${mload?'يقرأ من نوشن…':merr?esc(merr)+(X?' تظهر آخر نسخة محفوظة.':''):''} ${X&&!mload?'آخر قراءة من نوشن: '+esc(stamp(X.at)):''} ${mload||OUT?'':'<button type="button" class="lk" data-mre>اقرأ الآن</button>'}</p>
+  ${!X?`<p class="msg">${mload?'':(OUT?PF[m]===2:dbOn)?'لا بيانات لهذا الشهر بعد.':'جارٍ الفتح…'}</p>`:`
   <section class="tot"><span>صرفت هذا الشهر</span><strong>${mny(s.tot)} <small>ر.س</small></strong>${T?`<div class="pb" role="img" aria-label="${Math.round(s.tot/T*100)}% من الميزانية"><i style="width:${pc}%"${s.tot>T?' class="ov"':''}></i></div><p>${left>=0?`بقي ${mny(left)} من ${mny(T)}${s.cur?`، أي ${mny(left/rem)} في اليوم`:''}`:`${mny(-left)} فوق الميزانية (${mny(T)})`}</p>`:'<p>لم تحدد ميزانية لهذا الشهر.</p>'}${pv?`<p>${s.tot>=pv?'أكثر':'أقل'} من ${MN[(x+10)%12]}${s.cur?' حتى اليوم نفسه':''} بمقدار ${mny(Math.abs(s.tot-pv))} ر.س</p>`:''}</section>
   <dl class="kp"><div><dt>الوارد</dt><dd>${mny(s.inc)}</dd></div><div><dt>الوارد بعد الصرف</dt><dd dir="ltr">${mny(s.inc-s.tot)}</dd></div><div><dt>متوسط اليوم</dt><dd>${mny(s.avg)}</dd></div>${s.cur&&s.td>6&&s.td<s.E?`<div><dt>المتوقع آخر الشهر</dt><dd>${mny(s.exp)}</dd></div>`:`<div><dt>عدد العمليات</dt><dd>${s.sp.length}</dd></div>`}</dl>
   ${al.length?`<h2 class="tp">انتبه</h2><ul class="al">${al.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
   <h2 class="tp">أيام الشهر</h2><div class="dy" role="img" aria-label="أعلى يوم ${md+1} بمبلغ ${mny(mx)} ر.س">${day.map((v,i)=>`<i title="${i+1}: ${mny(v)} ر.س" style="height:${v?Math.max(3,v/mx*100):0}%"${i===md?' class="mxd"':''}></i>`).join('')}</div><div class="dx"><span>1</span><span>${Math.round(s.E/2)}</span><span>${s.E}</span></div><p class="mt">أعلى يوم: ${esc(long(m+'-'+String(md+1).padStart(2,'0')))}، ${mny(mx)} ر.س</p>
   <h2 class="tp">أين ذهبت؟</h2><div>${s.cat.map(([c,v])=>`<button type="button" class="ct" data-mf="${esc(c)}" aria-pressed="${mf===c}"><span><b>${esc(c)}</b><em>${mny(v.s)}${+C[c]?` من ${mny(C[c])}`:''} ر.س · ${Math.round(v.s/s.tot*100)}%</em></span><i><u style="width:${Math.max(1,v.s/s.cat[0][1].s*100)}%"${+C[c]&&v.s>C[c]?' class="ov"':''}></u></i></button>`).join('')}</div>
   <h2 class="tp">أكثر من دفعت لهم</h2><table class="tb">${by(s.sp,r=>r.n).slice(0,8).map(([n,v])=>`<tr><td dir="auto">${esc(n)}</td><td>${v.n===1?'مرة':v.n===2?'مرتان':v.n<11?v.n+' مرات':v.n+' مرة'}</td><td>${mny(v.s)}</td></tr>`).join('')}</table>
-  <details class="ex"><summary>حسب البنك أو البطاقة</summary><table class="tb">${by(s.sp,r=>r.b||'غير محدد').map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.n} عملية</td><td>${mny(v.s)}</td></tr>`).join('')}</table></details>
-  <h2 class="tp">رأي Claude في الشهر</h2>${mtip&&mtipM===m?`<div class="q" id="mtp">${esc(mtip)}</div>`:'<p class="mt">يقرأ المجاميع والفئات، ويدلك على ما يستحق المراجعة.</p>'}<button type="button" class="btn" data-mai style="margin-top:12px">${mtip&&mtipM===m?'اسأله مرة أخرى':'اسأل Claude'}</button>
-  <h2 class="tp" id="t-tx">العمليات</h2><label class="lb" for="mq" style="margin-top:0">ابحث في العمليات</label><input class="srch" id="mq" type="search" placeholder="اسم المتجر أو الفئة أو البنك" value="${esc(mq2)}"><div id="tx"></div>`}
+  ${OUT?'':`<details class="ex"><summary>حسب البنك أو البطاقة</summary><table class="tb">${by(s.sp,r=>r.b||'غير محدد').map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.n} عملية</td><td>${mny(v.s)}</td></tr>`).join('')}</table></details>`}
+  <h2 class="tp">رأي Claude في الشهر</h2>${OUT?askBtn('mny','مصروفات '+MN[x-1]+' '+y,'حلّل أنماط الصرف ونبّهني إلى ما يستحق المراجعة. الأرقام بالريال: الصرف '+Math.round(s.tot)+'، الوارد '+Math.round(s.inc)+(T?'، الميزانية '+T:'')+'. الفئات: '+s.cat.map(([k,v])=>k+' '+Math.round(v.s)).join('، ')):`${mtip&&mtipM===m?`<div class="q" id="mtp">${esc(mtip)}</div>`:'<p class="mt">يقرأ المجاميع والفئات، ويدلك على ما يستحق المراجعة.</p>'}<button type="button" class="btn" data-mai style="margin-top:12px">${mtip&&mtipM===m?'اسأله مرة أخرى':'اسأل Claude'}</button>`}
+  <h2 class="tp" id="t-tx">العمليات</h2><label class="lb" for="mq" style="margin-top:0">ابحث في العمليات</label><input class="srch" id="mq" type="search" placeholder="${OUT?'اسم المتجر أو الفئة':'اسم المتجر أو الفئة أو البنك'}" value="${esc(mq2)}"><div id="tx"></div>`}
   <h2 class="tp">الميزانية</h2><form id="bud"><label class="bf"><span>ميزانية الشهر كله</span><input class="srch" name="total" type="number" min="0" inputmode="numeric" value="${T||''}" placeholder="ر.س"></label><details class="ex"><summary>حدود الفئات</summary>${s.cat.map(([c])=>`<label class="bf"><span>${esc(c)}</span><input class="srch" type="number" min="0" inputmode="numeric" name="c:${esc(c)}" value="${+C[c]||''}" placeholder="بلا حد"></label>`).join('')}</details><button class="ok" id="bsv">احفظ الميزانية</button></form>
-  <p class="mt" style="margin-top:22px">يُحسب ما علّمته «محسوب في الإنفاق» في نوشن، ولا تدخل التحويلات بين حساباتك.${fx?` لم تُجمع ${fx===1?'عملية واحدة':fx+' عمليات'} بعملة غير الريال.`:''} الصفحة تقرأ من نوشن ولا تعدّل فيه.</p></div>`;
+  <p class="mt" style="margin-top:22px">يُحسب ما علّمته «محسوب في الإنفاق» في نوشن، ولا تدخل التحويلات بين حساباتك.${fx?` لم تُجمع ${fx===1?'عملية واحدة':fx+' عمليات'} بعملة غير الريال.`:''} ${OUT?'هذه نسخة من نوشن، حُجبت فيها أسماء الأشخاص وأرقام الحسابات والبنوك. القراءة المباشرة في نسختك داخل Claude.':'الصفحة تقرأ من نوشن ولا تعدّل فيه.'}</p></div>`;
   txs();
 }
 function txs(){
@@ -530,7 +532,7 @@ async function initDb(){
   let vi=0;sub('votes',VOTE,()=>{TS=null;marks();if(!vi++&&Object.values(VOTE).some(v=>v.v<0)&&/^(today|day)$/.test(tab()))stay()});let ri=0;sub('read',READ,()=>{for(const b of document.querySelectorAll('[data-rdn]'))b.setAttribute('aria-pressed',!!READ[b.dataset.rdn]);if(!ri++&&Object.keys(READ).length&&RZ.test(tab()))stay()});
   sub('books',BOOKS,()=>{marks();again()});sub('skip',SKIP,again);
   {const vw=(t,f)=>()=>{if(tab()===t&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))f()};
-    sub('notion',NOT,()=>{for(const z of document.querySelectorAll('[data-ntb]'))if(NOT[z.dataset.ntb])z.innerHTML=ntIn(z.dataset.ntb)});sub('ideas',IDEAS,vw('ideas',ideas));if(!OUT){sub('research',RES,vw('research',research));sub('exp',EXP,vw('money',money));sub('prefs',BUD,vw('money',money))}}
+    sub('notion',NOT,()=>{for(const z of document.querySelectorAll('[data-ntb]'))if(NOT[z.dataset.ntb])z.innerHTML=ntIn(z.dataset.ntb)});sub('ideas',IDEAS,vw('ideas',ideas));sub('prefs',BUD,vw('money',money));if(!OUT){sub('research',RES,vw('research',research));sub('exp',EXP,vw('money',money));}}
   try{const d=await DB.collection('settings').doc('things').get();if(d.exists)TH=String(d.data().email||'')}catch(e){}
   try{const d=await DB.collection('state').doc('last').get();if(d.exists){LAST=d.data();if(tab()==='reading')reading()}}catch(e){}
 }
