@@ -1,0 +1,33 @@
+name: تحديث قراءاتي اليومية
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['reader/data/**']
+  schedule:
+    - cron: '20 4,18 * * *'   # احتياط: 7:20 صباحًا و9:20 مساءً بتوقيت الرياض
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: reader
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install beautifulsoup4 lxml
+      - run: python3 reader/engine/build.py . reader/data
+      - name: احفظ الجديد
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add reader/data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update reader data"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
