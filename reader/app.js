@@ -342,7 +342,8 @@ let mention=null,BD=null;const OPT={},JUST={};
 const tcl=t=>norm(t).replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 // يُعتمد تلقائيًا فقط: عنوان مطابق من كلمتين فأكثر، ومؤلف واحد لا غير
 const sure=(t,o)=>{const k=tcl(t),e=(o||[]).filter(x=>tcl(x.t)===k||tcl(x.t.split(/[:：]/)[0])===k);if(k.split(' ').length<2||!e.length||new Set(e.map(x=>tcl(x.a||''))).size>1)return null;return e.sort((a,b)=>Object.keys(b).length-Object.keys(a).length)[0]};
-const bmeta=i=>[i.a,i.p,i.y,i.n?i.n+' صفحة':''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('، ');
+const ent=t=>String(t??'').replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n)).replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/[\u064B-\u0652](?=[\u064B-\u0652])/g,'');
+const bmeta=i=>[ent(i.a),ent(i.p),i.y,i.n?i.n+' صفحة':''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join('، ');
 const sname=u=>/goodreads/.test(u)?'Goodreads':/openlibrary/.test(u)?'Open Library':host(u);
 async function lookup(id,t){
   if(navigator.onLine===false){OPT[id]={off:1};return}
@@ -356,9 +357,7 @@ async function lookup(id,t){
     else if(!o.length&&JUST[id]){const s=await smp();if(s&&(await s.limits()).webSearch){
       const j=await s.json('ابحث في الإنترنت عن كتاب عنوانه: «'+t+'». أعد JSON فقط بهذا الشكل: {"o":[{"t":"العنوان كما في المصدر","a":"المؤلف","p":"الناشر أو فارغ","y":سنة النشر أو 0,"u":"رابط الصفحة التي أخذت منها"}]}. ثلاثة كتب على الأكثر. لا تضع إلا ما وجدته في صفحة فعلية، ولا تخمّن أي حقل. إن لم تجد فأعد {"o":[]}.',{webSearch:true});
       o=(j&&Array.isArray(j.o)?j.o:[]).filter(x=>x&&x.t&&safe(x.u)).slice(0,3).map(x=>({t:String(x.t),a:String(x.a||''),p:String(x.p||''),y:+x.y||0,u:x.u,ai:1}))}}
-    const s=o.some(x=>x.ai)?null:sure(t,o);
-    if(s&&BOOKS[id]){delete OPT[id];write('books',id,{...BOOKS[id],i:s},BOOKS);return}
-    OPT[id]={o:o.slice(0,4)};
+    const s=sure(t,o);OPT[id]={o:s?[s]:o.slice(0,4)};   // لا يُعتمد شيء دون تأكيد صاحبه
   }catch(e){OPT[id]=e&&e.code?{o:[]}:{off:1}}
 }
 const again=()=>{if(tab()==='books'&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))books()};
@@ -370,7 +369,7 @@ function bookRow([id,b]){
   else if(i)s=`<p class="mt">${bmeta(i)||'بلا بيانات'}</p><div class="bts">${safe(i.u)?`<a class="lk" href="${esc(i.u)}" target="_blank" rel="noopener">${esc(sname(i.u))}</a>`:''}<button type="button" class="lk" data-edb="${e}">عدّل</button>${i.u?`<button type="button" class="lk" data-nob="${e}">ليس هذا الكتاب</button>`:''}</div>`;
   else if(z&&z.w)s='<p class="mt">يبحث عن بياناته في الإنترنت…</p>';
   else if(z&&z.off)s=`<p class="mt">تعذّر الاتصال بالإنترنت. سأكمل بياناته عند عودته.</p><div class="bts"><button type="button" class="lk" data-fnd="${e}">حاول الآن</button></div>`;
-  else if(z&&z.o&&z.o.length&&!b.no)s=`<p class="mt">أي كتاب تقصد؟</p><div class="ops">${z.o.map((o,n)=>`<button type="button" data-pick="${e}" data-n="${n}"><b>${esc(o.t)}</b><span>${bmeta(o)}</span></button>`).join('')}<button type="button" data-nob="${e}">ليس أيًا منها</button></div>`;
+  else if(z&&z.o&&z.o.length&&!b.no)s=`<p class="mt">${z.o.length===1?'هل هذا هو الكتاب؟ اضغطه لتأكيده.':'أي كتاب تقصد؟'}</p><div class="ops">${z.o.map((o,n)=>`<button type="button" data-pick="${e}" data-n="${n}"><b>${esc(o.t)}</b><span>${bmeta(o)}</span></button>`).join('')}<button type="button" data-nob="${e}">${z.o.length===1?'ليس هو':'ليس أيًا منها'}</button></div>`;
   else s=`<p class="mt">${z||b.no?'لم أجد بياناته.':'بياناته غير مكتملة.'}</p><div class="bts"><button type="button" class="lk" data-fnd="${e}">ابحث عنها</button><button type="button" class="lk" data-edb="${e}">اكتبها بنفسك</button><a class="lk" href="https://www.goodreads.com/search?q=${encodeURIComponent(b.t)}" target="_blank" rel="noopener">Goodreads</a></div>`;
   return `<div class="row bkr${b.done?' done':''}"><input type="checkbox" id="c${e}" data-done="${e}" ${b.done?'checked':''}>${OUT&&i&&safe(i.c)?`<img src="${esc(i.c)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div><label for="c${e}"><b>${esc(i&&i.t||b.t)}</b></label>${s}${b.from?`<p class="mt">${esc(b.from)}</p>`:''}</div><button type="button" class="x" data-delb="${e}">إزالة</button></div>`;
 }
@@ -387,7 +386,7 @@ async function books(){
   if(!mention){const m={};for(const x of months()){let o;try{o=await month(x)}catch(e){continue}for(const s of IDX.issues.filter(i=>i.date.startsWith(x)).reverse())for(const z of o[s.id].items)if(z.b){const k=norm(z.b);if(!m[k])m[k]={b:z.b,s,z}}}mention=Object.values(m).sort((a,b)=>b.s.date.localeCompare(a.s.date))}
   if(t!==tok||!$('ment'))return;
   const L=mention.filter(({b})=>{const id=hash(norm(b));return !BOOKS[id]&&!SKIP[id]});
-  $('ment').innerHTML=L.length?`<p class="mt">${L.length} عنوانًا، استُخرجت آليًا وقد يقع فيها خطأ.</p>`+L.map(({b,s,z})=>{const i=sure(b,(BD&&BD[norm(b)]||{}).o);return `<div class="row cnd"><div><b>${esc(b)}</b>${i?`<p class="mt">${bmeta(i)}</p>`:''}<p class="mt">${safe(z.u)?`<a href="${esc(z.u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(z.t)}</a> · `:''}${esc(AG[s.a][1])}، ${esc(long(s.date))}</p><div class="bts">${bookBtn(b,{a:s.a,date:s.date})}<button type="button" class="lk" data-skip="${esc(b)}">تجاهل</button></div></div></div>`}).join(''):'<p class="msg">لا كتب جديدة في نشراتك.</p>';
+  $('ment').innerHTML=L.length?`<p class="mt">${L.length} عنوانًا، استُخرجت آليًا وقد يقع فيها خطأ.</p>`+L.map(({b,s,z})=>{const i=sure(b,(BD&&BD[norm(b)]||{}).o);return `<div class="row cnd"><div><b>${esc(b)}</b>${i?`<p class="mt">قد يكون: ${bmeta(i)}</p>`:''}<p class="mt">${safe(z.u)?`<a href="${esc(z.u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(z.t)}</a> · `:''}${esc(AG[s.a][1])}، ${esc(long(s.date))}</p><div class="bts">${bookBtn(b,{a:s.a,date:s.date})}<button type="button" class="lk" data-skip="${esc(b)}">تجاهل</button></div></div></div>`}).join(''):'<p class="msg">لا كتب جديدة في نشراتك.</p>';
 }
 
 /* أفكاري */
