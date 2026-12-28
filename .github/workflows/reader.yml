@@ -20,6 +20,7 @@ jobs:
           fetch-depth: 0
       - run: pip install beautifulsoup4 lxml
       - run: python3 reader/engine/build.py . reader/data
+      - run: timeout 900 python3 reader/engine/books.py reader/data || true
       - name: احفظ الجديد
         env:
           GH_TOKEN: ${{ github.token }}
