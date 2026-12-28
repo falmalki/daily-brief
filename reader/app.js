@@ -392,11 +392,11 @@ async function books(){
 /* أفكاري */
 const IST={new:'جديدة',doing:'أعمل عليها',later:'مؤجلة',built:'نُفذت',drop:'تركتها'};let itb='new',ibusy='',idraft='';
 const evl=v=>v?`<div class="ev"><b>${esc(v.v)}</b><p>${esc(v.why)}</p>${v.hard?`<p><strong>الصعوبة:</strong> ${esc(v.hard)}</p>`:''}${v.first?`<p><strong>أول خطوة:</strong> ${esc(v.first)}</p>`:''}</div>`:'';
-function ideaCard([id,x]){const L=dr(x.t);return `<article class="it idea"><h3 dir="${L}">${esc(x.t)}</h3>${x.d?`<div class="d" dir="${dr(x.d)}">${esc(x.d)}</div>`:''}<div dir="${dr(x.ev&&x.ev.why||'')}">${dr(x.ev&&x.ev.why||'ا')==='ltr'?evl(x.ev).replace('الصعوبة:','Difficulty:').replace('أول خطوة:','First step:'):evl(x.ev)}</div><p class="mt">${esc(long(iso(new Date(x.at))))}${x.src?' · '+esc(x.src):''}</p><div class="bts"><label class="sl"><span class="vh">حالة الفكرة</span><select data-ist="${esc(id)}">${Object.entries(IST).map(([k,n])=>`<option value="${k}"${x.st===k?' selected':''}>${n}</option>`).join('')}</select></label>${askBtn('i-'+id,x.t,[x.d,x.ev&&('تقييم سابق: '+x.ev.v+'. '+x.ev.why)].filter(Boolean).join('\n'))}<button type="button" class="lk" data-iev="${esc(id)}"${ibusy===id?' disabled':''}>${ibusy===id?'يقيّمها…':x.ev?'أعد التقييم':'قيّمها'}</button><button type="button" class="lk" data-idl="${esc(id)}">احذف</button></div></article>`}
+function ideaCard([id,x]){const L=dr(x.t);return `<article class="it idea"><h3 dir="${L}">${esc(x.t)}</h3>${x.d?`<div class="d" dir="${dr(x.d)}">${esc(x.d)}</div>`:''}<div dir="${dr(x.ev&&x.ev.why||'')}">${dr(x.ev&&x.ev.why||'ا')==='ltr'?evl(x.ev).replace('الصعوبة:','Difficulty:').replace('أول خطوة:','First step:'):evl(x.ev)}</div><p class="mt">${esc(long(iso(new Date(x.at))))}${x.src?' · '+esc(x.src):''}</p><div class="bts"><label class="sl"><span class="vh">حالة الفكرة</span><select data-ist="${esc(id)}">${Object.entries(IST).map(([k,n])=>`<option value="${k}"${x.st===k?' selected':''}>${n}</option>`).join('')}</select></label>${askBtn('i-'+id,x.t,[x.d,x.ev&&('تقييم سابق: '+x.ev.v+'. '+x.ev.why)].filter(Boolean).join('\n'))}${OUT?'':`<button type="button" class="lk" data-iev="${esc(id)}"${ibusy===id?' disabled':''}>${ibusy===id?'يقيّمها…':x.ev?'أعد التقييم':'قيّمها'}</button>`}<button type="button" class="lk" data-idl="${esc(id)}">احذف</button></div></article>`}
 function ideas(){
-  if(OUT)return locked('أفكاري');tok++;$('h').textContent='أفكاري';
+  if(OUT)itb='new';tok++;$('h').textContent='أفكاري';
   const A=Object.entries(IDEAS).filter(z=>itb==='old'?z[1].old:!z[1].old).sort((a,b)=>itb==='old'?(a[1].n||0)-(b[1].n||0):String(b[1].at).localeCompare(a[1].at));
-  app.innerHTML=`<div class="w"><div class="tabs"><button type="button" class="tab" data-itb="new" aria-pressed="${itb==='new'}">أفكار جديدة</button><button type="button" class="tab" data-itb="old" aria-pressed="${itb==='old'}">أفكار سابقة قيّمها Claude</button></div>${itb==='new'?`<form id="addi"><label class="lb" for="it">سجّل الفكرة كما خطرت لك</label><textarea class="srch" id="it" rows="3" placeholder="السطر الأول عنوانها، والباقي تفاصيل إن وُجدت">${esc(idraft)}</textarea><button class="ok" id="iadd">أضف الفكرة</button></form>`:''}<div class="g" style="margin-top:18px">${A.map(ideaCard).join('')}</div>${A.length?'':`<p class="msg">${dbOn?(itb==='new'?'لا أفكار جديدة بعد.':'لا أفكار سابقة هنا.'):'جارٍ فتح أفكارك…'}</p>`}</div>`;
+  app.innerHTML=`<div class="w">${OUT?'':`<div class="tabs"><button type="button" class="tab" data-itb="new" aria-pressed="${itb==='new'}">أفكار جديدة</button><button type="button" class="tab" data-itb="old" aria-pressed="${itb==='old'}">أفكار سابقة قيّمها Claude</button></div>`}${itb==='new'?`<form id="addi"><label class="lb" for="it">سجّل الفكرة كما خطرت لك</label><textarea class="srch" id="it" rows="3" placeholder="السطر الأول عنوانها، والباقي تفاصيل إن وُجدت">${esc(idraft)}</textarea><button class="ok" id="iadd">أضف الفكرة</button></form>`:''}<div class="g" style="margin-top:18px">${A.map(ideaCard).join('')}</div>${A.length?'':`<p class="msg">${dbOn?(itb==='new'?'لا أفكار جديدة بعد.':'لا أفكار سابقة هنا.'):'جارٍ فتح أفكارك…'}</p>`}${OUT?`${A.length?'<button type="button" class="btn" data-exi style="margin-top:18px">انسخ أفكاري لنقلها</button><p class="mt" style="margin-top:8px">الصقها في نسختك داخل Claude: محفوظاتي، ثم «انقل محفوظاتك».</p>':''}<p class="mt" style="margin-top:18px">تُحفظ أفكارك هنا في هذا المتصفح وحده، ولا يراها زوار الموقع.</p>${go(HOME+'#ideas','الأفكار السابقة والتقييم','في نسختك داخل Claude')}`:''}</div>`;
 }
 async function rate(id){
   const x=IDEAS[id];if(!x||ibusy)return;ibusy=id;ideas();
@@ -529,8 +529,8 @@ async function initDb(){
   sub('saved',SAVED,()=>{dbOn=true;marks();if(tab()==='saved'&&document.activeElement!==$('sq'))slist()});
   let vi=0;sub('votes',VOTE,()=>{TS=null;marks();if(!vi++&&Object.values(VOTE).some(v=>v.v<0)&&/^(today|day)$/.test(tab()))stay()});let ri=0;sub('read',READ,()=>{for(const b of document.querySelectorAll('[data-rdn]'))b.setAttribute('aria-pressed',!!READ[b.dataset.rdn]);if(!ri++&&Object.keys(READ).length&&RZ.test(tab()))stay()});
   sub('books',BOOKS,()=>{marks();again()});sub('skip',SKIP,again);
-  if(!OUT){const vw=(t,f)=>()=>{if(tab()===t&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))f()};
-    sub('notion',NOT,()=>{for(const z of document.querySelectorAll('[data-ntb]'))if(NOT[z.dataset.ntb])z.innerHTML=ntIn(z.dataset.ntb)});sub('ideas',IDEAS,vw('ideas',ideas));sub('research',RES,vw('research',research));sub('exp',EXP,vw('money',money));sub('prefs',BUD,vw('money',money))}
+  {const vw=(t,f)=>()=>{if(tab()===t&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))f()};
+    sub('notion',NOT,()=>{for(const z of document.querySelectorAll('[data-ntb]'))if(NOT[z.dataset.ntb])z.innerHTML=ntIn(z.dataset.ntb)});sub('ideas',IDEAS,vw('ideas',ideas));if(!OUT){sub('research',RES,vw('research',research));sub('exp',EXP,vw('money',money));sub('prefs',BUD,vw('money',money))}}
   try{const d=await DB.collection('settings').doc('things').get();if(d.exists)TH=String(d.data().email||'')}catch(e){}
   try{const d=await DB.collection('state').doc('last').get();if(d.exists){LAST=d.data();if(tab()==='reading')reading()}}catch(e){}
 }
@@ -566,7 +566,7 @@ function route(keep){
   $('seg').hidden=!td;for(const a of $('seg').children){const k=a.hash.slice(1);k===t||(k==='today'&&t==='day')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('seg2').hidden=!mn;for(const a of $('seg2').children)a.hash.slice(1)===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(t!=='today'&&t!=='day')$('pv').hidden=$('nx').hidden=true;
-  $('upt').textContent=ago();
+  $('upt').textContent=ago().replace(/: \S+ /,': ');
   const pr=({archive,reading,books,saved,evening,prompts,fawaid,ideas,research,money}[t]||(()=>day(d||ld,id.length>10?id:'')))();
   if(keep!==true)scrollTo(0,0);return pr;
 }
@@ -591,7 +591,8 @@ document.addEventListener('click',e=>{
   if(b=g('[data-copy]'))return clip(b.closest('.prw').querySelector('pre').textContent,'نُسخ البرومبت');
   if(b=g('[data-pre]')){const o=b.closest('.prw').querySelector('pre').classList.toggle('o');b.textContent=o?'اختصره':'اعرضه كاملًا';return}
   if(b=g('[data-re]')){$('up').classList.add('sp');fresh(true).finally(()=>setTimeout(()=>$('up').classList.remove('sp'),600));return}
-  if(b=g('[data-exp]'))return clip(JSON.stringify({saved:SAVED,books:BOOKS,skip:SKIP,votes:VOTE,read:READ}),'نُسخت محفوظاتك');
+  if(g('[data-exi]'))return clip(JSON.stringify({ideas:IDEAS}),'نُسخت أفكارك');
+  if(b=g('[data-exp]'))return clip(JSON.stringify({saved:SAVED,books:BOOKS,skip:SKIP,votes:VOTE,read:READ,ideas:IDEAS}),'نُسخت محفوظاتك');
   if(b=g('[data-pk]')){pk=b.dataset.pk;pl=16;for(const x of document.querySelectorAll('[data-pk]'))x.setAttribute('aria-pressed',x===b);plist();return}
   if(g('[data-pl]')){pl+=30;plist();return}
   if(g('[data-fl]')){fl+=20;flist();return}
@@ -623,7 +624,7 @@ document.addEventListener('change',async e=>{
   const id=e.target.dataset&&e.target.dataset.done;if(id&&BOOKS[id])return write('books',id,{...BOOKS[id],done:e.target.checked},BOOKS);
   if(e.target.id!=='imp'||!e.target.value)return;
   let j;try{j=JSON.parse(e.target.value)}catch(x){toast('النص غير مكتمل. انسخه مرة أخرى.');return}e.target.value='';let n=0;
-  for(const [c,o] of [['saved',SAVED],['books',BOOKS],['skip',SKIP],['votes',VOTE],['read',READ]])for(const id in j[c]||{})if(!o[id]&&/^[\w-]{1,80}$/.test(id)&&j[c][id]&&await write(c,id,j[c][id],o))n++;
+  for(const [c,o] of [['saved',SAVED],['books',BOOKS],['skip',SKIP],['votes',VOTE],['read',READ],['ideas',IDEAS]])for(const id in j[c]||{})if(!o[id]&&/^[\w-]{1,80}$/.test(id)&&j[c][id]&&await write(c,id,j[c][id],o))n++;
   toast(n?'أُضيف '+n:'كلها موجودة هنا');slist();
 });
 document.addEventListener('submit',e=>{e.preventDefault();const F=e.target,at=new Date().toISOString();
