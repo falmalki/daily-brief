@@ -312,15 +312,17 @@ const rdOk=u=>{const h=host(u);return h&&!NOR.test(h)};
 const rdBtn=u=>!rdOk(u)?'':OUT?`<button type="button" class="mo" data-read="${esc(u)}">اقرأ هنا</button>`:`<a class="mo ra" href="${PUB}#read-${encodeURIComponent(u)}" target="_blank" rel="noopener">اقرأ بوضع القارئ</a>`;
 const RD={};let rdN=0,rdI='';
 function mdArt(md,title){
-  let t=md.replace(/\r/g,'').replace(/```[\s\S]*?```/g,m=>'\n\n'+m.replace(/```\w*/g,'').trim()+'\n\n').replace(/^(.+)\n=+\s*$/gm,'# $1').replace(/^(.+)\n-{3,}\s*$/gm,'## $1').replace(/!\[[^\]]*\]\([^)]*\)/g,'');
+  let t=md.replace(/\r/g,'').replace(/^(#{1,6}\s.*)$/gm,'\n$1\n').replace(/^\s*[-*]\s*\[[ x]\].*$/gmi,'§§').replace(/```[\s\S]*?```/g,m=>'\n\n'+m.replace(/```\w*/g,'').trim()+'\n\n').replace(/^(.+)\n=+\s*$/gm,'# $1').replace(/^(.+)\n-{3,}\s*$/gm,'## $1').replace(/!\[[^\]]*\]\([^)]*\)/g,'');
   const plainL=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1'),o=[];
   for(let b of t.split(/\n\s*\n/)){b=b.trim();if(!b)continue;
-    const lk=(b.match(/\[([^\]]*)\]\([^)]*\)/g)||[]).map(x=>plainL(x)).join('').length,p=plainL(b).replace(/\*\*|__|`/g,'').replace(/(^|\s)[*_]([^*_\n]+)[*_]/g,'$1$2').replace(/\\([^\w\s])/g,'$1').trim();if(!p||lk>p.length*.55)continue;
+    const lk=(b.match(/\[([^\]]*)\]\([^)]*\)/g)||[]).map(x=>plainL(x)).join('').length,p=plainL(b).replace(/\*\*|__|`/g,'').replace(/(^|\s)[*_]([^*_\n]+)[*_]/g,'$1$2').replace(/\\([^\w\s])/g,'$1').trim();if(!p||lk>p.length*.55)continue;if(/^(§§\s*)+$/.test(p)){o.push(['z']);continue}
     const h=/^(#{1,6})\s+(.*)$/s.exec(p);if(h){o.push(['h',h[2].replace(/\s+/g,' ')]);continue}
     if(/^>/.test(p)){o.push(['q',p.replace(/^>\s?/gm,'').trim()]);continue}
     if(/^([-*+•]|\d+[.)])\s/.test(p)){const L=p.split(/\n(?=\s*(?:[-*+•]|\d+[.)])\s)/).map(x=>x.replace(/^\s*(?:[-*+•]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>2);if(L.join('').length/L.length>=28)o.push(['l',L]);continue}
     if(p.length>=60||/[.!?؟:»”"]$/.test(p)&&p.length>25)o.push(['p',p.replace(/\s*\n\s*/g,' ')]);}
-  const k=tcl(title||'').slice(0,40);let a=k?o.findIndex(x=>x[0]==='h'&&tcl(x[1]).startsWith(k)):-1;const B=o.slice(a+1);
+  const k=tcl(title||'').slice(0,40);let a=k?o.findIndex(x=>x[0]==='h'&&tcl(x[1]).startsWith(k)):-1;let B=o.slice(a+1);const long0=n=>B.slice(0,n).filter(x=>x[0]==='p'||x[0]==='q').map(x=>x[1]).join(' ').split(/\s+/).length>=60;
+  let e=B.findIndex((x,i)=>x[0]==='z'&&long0(i));if(e>0){let h=e;while(h>0&&B[h][0]!=='h')h--;B=B.slice(0,h>0&&long0(h)?h:e)}
+  e=B.findIndex((x,i)=>x[0]!=='l'&&typeof x[1]==='string'&&x[1].length<70&&/^(\d+\s+)?(comments?|leave a (reply|comment)|related( articles| posts)?|subscribe|sign up|newsletter|more (from|stories|on)|read more|recommended|you may also|about the author|التعليقات|تعليقات|اترك تعليق|اقرأ أيض|مواضيع ذات صلة|مقالات ذات صلة|المزيد من|الأكثر قراءة)/i.test(x[1])&&long0(i));if(e>0)B=B.slice(0,e);B=B.filter(x=>x[0]!=='z'&&!/^by\s?\S.{0,140}\bat \d/i.test(x[1]));
   const R=[];B.forEach((x,i)=>{if(x[0]==='h'){const n=B[i+1];if(!n||n[0]==='h')return}R.push(x)});return R;
 }
 async function read(u,back){
