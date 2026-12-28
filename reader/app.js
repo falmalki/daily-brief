@@ -52,7 +52,7 @@ function src(u){
 }
 const AB={muse:'M',instinct:'I',hermes:'H',early:'1',podcast:'♪',fawaid:'ف',evening:'م',prompts:'&gt;_'};
 const ag=a=>`<i class="ag" style="--b:var(--${a})">${/^claude/.test(a)&&LG.claude?sv(LG.claude[0]):a==='grok'&&LG.x?sv(LG.x[0]):`<b>${AB[a]||'؟'}</b>`}</i>`;
-const IC={rd:'M1.500 13l4 4L14 8.500M10 16l1 1L21.500 6.500',up:'M7 11v9H3.500v-9zM7 11l4-8c1.600 0 2.600 1.100 2.400 2.700L13 9h5.500c1.300 0 2.200 1.200 1.900 2.400l-1.700 7c-.2.900-1 1.600-2 1.600H7',dn:'M17 13V4h3.500v9zM17 13l-4 8c-1.600 0-2.600-1.100-2.400-2.700L11 15H5.500c-1.300 0-2.200-1.200-1.900-2.400l1.700-7C5.500 4.700 6.300 4 7.300 4H17',sv:'M6 3h12v18l-6-4.500L6 21z',cp:'M9 9h11v11H9zM5 15H4V4h11v1',sh:'M12 15V3M8 6.500L12 3l4 3.500M5 12v8h14v-8',th:'M4 4h16v16H4zM8 12.300l2.800 2.800L16 9.500',
+const IC={bk:'M12 6.500C9.500 4.800 6 4.500 3 5v13.500c3-.5 6.500-.2 9 1.500 2.500-1.700 6-2 9-1.500V5c-3-.5-6.500-.2-9 1.500zM12 6.500V20M6 9.300l3 .4M6 12.800l3 .4M18 9.300l-3 .4M18 12.800l-3 .4',rd:'M1.500 13l4 4L14 8.500M10 16l1 1L21.500 6.500',up:'M7 11v9H3.500v-9zM7 11l4-8c1.600 0 2.600 1.100 2.400 2.700L13 9h5.500c1.300 0 2.200 1.200 1.900 2.400l-1.700 7c-.2.900-1 1.600-2 1.600H7',dn:'M17 13V4h3.500v9zM17 13l-4 8c-1.600 0-2.600-1.100-2.400-2.700L11 15H5.500c-1.300 0-2.200-1.200-1.900-2.400l1.700-7C5.500 4.700 6.300 4 7.300 4H17',sv:'M6 3h12v18l-6-4.500L6 21z',cp:'M9 9h11v11H9zM5 15H4V4h11v1',sh:'M12 15V3M8 6.500L12 3l4 3.500M5 12v8h14v-8',th:'M4 4h16v16H4zM8 12.300l2.800 2.800L16 9.500',
 ai:'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',dev:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',sci:'M9 3h6M10 3v6L4.500 19c-.6 1 .2 2 1.300 2h12.400c1.100 0 1.900-1 1.300-2L14 9V3M7.500 15h9',soc:'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M3 10l9-6 9 6z',cul:'M12 6C9.500 4.300 6 4 3 4.500v14c3-.5 6.500-.2 9 1.500 2.500-1.700 6-2 9-1.500v-14c-3-.5-6.500-.2-9 1.500zM12 6v14',her:'M4 21V11a8 8 0 0116 0v10zM9 21v-6a3 3 0 016 0v6M12 3V1',poe:'M20 3C11 4 6 9 5 19M5 19l-1 2M20 3c0 8-5 12-13 12M9 11h6',spo:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8l4 3-1.500 4.500h-5L8 11zM12 8V3M16 11l4.700-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11L3.300 9.500',lib:'M6 3h12v18l-6-4.500L6 21z',pod:'M12 3a3.500 3.500 0 013.500 3.500v5a3.500 3.500 0 01-7 0v-5A3.500 3.500 0 0112 3zM5 11.500a7 7 0 0014 0M12 18.500V22',nxt:'M4 5h16v16H4zM4 10h16M8 2.500V7M16 2.500V7',top:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 
@@ -100,7 +100,7 @@ function norma(x){
 function item(x0,ctx,also,cls=''){
   const x=norma(x0),id=iid(x0),u=safe(x.u),w=u?src(u):null,lg=(x.d||'').length>260;SEEN[id]={x:x0,ctx};
   const A=(also||(ctx.id?[ctx.id]:[])).filter((a,i,l)=>l.findIndex(b=>base(b)===base(a))===i);
-  let h=`<article class="it ${cls}" data-i="${id}"><div class="sr">${w?`<a href="${esc(u)}" target="_blank" rel="noopener">${w[1]}<span dir="auto">${esc(w[0])}</span></a>`:'<span></span>'}<span class="by">${A.map(a=>{const n=esc((AG[base(a)]||[a])[0]);return `<a href="#day-${esc(a)}" title="${n}" aria-label="${n}">${ag(base(a))}</a>`}).join('')||(ctx.show&&!/prompts|digest/.test(ctx.a)?ag(ctx.a):'')}<button type="button" class="rdn" data-rdn="${id}" aria-pressed="${!!READ[id]}" aria-label="تمت القراءة" title="تمت القراءة">${ic('rd')}</button></span></div>`;
+  let h=`<article class="it ${cls}" data-i="${id}"><div class="sr">${w?`<a href="${esc(u)}" target="_blank" rel="noopener">${w[1]}<span dir="auto">${esc(w[0])}</span></a>`:'<span></span>'}<span class="by">${A.map(a=>{const n=esc((AG[base(a)]||[a])[0]);return `<a href="#day-${esc(a)}" title="${n}" aria-label="${n}">${ag(base(a))}</a>`}).join('')||(ctx.show&&!/prompts|digest/.test(ctx.a)?ag(ctx.a):'')}${u&&!x.po&&!x.pr?rdBtn(u):''}<button type="button" class="rdn" data-rdn="${id}" aria-pressed="${!!READ[id]}" aria-label="تمت القراءة" title="تمت القراءة">${ic('rd')}</button></span></div>`;
   h+=`<h3 dir="${dr(x.t)}">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.h||x.t)}</a>`:esc(x.h||x.t)}</h3>`;
   const m=[ctx.show?long(ctx.date):'',x.v?'عبر '+x.v:'',x.m].filter(Boolean).map(t=>`<bdi>${esc(t)}</bdi>`);
   if(m.length)h+=`<p class="mt">${m.join(' · ')}</p>`;
@@ -108,7 +108,6 @@ function item(x0,ctx,also,cls=''){
   if(x.vl)h+=`<div class="po">${x.vl.map(v=>`<div><span>${esc(v)}</span></div>`).join('')}</div>`;
   if(x.d&&x.po)h+=`<div class="n"><b>الشرح</b>${esc(x.d)}</div>`;
   else if(x.d)h+=`<div class="d${lg?' c':''}" dir="${dr(x.d)}">${esc(x.d)}</div>${lg?'<button type="button" class="mo" data-more>اقرأ المزيد</button>':''}`;
-  if(u&&!x.po&&!x.pr)h+=rdBtn(u);
   if(x.g)h+=`<div class="n"><b>معاني الكلمات</b>${esc(x.g)}</div>`;
   h+=ntBtn(id,x0,ctx);
   if(x.pr)h+=pre(x.pr);
@@ -281,6 +280,7 @@ const askP=k=>{const n=$('askn').value.trim();return (k==='d'?'ابحث في ه�
 const cut=(s,n)=>{while(encodeURIComponent(s).length>n)s=s.slice(0,Math.floor(s.length*.93));return s};
 const askL=()=>{for(const k of 'dw')$('ask'+k).href='https://claude.ai/new?q='+encodeURIComponent(cut(askP(k),6000))};
 function ask(id){const a=ASK[id],s=SEEN[id];if(!a&&!s)return;askT=a?a.t+(a.b?'\n'+a.b:''):plain(s.x);$('askt').textContent=a?a.t:s.x.t;$('askn').value='';askL();$('ask').showModal()}
+{let w=0;const t=$('tt'),f=()=>{w=0;t.hidden=scrollY<700};addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(f)},{passive:true});t.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('askn').oninput=askL;$('askx').onclick=()=>$('ask').close();
 for(const k of 'dw')$('ask'+k).addEventListener('click',()=>{clip(askP(k),'نُسخ الطلب أيضًا. إن فُتح Claude فارغًا فالصقه.');setTimeout(()=>$('ask').close(),300)});
 let SMP;const smp=async()=>{if(OUT)return null;if(SMP===undefined)SMP=await Promise.race([claude.use('sample').catch(()=>null),new Promise(r=>setTimeout(()=>r(null),20000))]);return SMP};
@@ -309,13 +309,13 @@ async function toNotion(b){
 /* وضع القارئ: يُجلب نص المقال عند الطلب عبر خدمة r.jina.ai، ولا يُخزَّن */
 const PUB='https://falmalki.github.io/daily-brief/reader/',NOR=/(^|\.)(x\.com|twitter\.com|t\.co|youtube\.com|youtu\.be|spotify\.com|tiktok\.com|instagram\.com|claude\.ai|podcasts\.apple\.com|apps\.apple\.com|t\.me|reddit\.com)$/;
 const rdOk=u=>{const h=host(u);return h&&!NOR.test(h)};
-const rdBtn=u=>!rdOk(u)?'':OUT?`<button type="button" class="mo" data-read="${esc(u)}">اقرأ هنا</button>`:`<a class="mo ra" href="${PUB}#read-${encodeURIComponent(u)}" target="_blank" rel="noopener">اقرأ بوضع القارئ</a>`;
+const rdBtn=u=>!rdOk(u)?'':OUT?`<button type="button" class="rdn" data-read="${esc(u)}" aria-label="وضع القارئ" title="وضع القارئ">${ic('bk')}</button>`:`<a class="rdn" href="${PUB}#read-${encodeURIComponent(u)}" target="_blank" rel="noopener" aria-label="وضع القارئ" title="وضع القارئ">${ic('bk')}</a>`;
 const RD={};let rdN=0,rdI='';
 function mdArt(md,title){
   let t=md.replace(/\r/g,'').replace(/^(#{1,6}\s.*)$/gm,'\n$1\n').replace(/^\s*[-*]\s*\[[ x]\].*$/gmi,'§§').replace(/```[\s\S]*?```/g,m=>'\n\n'+m.replace(/```\w*/g,'').trim()+'\n\n').replace(/^(.+)\n=+\s*$/gm,'# $1').replace(/^(.+)\n-{3,}\s*$/gm,'## $1').replace(/!\[[^\]]*\]\([^)]*\)/g,'');
   const plainL=s=>s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1'),o=[];
   for(let b of t.split(/\n\s*\n/)){b=b.trim();if(!b)continue;
-    const lk=(b.match(/\[([^\]]*)\]\([^)]*\)/g)||[]).map(x=>plainL(x)).join('').length,p=plainL(b).replace(/\*\*|__|`/g,'').replace(/(^|\s)[*_]([^*_\n]+)[*_]/g,'$1$2').replace(/\\([^\w\s])/g,'$1').trim();if(!p||lk>p.length*.55)continue;if(/^(§§\s*)+$/.test(p)){o.push(['z']);continue}
+    const lk=(b.match(/\[([^\]]*)\]\([^)]*\)/g)||[]).map(x=>plainL(x)).join('').length,p=plainL(b).replace(/\*\*|__|`/g,'').replace(/(^|\s)[*_]([^*_\n]+)[*_]/g,'$1$2').replace(/\\([^\w\s])/g,'$1').replace(/https?:\/\/\S+/g,'').trim();if(!p||lk>p.length*.55)continue;if(/^(§§\s*)+$/.test(p)){o.push(['z']);continue}
     const h=/^(#{1,6})\s+(.*)$/s.exec(p);if(h){o.push(['h',h[2].replace(/\s+/g,' ')]);continue}
     if(/^>/.test(p)){o.push(['q',p.replace(/^>\s?/gm,'').trim()]);continue}
     if(/^([-*+•]|\d+[.)])\s/.test(p)){const L=p.split(/\n(?=\s*(?:[-*+•]|\d+[.)])\s)/).map(x=>x.replace(/^\s*(?:[-*+•]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>2);if(L.join('').length/L.length>=28)o.push(['l',L]);continue}
