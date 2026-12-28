@@ -110,3 +110,5 @@ dialog .pv{font-size:calc(22px*var(--z,1)*var(--fz));text-align:center;padding-b
 .up{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;padding:0 16px;border:0;border-radius:22px;background:#1c1030a6;color:#fff;font-size:15px;line-height:1.3;text-shadow:none}
 .up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.sp svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .po div span:only-child{margin-inline:auto}
+.th{position:relative;display:inline-grid;margin-inline-start:8px;vertical-align:bottom}.th .sn,.dk .mn{display:none}.th.dk .sn{display:inline}
+.top .w:has(>.up){display:flex;align-items:flex-end}.up{flex:0 1 auto}.up svg{flex:none}
