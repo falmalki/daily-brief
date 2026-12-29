@@ -5,7 +5,7 @@ const OUT=!(self.claude&&claude.use);            // خارج Claude (GitHub Page
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
-const AG={'claude-am':['موجز Claude الصباحي','Claude صباحًا'],muse:['موجز Muse','Muse'],instinct:['موجز Instinct','Instinct'],'claude-pm':['نشرة Claude المسائية','Claude مساءً'],grok:['نشرة تويتر من Grok','Grok'],hermes:['نشرة Hermes التجريبية','Hermes'],early:['الموجز الصباحي الأول','الموجز الأول'],podcast:['حلقات البودكاست','بودكاست'],evening:['قراءات المساء','قراءات المساء'],fawaid:['الفوائد','الفوائد'],prompts:['البرومبتات','البرومبتات'],digest:['الموجز','الموجز']};
+const AG={'claude-am':['موجز Claude الصباحي','Claude صباحًا'],muse:['موجز Muse','Muse'],instinct:['موجز Instinct','Instinct'],'claude-pm':['نشرة Claude المسائية','Claude مساءً'],grok:['نشرة تويتر من Grok','Grok'],hermes:['نشرة Hermes التجريبية','Hermes'],early:['الموجز الصباحي الأول','الموجز الأول'],podcast:['حلقات البودكاست','بودكاست'],evening:['قراءات المساء','قراءات المساء'],fawaid:['الفوائد','الفوائد'],prompts:['البرومبتات','البرومبتات'],tips:['نصائح Claude','نصائح Claude'],forum:['مختارات linux.do','linux.do'],papers:['رادار الأبحاث','رادار الأبحاث'],digest:['الموجز','الموجز']};
 const EDN={noon:'طبعة الظهيرة',trial:'طبعة تجريبية موسعة',reads:'قراءات المساء',first:'النسخة الأولى'};
 const TP={ai:'الذكاء الاصطناعي',dev:'البرمجة والأدوات',sci:'الرياضيات والعلوم',soc:'المجتمع والاقتصاد',cul:'الثقافة والكتب',her:'التراث والدين',poe:'شعر',lib:'من محفوظاتك في X',pod:'البودكاست',nxt:'مواعيد ومتابعة',spo:'كرة القدم'};
 const PM=a=>/^(claude-pm|grok|hermes|podcast|evening|fawaid)$/.test(a);
@@ -21,6 +21,7 @@ const key=u=>{try{const x=new URL(u),q=x.searchParams.get('id')||x.searchParams.
 const mk=u=>{const k=key(u);if(!k)return '';const p=new URL(u).searchParams.get('page');return p?k+'#'+p:k};
 const hash=s=>{let a=5381,b=52711;for(const c of s){const n=c.codePointAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return a.toString(36)+b.toString(36)};
 const dr=t=>{t=String(t||'');return (t.match(/[\u0600-\u06FF]/g)||[]).length*2>=(t.match(/[A-Za-z]/g)||[]).length?'rtl':'ltr'};
+const eid=x=>hash((x.u||'')+'|'+x.t);   // رقم المادة عند رئيس التحرير (reader/engine/edition.py)
 const iid=x=>hash(x.u?key(x.u)+'|'+x.t:x.t);
 const base=i=>i.slice(11).replace(/-(first|noon|trial|reads)$/,'');
 let IDX=null,DB=null,dbOn=false,MCP=null,TH='';
@@ -50,7 +51,7 @@ function src(u){
   const n=r?r[2]:h,a=r&&r[3]?r[3]:(h.split('.').slice(-2,-1)[0]||h||'؟').slice(0,1).toUpperCase(),c=r&&r[4]?r[4]:PAL[[...h].reduce((x,z)=>x+z.charCodeAt(0),0)%PAL.length];
   return [n,`<i class="lg" style="--b:${c}"><b data-w="${a.length}">${esc(a)}</b>${OUT&&h?`<img src="https://icons.duckduckgo.com/ip3/${esc(h)}.ico" alt="" loading="lazy" data-fav>`:''}</i>`];
 }
-const AB={muse:'M',instinct:'I',hermes:'H',early:'1',podcast:'♪',fawaid:'ف',evening:'م',prompts:'&gt;_'};
+const AB={muse:'M',instinct:'I',hermes:'H',early:'1',podcast:'♪',fawaid:'ف',evening:'م',prompts:'&gt;_',tips:'ن',forum:'L',papers:'R'};
 const ag=a=>`<i class="ag" style="--b:var(--${a})">${/^claude/.test(a)&&LG.claude?sv(LG.claude[0]):a==='grok'&&LG.x?sv(LG.x[0]):`<b>${AB[a]||'؟'}</b>`}</i>`;
 const IC={el:'M5 12h.01M12 12h.01M19 12h.01',nt:'M6 4h9l4 4v12H6zM9 11h7M9 15h5',bk:'M12 6.500C9.500 4.800 6 4.500 3 5v13.500c3-.5 6.500-.2 9 1.500 2.500-1.700 6-2 9-1.500V5c-3-.5-6.500-.2-9 1.500zM12 6.500V20M6 9.300l3 .4M6 12.800l3 .4M18 9.300l-3 .4M18 12.800l-3 .4',rd:'M1.500 13l4 4L14 8.500M10 16l1 1L21.500 6.500',up:'M7 11v9H3.500v-9zM7 11l4-8c1.600 0 2.600 1.100 2.400 2.700L13 9h5.500c1.300 0 2.200 1.200 1.900 2.400l-1.700 7c-.2.900-1 1.600-2 1.600H7',dn:'M17 13V4h3.500v9zM17 13l-4 8c-1.600 0-2.600-1.100-2.400-2.700L11 15H5.500c-1.300 0-2.200-1.200-1.900-2.400l1.700-7C5.500 4.700 6.300 4 7.300 4H17',sv:'M6 3h12v18l-6-4.500L6 21z',cp:'M9 9h11v11H9zM5 15H4V4h11v1',sh:'M12 15V3M8 6.500L12 3l4 3.500M5 12v8h14v-8',th:'M4 4h16v16H4zM8 12.300l2.800 2.800L16 9.500',
 ai:'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',dev:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',sci:'M9 3h6M10 3v6L4.500 19c-.6 1 .2 2 1.300 2h12.400c1.100 0 1.900-1 1.300-2L14 9V3M7.500 15h9',soc:'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M3 10l9-6 9 6z',cul:'M12 6C9.500 4.300 6 4 3 4.500v14c3-.5 6.500-.2 9 1.500 2.500-1.700 6-2 9-1.500v-14c-3-.5-6.500-.2-9 1.500zM12 6v14',her:'M4 21V11a8 8 0 0116 0v10zM9 21v-6a3 3 0 016 0v6M12 3V1',poe:'M20 3C11 4 6 9 5 19M5 19l-1 2M20 3c0 8-5 12-13 12M9 11h6',spo:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8l4 3-1.500 4.500h-5L8 11zM12 8V3M16 11l4.700-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11L3.300 9.500',lib:'M6 3h12v18l-6-4.500L6 21z',pod:'M12 3a3.500 3.500 0 013.500 3.500v5a3.500 3.500 0 01-7 0v-5A3.500 3.500 0 0112 3zM5 11.500a7 7 0 0014 0M12 18.500V22',nxt:'M4 5h16v16H4zM4 10h16M8 2.500V7M16 2.500V7',top:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z'};
@@ -58,7 +59,7 @@ const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I
 
 /* تمت القراءة: تنتقل المادة إلى آخر القائمة */
 const isR=(x,ids)=>!!READ[iid(x)]||!!(ids&&[...ids].some(i=>READ[i]));
-const RZ=/^(today|day|evening|prompts|fawaid)$/;
+const RZ=/^(today|day|evening|prompts|fawaid|papers|tools)$/;
 const zone=L=>L.length?`<details class="ex rdz"><summary>تمت قراءتها (<span>${L.length}</span>)</summary><div class="g">${L.slice(0,60).join('')}</div></details>`:'';
 const stay=()=>{const y=scrollY,f=route(true);Promise.resolve(f).then(()=>requestAnimationFrame(()=>scrollTo(0,y)))};
 function sink(id){
@@ -132,7 +133,7 @@ function merge(LL){const o=[],by={};
   for(const {s,i} of LL)for(const x of i.items){const k=x.u&&mk(x.u),w=tk(x.t);
     let g=k&&by[k];if(g&&g.in.has(s.id)&&!near(g.w,w))g=null;
     if(!g)g=o.find(z=>z.k===x.k&&!z.in.has(s.id)&&near(z.w,w));
-    if(g){g.in.add(s.id);g.ids.add(iid(x));if(len(x)>len(g.x)*1.2){g.x=x;g.s=s}}else{g={x,s,w,k:x.k||'cul',in:new Set([s.id]),ids:new Set([iid(x)])};o.push(g)}
+    if(g){g.in.add(s.id);g.ids.add(iid(x));g.es.add(eid(x));if(len(x)>len(g.x)*1.2){g.x=x;g.s=s}}else{g={x,s,w,k:x.k||'cul',in:new Set([s.id]),ids:new Set([iid(x)]),es:new Set([eid(x)])};o.push(g)}
     if(k&&!by[k])by[k]=g}
   return o}
 /* الذوق: ما يشبه مواد 👎 يتأخر ولا يظهر في «الأبرز»، ولا يُخفى */
@@ -201,11 +202,13 @@ function pitch(x,d,F,R){
   return true}
 function desk(LL,live){
   const A=[],F={},R={};
-  const L=LL.map(({s,i})=>({s,i:{...i,items:i.items.flatMap(x=>{
+  const L=LL.map(({s,i})=>{let hd='';return {s,i:{...i,items:i.items.flatMap(x=>{
+    // «مباريات غدٍ (30 ديسمبر)» عنوان، وتحته مباريات بساعاتها فقط: تأخذ يومها منه
+    if(/مباريات/.test(x.t)&&!/×/.test(x.t)){const m=new RegExp('\\d{1,2}\\s+('+MN.join('|')+')').exec(x.t);hd=m?m[0]:''}else if(hd&&x.k==='nxt'&&/×/.test(x.t)&&!DAYD.test(x.t))x={...x,t:x.t+' '+hd};
     if(x.k==='alm'||/^التقويم (الزراعي|الشعبي)$/.test(x.s||'')){A.push({x,s});return []}
     if(x.k!=='spo'&&(x.k!=='nxt'||!FB.test(x.t)))return [x];
     if(pitch(x,s.date,F,R)||!x.tb)return [];
-    return [{...x,k:'spo'}]})}}));
+    return [{...x,k:'spo'}]})}}});
   const fx=Object.values(F).filter(f=>!live||f.at>Date.now()-2*36e5).sort((a,b)=>a.at-b.at);
   const rs=Object.values(R).sort((a,b)=>(b.at||0)-(a.at||0));
   const al=A.sort((a,b)=>b.s.date.localeCompare(a.s.date));
@@ -216,38 +219,120 @@ const fxCard=(F,R)=>{
   return tb(F,'المباريات',f=>long(iso(f.at)),f=>`<tr><td class="tm">${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')} ${f.at.getHours()<12?'ص':'م'}</td><td>${esc(f.h)}</td><td>${esc(f.a)}</td><td class="tv" dir="auto">${esc(f.tv||'')}</td></tr>`)
    +tb(R,'النتائج',f=>f.at?long(iso(f.at)):'نتائج أخرى',f=>`<tr><td>${esc(f.h)}</td><td class="sc">${f.hs}</td><td class="sc">${f.as}</td><td>${esc(f.a)}</td></tr>`)};
 /* بقية الباب: سطر لكل مادة، يفتح بطاقتها في مكانه */
-const ROW={},row=(x,ctx,also)=>{const id=iid(x),y=norma(x),w=safe(x.u)?src(x.u)[0]:(AG[ctx.a]||[''])[0];ROW[id]=()=>item(x,ctx,also);return `<li><button type="button" data-row="${id}"><b dir="${dr(x.t)}">${esc(x.t)}</b><span dir="auto">${esc(w)}</span></button></li>`};
+const ROW={},row=(x,ctx,also,lab)=>{const id=iid(x),w=lab||safe(x.u)?lab||src(x.u)[0]:(AG[ctx.a]||[''])[0];ROW[id]=()=>item(x,ctx,also);return `<li><button type="button" data-row="${id}"><b dir="${dr(x.t)}">${esc(x.t)}</b><span dir="auto">${esc(w)}</span></button></li>`};
 const rows=(L,t)=>L.length?`<div class="rws"><h3>${t}</h3><ul>${L.join('')}</ul></div>`:'';
 const thin=x=>!x.vs&&!x.vl&&(x.d||'').length<110;
 const sec=(k,t,n)=>`<h2 class="tp" id="t-${k}"><i>${ic(k)}</i>${esc(t)}${n?`<small>${n}</small>`:''}</h2>`;
 const fail='<div class="w msg">تعذّر فتح هذه الصفحة. أعد المحاولة بعد لحظات.</div>';
-const WAIT=['claude-am','muse','instinct','claude-pm','grok','evening','fawaid','prompts'];
+const WAIT=['claude-am','muse','instinct','claude-pm','grok','evening','fawaid','prompts','tips','forum','papers'];
 const ago=()=>'آخر تحديث: '+long(IDX.updated.slice(0,10))+'، '+clock(IDX.updated);
-const status=()=>{const l=IDX.last||{},T=iso(new Date());return `<section class="stt w" id="stt"><h2>حالة النشرات</h2><p>${esc(ago())}</p><div>${WAIT.map(a=>{const t=l[a],k=t&&t.slice(0,10)===T,s=IDX.issues.filter(i=>i.a===a).slice(-1)[0];return `<a href="${s?'#day-'+s.id:'#prompts'}"${k?' class="on"':''}>${ag(a)}<span>${esc(AG[a][0])}</span><small>${!t?'لم تصل بعد':(k?'اليوم':long(t.slice(0,10)))+' '+clock(t)}</small></a>`}).join('')}</div><button type="button" class="rest" data-re>حدّث الآن</button></section>`};
-function arrows(d){const all=days(),k=all.indexOf(d);for(const [b,z] of [['pv',all[k-1]],['nx',all[k+1]]]){$(b).hidden=k<0;$(b).disabled=!z;$(b).dataset.go=z?'#day-'+z:''}}
-let tok=0,more={};
+const status=()=>{const l=IDX.last||{},T=iso(new Date());return `<section class="stt w" id="stt"><h2>حالة النشرات</h2><p>${esc(ago())}</p><div>${WAIT.map(a=>{const t=l[a],k=t&&t.slice(0,10)===T,s=IDX.issues.filter(i=>i.a===a).slice(-1)[0];return `<a href="${s?'#day-'+s.id:a==='papers'?'#papers':a==='prompts'?'#prompts':'#tools'}"${k?' class="on"':''}>${ag(a)}<span>${esc(AG[a][0])}</span><small>${!t?'لم تصل بعد':(k?'اليوم':long(t.slice(0,10)))+' '+clock(t)}</small></a>`}).join('')}</div>${(IDX.new||[]).map(n=>`<p class="fl"><b>مجلد جديد لم يُربط بعد:</b> <bdi>${esc(n)}</bdi></p>`).join('')}${(IDX.warn||[]).map(n=>`<p class="fl"><b>وصل ولم يستطع الموقع قراءته:</b> <bdi>${esc(n)}</bdi></p>`).join('')}<button type="button" class="rest" data-re>حدّث الآن</button></section>`};
+/* النشرة: طبعة صباح وطبعة مساء. تظهر الطبعة عند اكتمال نشراتها، أو بعد ساعة محددة إن تأخر بعضها */
+const PN={am:'طبعة الصباح',pm:'طبعة المساء'},NEED={am:[['claude-am','muse','instinct'],8],pm:[['claude-pm','grok','evening'],22]};
+const part=s=>PM(s.a)||s.e==='reads'?'pm':'am';
+const riy=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {d:p.year+'-'+p.month+'-'+p.day,h:+p.hour}};
+function eds(){
+  const n=riy(),L=[...new Set(IDX.issues.map(s=>s.date+'-'+part(s)))].sort();
+  const R=L.filter(k=>{const d=k.slice(0,10),p=k.slice(11);if(d<n.d)return true;const A=ofDay(d).filter(s=>part(s)===p).map(s=>s.a);return NEED[p][0].every(a=>A.includes(a))||n.h>=NEED[p][1]});
+  return R.length?R:L}
+function arrows(e){const all=eds(),k=all.indexOf(e);for(const [b,z] of [['pv',all[k-1]],['nx',all[k+1]]]){$(b).hidden=k<0;$(b).disabled=!z;$(b).dataset.go=z?'#day-'+z:''}}
+let tok=0;
 async function day(d,only){
-  const t=++tok,all=days();if(!all.includes(d))d=all[all.length-1];
-  $('h').textContent=long(d);arrows(d);more={};
-  try{return only&&IDX.issues.some(s=>s.id===only)?await one(d,only,t):await auto(d,t)}catch(e){if(t===tok)app.innerHTML=fail}
+  const t=++tok,all=eds();
+  if(only&&IDX.issues.some(s=>s.id===only)){$('h').textContent=long(d);arrows('');try{return await one(d,only,t)}catch(e){if(t===tok)app.innerHTML=fail}return}
+  const e=/-(am|pm)$/.test(only)&&only.length===13&&IDX.issues.some(s=>s.date===d&&part(s)===only.slice(11))?only:d&&all.find(k=>k.startsWith(d))||all[all.length-1];
+  $('h').textContent='قراءاتي اليومية';arrows(e);
+  try{return await edition(e,t)}catch(x){if(t===tok)app.innerHTML=fail}
 }
 const groups=(L,f)=>{let h='',c=null;for(const x of L){if(x.s!==c){if(c!==null)h+='</div>';c=x.s;h+=`<h3 class="sb">${esc(c)}</h3><div class="g">`}h+=f(x)}return h+(c!==null?'</div>':'')};
 async function one(d,id,t){
   const s=IDX.issues.find(x=>x.id===id),i=await issue(s);if(t!==tok)return;const it=i.intro||[];
-  app.innerHTML=`<div class="band" style="--f:var(--${s.a})"><div class="w"><h2>${ag(s.a)}${esc((AG[s.a]||[s.a])[0])}${s.e&&EDN[s.e]?': '+EDN[s.e]:''}</h2><small>${s.at.startsWith(s.date)?clock(s.at)+' · ':''}${cnt(s.n)}</small>${it.length>1?`<ul>${it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:it.length?`<p>${esc(it[0])}</p>`:''}</div></div><div class="w">${groups(i.items.filter(x=>!isR(x)),x=>item(x,{a:s.a,date:s.date}))}<a class="go" href="#day-${d}"><b>كل مواد هذا اليوم حسب الموضوع</b></a>${zone(i.items.filter(x=>isR(x)).map(x=>item(x,{a:s.a,date:s.date})))}</div>`;
+  app.innerHTML=`<div class="band" style="--f:var(--${s.a})"><div class="w"><h2>${ag(s.a)}${esc((AG[s.a]||[s.a])[0])}${s.e&&EDN[s.e]?': '+EDN[s.e]:''}</h2><small>${s.at.startsWith(s.date)?clock(s.at)+' · ':''}${cnt(s.n)}</small>${it.length>1?`<ul>${it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:it.length?`<p>${esc(it[0])}</p>`:''}</div></div><div class="w">${groups(i.items.filter(x=>!isR(x)),x=>item(x,{a:s.a,date:s.date}))}<a class="go" href="#day-${d}-${part(s)}"><b>${PN[part(s)]} كاملة</b></a>${zone(i.items.filter(x=>isR(x)).map(x=>item(x,{a:s.a,date:s.date})))}</div>`;
 }
-async function auto(d,t){
-  const all=days(),k=all.indexOf(d);let ss=ofDay(d),old=[];
-  if(k===all.length-1&&k)old=ofDay(all[k-1]).filter(s=>PM(s.a)&&s.a!=='podcast'&&!ss.some(z=>z.a===s.a));
-  const LL=await Promise.all(ss.concat(old).map(async s=>({s,i:await issue(s)})));if(t!==tok)return;
-  const DK=desk(LL.filter(z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a)),k===all.length-1),MA=merge(DK.L),M=MA.filter(z=>!isR(z.x,z.ids)),MR=MA.filter(z=>isR(z.x,z.ids)),nb=z=>new Set([...z.in].map(base)).size;for(const z of MA)z.lk=liking(z.x);const low=M.filter(z=>z.lk<0).length,kn=taste().net.k;
-  const top=M.filter(z=>z.lk>=0&&nb(z)>1&&!/nxt|spo|pod/.test(z.k)).sort((a,b)=>nb(b)-nb(a)||len(b.x)-len(a.x)).slice(0,3);
-  for(const z of M)if(z.lk>=0&&top.length<3&&!top.includes(z)&&/أهم 3|الصفحة الأولى/.test(z.x.s)&&z.k!=='spo'&&!top.some(y=>y.s.a===z.s.a))top.push(z);
-  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||(k==='poe'?(b.s.a==='muse')-(a.s.a==='muse'):0)||nb(b)-nb(a)||thin(a.x)-thin(b.x)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&(DK.fx.length||DK.rs.length))).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
-  const f=(z,c)=>item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),cut=innerWidth<760?5:6,
-    lead=(k,g)=>k==='poe'?Math.min(3,g.filter(z=>z.s.a==='muse').length||3):cut;
-  app.innerHTML=`<div class="chips"><nav aria-label="موضوعات اليوم">${(top.length?[['top','الأبرز']]:[]).concat(G.map(g=>[g[0],TP[g[0]]])).map(([k,n])=>`<button type="button" data-j="${k}">${ic(k)}${esc(n)}</button>`).join('')}</nav></div><div class="w">${almanac(DK.al)}${top.length?sec('top','الأبرز')+`<div class="g tops">${top.map((z,i)=>f(z,i?'':'big')).join('')}</div>`:''}
-  ${G.map(([k,g])=>{const n=lead(k,g);return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx,DK.rs):''}${g.slice(0,n).map(z=>f(z)).join('')}</div>`+rows(g.slice(n).map(z=>row(z.x,{a:z.s.a,date:z.s.date},[...z.in])),k==='poe'?'أبيات من نشرات أخرى':'في هذا الباب أيضًا')}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
+const SE=[['ai','الذكاء الاصطناعي والتقنية'],['sci','العلم والبحث'],['cul','الثقافة والكتب'],['soc','المجتمع والاقتصاد'],['her','التراث']];
+const soft=p=>get(p).catch(()=>null);
+const holy=x=>x.k==='her'&&(/آية|حديث|دين/.test(x.s||'')||/حديث|آية|سورة|قرآن|الإسراء/.test(x.t));
+async function edition(e,t){
+  const d=e.slice(0,10),p=e.slice(11),am=p==='am',all=eds(),k0=all.indexOf(e),live=k0===all.length-1;
+  const open=S=>Promise.all(S.map(async s=>({s,i:await issue(s)}))),same=ofDay(d);
+  const yd=days()[days().indexOf(d)-1];
+  const [LL,LO,ED,FO,PP,PR]=await Promise.all([open(same.filter(s=>part(s)===p)),open(am?(yd?ofDay(yd).filter(s=>/^(grok|claude-pm)$/.test(s.a)&&!s.e):[]):same.filter(s=>part(s)==='am')),soft('data/ed/'+e+'.json'),am?null:soft('data/forum.json'),soft('data/papers.json'),am?null:allP().catch(()=>null)]);
+  if(t!==tok)return;
+  const E=ED||{},P=E.pick||{},news=z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a),raw=z=>({s:z.s,i:{...z.i,items:z.i.items}});
+  const DK=desk(LL.filter(news),live),fx=desk(LL.concat(LO).filter(news).map(raw),live).fx.filter(f=>iso(f.at)>=d);
+  let M=merge(DK.L.concat(LL.filter(z=>/evening|fawaid/.test(z.s.a))));
+  /* رئيس التحرير: ضم وتصنيف واختيار، ثم الترتيب الآلي لما لم يختره */
+  const by={};for(const z of M)for(const q of z.es)by[q]=z;
+  for(const G of E.same||[]){const A=[...new Set(G.map(q=>by[q]).filter(Boolean))],h=A.shift();for(const z of A){z.in.forEach(q=>h.in.add(q));z.ids.forEach(q=>h.ids.add(q));for(const q of z.es){h.es.add(q);by[q]=h}M=M.filter(y=>y!==z)}}
+  for(const q in E.k||{})if(by[q])by[q].k=E.k[q];
+  const nb=z=>new Set([...z.in].map(base)).size,kn=taste().net.k;
+  for(const z of M){z.lk=liking(z.x);if(z.k==='dev')z.k='ai'}
+  const MR=M.filter(z=>isR(z.x,z.ids)),L=M.filter(z=>!MR.includes(z)),used=new Set();
+  const take=z=>{used.add(z);return z},of=l=>(l||[]).map(q=>by[q]).filter((z,i,a)=>z&&L.includes(z)&&!used.has(z)&&a.indexOf(z)===i);
+  const cmp=(a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||/أهم 3|الصفحة الأولى/.test(b.x.s)-/أهم 3|الصفحة الأولى/.test(a.x.s)||thin(a.x)-thin(b.x)||b.lk-a.lk;
+  const fill=(ids,pool,n)=>{const o=of(ids).slice(0,6);o.forEach(take);if(!(ids&&ids.length))for(const z of pool.filter(z=>!used.has(z)).sort(cmp)){if(o.length>=n)break;o.push(take(z))}return o};
+  const cut=innerWidth<760?5:6,F=z=>z.s.a==='fawaid',V=z=>z.s.a==='evening'||z.s.e==='reads',body=z=>!F(z)&&!V(z)&&!/^(poe|spo|pod|lib|nxt)$/.test(z.k);
+  const pv=E.pair&&by[E.pair.verse],pt=E.pair&&by[E.pair.to],pair=pv&&pt&&(pv.x.vs||pv.x.vl)&&!MR.includes(pt)?pv:null;if(pair)used.add(pair);
+  const wh=E.why&&(E.lead||P.day||[])[0];
+  const f=(z,c='')=>{let h=item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),x='';
+    if(wh&&by[wh]===z)x+=`<p class="why"><b>لماذا اخترناه:</b> ${esc(E.why)}</p>`;
+    if(pair&&z===pt){const y=norma(pair.x);x+=`<div class="pair"><p class="mt">بيت يناسب الخبر</p><div class="po">${(y.vs||y.vl.map(v=>[v])).map(v=>`<div>${v.map(q=>`<span>${esc(q)}</span>`).join('')}</div>`).join('')}</div><p class="mt">${esc([y.h,y.m].filter(Boolean).join('، '))}</p>${y.d||y.g?`<details class="ex"><summary>الشرح</summary>${y.d?`<p>${esc(y.d)}</p>`:''}${y.g?`<p>${esc(y.g)}</p>`:''}</details>`:''}</div>`}
+    const i=h.lastIndexOf('<div class="ac">');return x?h.slice(0,i)+x+h.slice(i):h};
+  const BAG=[],bag=(id,n,A,link)=>{if(!A.length)return '';BAG.push([id,n,A,link]);return link?`<button type="button" class="gl" data-ge="${id}">${A.length===1?'مادة أخرى':A.length===2?'مادتان أخريان':A.length<11?A.length+' مواد أخرى':A.length+' مادة أخرى'} في آخر النشرة</button>`:''};
+  const rw=z=>row(z.x,{a:z.s.a,date:z.s.date},[...z.in]),left=q=>L.filter(z=>!used.has(z)&&q(z)).sort(cmp).map(z=>{take(z);return rw(z)});
+  const box=(n,h,note)=>h?`<h2 class="hd">${esc(n)}${note?`<small>${note}</small>`:''}</h2>${h}`:'',grid=(A,big)=>A.length?`<div class="g">${A.map((z,i)=>f(z,big&&!i?'big':'')).join('')}</div>`:'';
+
+  const HL=L.filter(z=>!F(z)&&!V(z)&&holy(z.x)).sort((a,b)=>/آية|سورة|قرآن/.test(b.x.s+b.x.t)-/آية|سورة|قرآن/.test(a.x.s+a.x.t)),H=fill(E.holy,[],0).concat(E.holy?[]:HL.slice(0,2).map(take));
+  let dup=[];
+  if(!am){const U=new Set,W=[];for(const {i} of LO)for(const x of i.items){if(x.u&&!/^(poe|spo)$/.test(x.k))U.add(mk(x.u));if(!/^(poe|spo|alm)$/.test(x.k))W.push(tk(x.t))}
+    const sel=new Set([...(P.day||[]),...(P.slow||[])]);dup=L.filter(z=>!used.has(z)&&!F(z)&&z.k!=='poe'&&![...z.es].some(q=>sel.has(q))&&(z.x.u&&U.has(mk(z.x.u))||W.some(w=>near(w,z.w))))}
+  const dp=new Set(dup);
+  const spo=()=>{const h=fxCard(fx,DK.rs),A=L.filter(z=>z.k==='spo'&&!used.has(z)).map(take);return h||A.length?box('كرة القدم',`<div class="g">${h}${A.map(z=>f(z)).join('')}</div>`,'بتوقيت الرياض'):''};
+  const poe=n=>{const A=L.filter(z=>z.k==='poe'&&!used.has(z)).sort((a,b)=>(b.s.a==='muse')-(a.s.a==='muse')||cmp(a,b)),mz=A.filter(z=>z.s.a==='muse').length,o=fill(E.poe,[],0).concat(E.poe?[]:A.slice(0,am&&mz?Math.min(3,mz):n).map(take));
+    const rest=left(z=>z.k==='poe');return o.length?box(am?(/الحماسة/.test(o[0].x.m||'')?'من الحماسة':'أبيات اليوم'):'بيت المساء',grid(o)+bag('b-poe','أبيات من نشرات أخرى',rest,1),am&&mz?'أبيات ميوز':''):(bag('b-poe','أبيات من نشرات أخرى',rest),'')};
+  const pp=(PP||[]).find(z=>z.at.slice(0,10)===d&&(+z.at.slice(11,13)<12)===am),ppL=pp?`<a class="go" href="#papers"><b dir="ltr">Research radar: ${pp.items.length} papers this week</b><span dir="ltr">${esc(pp.items[0].t)}</span></a>`:'';
+  const nav=n=>{const z=all[k0+n];return z?`<a class="ed" href="#day-${z}"><small>${n<0?'الطبعة السابقة':'الطبعة التالية'}</small>${PN[z.slice(11)]}، ${esc(long(z.slice(0,10)))}</a>`:''};
+  let h=`<div class="op"><p class="dt"><b>${PN[p]}</b>${esc(long(d))} ${d.slice(0,4)}</p></div>`+box(am?'آية وحديث':'حديث وبيان',grid(H))+(E.ov?`<p class="ov">${esc(E.ov)}</p>`:'')+almanac(DK.al);
+  if(am){
+    const T=fill(E.lead,L.filter(z=>body(z)&&z.lk>=0),4);
+    h+=box(T.length>1?'أبرز ما في الصباح':'الخبر الأول',T.length?`<div class="g">${f(T[0],'big')}</div>`+(T.length>1?`<div class="g g3">${T.slice(1).map(z=>f(z)).join('')}</div>`:''):'')+ppL;
+    for(const [k,n] of [...SE].sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3))){const A=fill(P[k],L.filter(z=>z.k===k&&body(z)),cut),R=left(z=>z.k===k&&body(z));h+=A.length?box(n,grid(A,pair&&A[0]===pt)+bag('b-'+k,n,R,1),A.length>2?A.length+' مختارة':''):(bag('b-'+k,n,R),'')}
+    h+=poe(1)+spo();
+  }else{
+    const A=fill(P.day,L.filter(z=>body(z)&&!dp.has(z)),cut),S=fill(P.slow,L.filter(z=>V(z)&&!dp.has(z)),cut);
+    const R=SE.map(([k,n])=>[k,n,left(z=>z.k===k&&body(z)&&!dp.has(z))]).filter(q=>q[2].length),n=R.reduce((a,q)=>a+q[2].length,0);R.forEach((q,i)=>bag('b-'+q[0],q[1],q[2],0));
+    h+=box('حصاد اليوم',grid(A,1)+(n?`<button type="button" class="gl" data-ge="b-${R[0][0]}">${cnt(n)} أخرى في آخر النشرة</button>`:''),A.length>2?A.length+' مختارة':'')+ppL;
+    const SR=left(z=>V(z)&&!dp.has(z));h+=box('قراءة على مهل',grid(S,1)+bag('b-slow','بقية قراءات المساء',SR,1),S.length>2?S.length+' مختارة':'')+poe(1);
+    const w=fill(E.fw&&[E.fw],L.filter(F),1),fo=((FO||[]).find(z=>z.date===d)||{items:[]}).items,q=fo.find(x=>eid(x)===E.forum)||fo.find(x=>x.m!=='غير موثّق'),pa=(PR||[]).filter(x=>x.date===d),pm=pa.find(x=>eid(x)===E.prompt)||pa[0];
+    const g=w.map(z=>f(z)).join('')+(q?item(q,{a:'forum',date:d,show:0},null,'fo'):'')+(pm?item(pi(pm),{a:'prompts',date:d}):'');
+    h+=box('فائدة وأداة',g?`<div class="g">${g}</div>`:'','واحدة من كل باب')+spo();
+    bag('b-fw','الفوائد',left(F));bag('b-dup','ورد في طبعة الصباح',left(z=>dp.has(z)));
+  }
+  bag('b-pod','البودكاست',left(z=>z.k==='pod'));bag('b-lib','من مفضلتك',left(z=>z.k==='lib'));bag('b-nxt','مواعيد ومتابعة',left(z=>z.k==='nxt'));bag('b-oth','متفرقات',left(()=>true));
+  const n=BAG.reduce((a,b)=>a+b[2].length,0);
+  if(n)h+=box('بقية النشرة',BAG.map(([id,nm,A,l])=>`<details class="gr" id="${id}"><summary><span>${esc(nm)}</span><small>${A.length}</small></summary><div class="rws"><ul>${A.join('')}</ul></div>${l?`<button type="button" class="gl" data-bk="${id}">ارجع إلى موضعك في النشرة</button>`:''}</details>`).join(''),cnt(n));
+  if(!L.length)h+='<p class="msg">قرأت كل مواد هذه الطبعة.</p>';
+  app.innerHTML=`<div class="w edn">${h}<div class="eds">${nav(-1)}${nav(1)}</div>${zone(MR.map(z=>f(z)))}</div>`;
+}
+
+/* رف البحث */
+const paper=(x,dt,c='')=>(h=>h.replace('<bdi>Must-read','<bdi><b>Must-read</b>'))(item({...x,m:[x.must?'Must-read':'',x.m,x.au].filter(Boolean).join(' · '),d:x.d,k:'sci'},{a:'papers',date:dt},null,(x.must?'must ':'')+c));
+async function papers(){
+  const t=++tok;$('h').textContent='رف البحث';app.innerHTML='<div class="w msg">يفتح الأوراق…</div>';const P=await soft('data/papers.json');if(t!==tok)return;if(!P)return app.innerHTML=fail;
+  app.innerHTML=`<div class="w edn">${P.map((e,i)=>`<section dir="ltr" lang="en"><h2 class="hd">Week ending ${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(D(e.date)))}<small>${e.items.length} papers</small></h2>${i?`<div class="rws"><ul>${e.items.map(x=>row(x,{a:'papers',date:e.date})).join('')}</ul></div>`:`<div class="g">${e.items.map(x=>paper(x,e.date)).join('')}</div>`}</section>`).join('')}<p class="mt" style="margin-top:18px">الأوراق من تنبيهات Google Scholar. الملخصات من مقتطف التنبيه، لا من الأوراق نفسها.</p><a class="ed" href="#research">نشاطي البحثي</a></div>`;
+}
+
+/* ركن الأدوات */
+async function tools(){
+  const t=++tok;$('h').textContent='ركن الأدوات';app.innerHTML='<div class="w msg">يفتح الأدوات…</div>';
+  const [P,TI,FO]=await Promise.all([allP().catch(()=>[]),soft('data/tips.json'),soft('data/forum.json')]);if(t!==tok)return;
+  const ld=P[0]&&P[0].date,T=P.filter(x=>x.date===ld),tip=x=>({t:x.t,d:x.d,pr:x.p,u:x.u,m:x.m}),ul=A=>`<div class="rws"><ul>${A.join('')}</ul></div>`,
+    old=(n,A)=>A.length?`<details class="gr"><summary><span>${n}</span><small>${A.length}</small></summary>${ul(A)}</details>`:'',
+    tr=(e,x)=>row(tip(x),{a:'tips',date:e.date},null,x.m),fr=(e,x)=>row(x,{a:'forum',date:e.date},null,x.m),t0=(TI||[])[0],f0=(FO||[])[0];
+  app.innerHTML=`<div class="w edn">${T.length?`<h2 class="hd">البرومبتات<small>${esc(long(ld))}</small></h2>${ul(T.map(x=>row(pi(x),{a:'prompts',date:x.date},null,PK[x.k])))}<a class="ed" href="#prompts"><small>بالبحث والتصنيف</small>كل البرومبتات (${P.length})</a>`:''}
+  ${t0?`<h2 class="hd">نصائح Claude<small>${esc(long(t0.date))}</small></h2>${ul(t0.items.map(x=>tr(t0,x)))}${old('أعداد سابقة',TI.slice(1).flatMap(e=>e.items.map(x=>tr(e,x))).slice(0,60))}`:''}
+  ${f0?`<h2 class="hd">من المنتديات<small>${esc(long(f0.date))}</small></h2><p class="mt">آراء من منتدى linux.do، غير متحقق منها.</p><div class="g" style="margin-top:10px">${f0.items.slice(0,5).map(x=>item(x,{a:'forum',date:f0.date},null,'fo')).join('')}</div>${old('بقية العدد',f0.items.slice(5).map(x=>fr(f0,x)))}${old('أعداد سابقة',FO.slice(1).flatMap(e=>e.items.map(x=>fr(e,x))).slice(0,60))}`:''}
+  <h2 class="hd">الأرشيف</h2><div class="eds"><a class="ed" href="#fawaid">كل الفوائد</a><a class="ed" href="#evening">كل قراءات المساء</a></div></div>`+status();
 }
 
 /* قراءات المساء */
@@ -613,18 +698,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&IDX&&tab(
 
 /* التنقل */
 const H=()=>location.hash.slice(1);
-const tab=()=>{const h=H();return /^(archive|reading|books|saved|evening|prompts|fawaid|ideas|research|money)$/.test(h)?h:/^day-/.test(h)?'day':'today'};
+const tab=()=>{const h=H();return /^(archive|reading|books|saved|evening|prompts|fawaid|ideas|research|money|papers|tools)$/.test(h)?h:/^day-/.test(h)?'day':'today'};
 function route(keep){
   const t=tab(),h=H(),ld=days().slice(-1)[0],hr=new Date().getHours();
   document.body.dataset.sky=hr>=5&&hr<16?'day':hr>=16&&hr<19?'eve':'night';
   let d='',id='';if(t==='day'){id=h.slice(4);d=id.slice(0,10)}
-  const mn=/^(ideas|research|money|reading)$/.test(t);const td=/^(today|evening|prompts|fawaid)$/.test(t)||(t==='day'&&d===ld);
+  const mn=/^(ideas|research|money|reading)$/.test(t);const td=/^(today|evening|prompts|fawaid|papers|tools)$/.test(t)||(t==='day'&&d===ld);
   for(const a of document.querySelectorAll('.bar a')){const on=a.dataset.t===t||(a.dataset.t==='today'&&td)||(a.dataset.t==='archive'&&t==='day'&&!td)||(a.dataset.t==='mine'&&mn);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
-  $('seg').hidden=!td;for(const a of $('seg').children){const k=a.hash.slice(1);k===t||(k==='today'&&t==='day')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  $('seg').hidden=!td;for(const a of $('seg').children){const k=a.hash.slice(1);k===t||(k==='today'&&t==='day')||(k==='tools'&&/^(prompts|fawaid|evening)$/.test(t))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('seg2').hidden=!mn;for(const a of $('seg2').children)a.hash.slice(1)===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(t!=='today'&&t!=='day')$('pv').hidden=$('nx').hidden=true;
   $('upt').textContent=ago().replace(/: \S+ /,': ');
-  const pr=({archive,reading,books,saved,evening,prompts,fawaid,ideas,research,money}[t]||(()=>day(d||ld,id.length>10?id:'')))();
+  const pr=({archive,reading,books,saved,evening,prompts,fawaid,ideas,research,money,papers,tools}[t]||(()=>day(d,id.length>10?id:'')))();
   if(keep!==true)scrollTo(0,0);return pr;
 }
 tLink();$('tlx').onclick=()=>$('tl').close();$('tls').onclick=tSave;
@@ -635,6 +720,8 @@ document.addEventListener('click',e=>{
   if(b=g('[data-go]')){if(b.dataset.go)location.hash=b.dataset.go;return}
   if(b=g('[data-j]')){const x=$('t-'+b.dataset.j);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(b=g('[data-row]')){const l=b.parentElement;l.className='op';l.innerHTML=ROW[b.dataset.row]();l.querySelector('h3 a')?.focus({preventScroll:true});return}
+  if(b=g('[data-ge]')){const x=$(b.dataset.ge);if(x){x.open=true;x.scrollIntoView();x.firstElementChild.focus({preventScroll:true})}return}
+  if(b=g('[data-bk]')){const x=document.querySelector(`[data-ge="${b.dataset.bk}"]`);if(x){x.scrollIntoView({block:'center'});x.focus({preventScroll:true})}return}
   if(b=g('[data-more]')){const c=b.previousElementSibling.classList.toggle('c');b.textContent=c?'اقرأ المزيد':'اختصر';b.setAttribute('aria-expanded',!c);return}
   if(b=g('[data-vote]')){const id=b.dataset.id,s=SEEN[id],v=+b.dataset.vote;if(s)write('votes',id,VOTE[id]?.v===v?null:{v,t:s.x.t,u:s.x.u||'',s:s.x.s||'',k:s.x.k||'',a:s.ctx.a,date:s.ctx.date,at:now()},VOTE).then(ok=>{TS=null;if(ok&&v<0&&VOTE[id])toast('سيتأخر ما يشبهها في المرات القادمة')});return}
   if(b=g('[data-save]')){const id=b.dataset.id,s=SEEN[id];if(!s)return;const on=SAVED[id];const {_n,...x}=s.x;
