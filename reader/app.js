@@ -147,27 +147,74 @@ function liking(x){const T=taste(),w=tk(x.t);let p=0;
   if((T.net.s[x.s]||0)<=-2)p-=2;if((T.net.h[host(x.u)]||0)<=-2)p-=2;return p}
 /* تبويب العدد: التقويم في رأس العدد، والمباريات في جدول واحد آخره */
 const FB=/×|مباراة|مباريات|مواجهة|مواجهتي|مواجهتَي|الدوري|دوري أبطال/;
+// «أ × ب، ج × د — السبت 8:30 م»: كل المباريات في العنوان. بلا يوم صريح أو ساعة لا تُعرض، فلا تخمين للموعد
 function fixt(t,d){
-  const m=/^\s*([^×]{2,30}?)\s*×\s*(.+)$/.exec(t);if(!m)return null;
-  const b=m[2].split(/\s*(?:—|–|\(|،|:|\d|\s-\s|\s(?:غد|الليلة|اليوم|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت))/)[0].trim(),c=/(\d{1,2}):(\d{2})\s*(م|ص)/.exec(t);if(!b||!c)return null;
-  const x=new RegExp('(\\d{1,2})\\s+('+MN.join('|')+')(?:\\s+(\\d{4}))?').exec(t),w=D(d);let D0;
-  if(x){const mo=MN.indexOf(x[2]);D0=new Date(+x[3]||w.getFullYear()+(mo<w.getMonth()-6?1:0),mo,+x[1])}else{D0=new Date(w);if(/غد/.test(t))D0.setDate(D0.getDate()+1)}
-  D0.setHours(+c[1]%12+(c[3]==='م'?12:0),+c[2]);
-  const P=[...t.matchAll(/\(([^)]*)\)/g)].map(z=>z[1]),tv=P.find(z=>/bein|ssc|mbc|شاهد|قناة|starz|ثمانية|dazn/i.test(z))||'';
-  return {h:m[1].replace(/^نتيجة\s+/,'').trim(),a:b,at:D0,tv:tv.replace(/SPORTS\s*/i,'')}}
+  if(!/×/.test(t)||/نتيجة|بدأت|انتهت|مؤجل/.test(t)||!DAYD.test(t))return [];
+  const c=/(\d{1,2}):(\d{2})\s*(م|ص)?/.exec(t);if(!c||!c[3]&&+c[1]<13)return [];
+  const at=when(t,d);at.setHours(c[3]?+c[1]%12+(c[3]==='م'?12:0):+c[1],+c[2]);
+  const i=t.indexOf('×'),z=t.slice(0,i).lastIndexOf(':');let h=t.slice(z+1).replace(/\([^)]*\)/g,' ');
+  h=h.split(new RegExp('\\s*(?:—|–|:|\\d|\\s-\\s|\\s(?:غد\\S*|الليلة|اليوم|في|'+WD.join('|')+')(?=\\s|$))'))[0];
+  return h.split(/،|\sو(?=\S[^×]*×)/).map(p=>p.split('×').map(q=>q.trim())).filter(p=>p.length===2&&p.every(q=>q&&q.length<30)).map(([a,b])=>({h:a,a:b,at,tv:tvn(t)}))}
+/* كرة القدم جدولان فقط: المباريات والنتائج. تُستخرج من جداول النشرات وعناوينها، وتُضم المباراة الواحدة مهما اختلف اسم الفريق */
+const TMS='أرسنال|آرسنال;مانشستر سيتي|سيتي;مانشستر يونايتد|يونايتد;ليفربول;تشيلسي|تشلسي;توتنهام|توتنهام هوتسبر|سبيرز;نيوكاسل|نيوكاسل يونايتد;أستون فيلا|فيلا;إيفرتون;برايتون;كريستال بالاس|بالاس;فولهام;برينتفورد|برنتفورد;بورنموث;نوتنغهام فورست|نوتينغهام فورست|نوتنجهام فورست|فورست;سندرلاند;ليدز يونايتد|ليدز;كوفنتري|كوفنتري سيتي;هال سيتي|هال|هل سيتي;إبسويتش|إبسويتش تاون|إيبسويتش;ريال مدريد|مدريد;برشلونة|برشلونه;أتلتيكو مدريد|أتلتيكو;إشبيلية;ريال بيتيس|بيتيس;فالنسيا;فياريال;ريال سوسيداد|سوسيداد;أتلتيك بلباو|بلباو;ليفانتي;راسينغ;ألافيس|ديبورتيفو ألافيس;خيتافي;أوساسونا;سيلتا فيغو|سيلتا;إسبانيول;رايو فاييكانو;إلتشي;مالقة|ملقة|ملقا;ديبورتيفو;بايرن ميونخ|بايرن;لايبزيغ;دورتموند|بوروسيا دورتموند;ليفركوزن|باير ليفركوزن;باريس سان جيرمان|باريس;لانس;مارسيليا;موناكو;ليون;ليل;كومو;ميلان;إنتر|إنتر ميلان;يوفنتوس;نابولي;روما;فنربخشه|فنربخشة;غلطة سراي;سلافيا براغ;سبورتنغ;بنفيكا;بورتو;أياكس;أيك أثينا|أيك;النصر|نصر;الهلال;الاتحاد;الأهلي;الاتفاق;الشباب;التعاون;الخليج;الحزم|حزم;الدرعية;نيوم;أبها;الخلود;الفتح;الفيحاء;القادسية;الوصل الإماراتي|الوصل;باختاكور;السعودية|المنتخب السعودي|الأخضر;كوريا الجنوبية;إسبانيا;إنجلترا;الدنمارك;فرنسا;ألمانيا;إيطاليا;البرتغال;هولندا;البرازيل;الأرجنتين;المغرب;مصر;قطر;الإمارات;العراق;الأردن;الكويت;عمان;البحرين;اليابان;أستراليا'.split(';').map(l=>l.split('|'));
+const TMX=TMS.flatMap(L=>L.map(n=>[norm(n),L[0]])).sort((a,b)=>b[0].length-a[0].length);
+function teams(t){let q=' '+norm(t).replace(/[^\p{L}\p{N}]/gu,' ')+' ';const o=[];
+  for(const [k,n] of TMX)for(const p of [' ',' و',' ل',' ب'])for(let i;(i=q.indexOf(p+k+' '))>=0;){o.push([i+p.length,n]);q=q.slice(0,i+p.length)+'#'.repeat(k.length)+q.slice(i+p.length+k.length)}
+  return o.sort((a,b)=>a[0]-b[0])}
+const team=n=>{const l=teams(n);return l.length===1?l[0][1]:String(n).trim()};
+const SCR=/(\d{1,2})\s*[-–—]\s*(\d{1,2})(?!\d|\s*[-–—\/])/g;
+function scores(t){const o=[];
+  if(/مثل هذا اليوم|الأرشيف|عام \d{4}/.test(t))return o;t=t.replace(/في مدريد/g,' ');
+  for(const c of t.split(/[،؛:.!؟]|\sو(?=[^\s]+(?:\s[^\s]+)?\s\d{1,2}\s*[-–])/)){
+    const M=[...c.matchAll(SCR)],L=teams(c);if(M.length!==1||L.length!==2||L[0][1]===L[1][1]||/ركلات|سلسلة|جولة/.test(c))continue;
+    const a=+M[0][1],b=+M[0][2],bf=teams(c.slice(0,M[0].index)).length,w=Math.max(a,b),l=Math.min(a,b),A=L[0][1],B=L[1][1];if(w>12)continue;
+    const mid=c.slice(0,M[0].index),af=c.slice(M[0].index+M[0][0].length);
+    const B2=c.indexOf(' ')>=0?norm(c).replace(/[^\p{L}\p{N}]/gu,' ').slice(L[0][0],L[1][0]-1):'';
+    if(bf===1&&norm(mid).trim().endsWith(TMX.find(z=>z[1]===A&&norm(mid).trim().endsWith(z[0]))?.[0]??'\0')&&!/^\s*(على|أمام)/.test(af))o.push([A,a,B,b]);
+    else if(a===b)o.push([A,a,B,b]);
+    else if(/خسر|خساره|سقط امام/.test(B2))o.push([A,l,B,w]);
+    else if(/هزم|فوز|فاز|يفوز|تغلب|يسحق|سحق|كتسح|كتساح|يسقط|يقلب|يتجاوز|علي/.test(B2))o.push([A,w,B,l])}
+  return o}
+const DAYD=new RegExp('غد|الليلة|اليوم|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|\\d\\s+('+MN.join('|')+')');
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function when(t,d,past){
+  const x=new RegExp('(\\d{1,2})\\s+('+MN.join('|')+')').exec(t),w=D(d);
+  if(x){const mo=MN.indexOf(x[2]),q=new Date(w.getFullYear()+(mo<w.getMonth()-6?1:mo>w.getMonth()+6?-1:0),mo,+x[1]);return past&&q>w?null:q}
+  if(!past&&/الليلة|اليوم/.test(t))return w;
+  const k=WD.findIndex(n=>t.includes(n));if(k>=0){const n=past?-((w.getDay()-k+7)%7):(k-w.getDay()+7)%7;w.setDate(w.getDate()+n);return w}
+  if(past){if(/أمس|الأمس/.test(t)){w.setDate(w.getDate()-1);return w}return null}
+  if(/غد/.test(t))w.setDate(w.getDate()+1);return w}
+const TVX=/(?:bein(?:\s*sports?)?\s*\d*|ssc\s*\d*|mbc\s*\w*|شاهد|ثمانية|dazn|starz\w*)/i,tvn=t=>{const m=TVX.exec(t||'');return m?m[0].replace(/\s*sports?\s*/i,' ').trim():''};
+function pitch(x,d,F,R){
+  const t=x.t,put=(h,a,at,tv)=>{h=team(h);a=team(a);const k=[norm(h),norm(a)].sort().join('|')+iso(at),o=F[k];if(!o)F[k]={h,a,at,tv};else if(!o.tv&&tv)o.tv=tv};
+  const res=(h,x1,a,x2,q)=>{h=team(h);a=team(a);let hs=x1,as=x2;const k=[norm(h),norm(a)].sort().join('|')+[x1,x2].sort().join('-'),o=R[k];if(!o)R[k]={h,a,hs,as,at:q,d};else if(!o.at&&q)o.at=q};
+  if(x.tb&&Array.isArray(x.tb.rows)){const H=(x.tb.head||[]).map(String),iw=H.findIndex(h=>/وقت/.test(h)),im=H.findIndex(h=>/مباراة/.test(h)),ir=H.findIndex(h=>/نتيجة/.test(h)),it=H.findIndex(h=>/ناقل|قناة/.test(h));
+    if(im<0||iw<0&&ir<0)return false;
+    for(const r of x.tb.rows){const c=String(r[im]||'').replace(/\([^)]*\)/g,'').split('×').map(z=>z.trim());if(c.length!==2)continue;
+      if(ir>=0){const m=/(\d+)\s*[-–]\s*(\d+)/.exec(r[ir]);if(m)res(c[0],+m[1],c[1],+m[2],when(t+' '+(x.d||''),d,1)||when('أمس',d,1))}
+      else{const m=/(\d{1,2}):(\d{2})\s*(م|ص)?/.exec(r[iw]);const w=[r.join(' ').replace(String(r[im]),' '),t].find(z=>DAYD.test(z));if(!m||!w)continue;const q=when(w,d);let h=+m[1];if(m[3])h=h%12+(m[3]==='م'?12:0);q.setHours(h,+m[2]);if(h<4)q.setDate(q.getDate()+1);put(c[0],c[1],q,tvn(r[it]))}}
+    return true}
+  const S=scores(t);if(S.length){const q=when(t+' '+(x.m||'')+' '+(x.d||'').slice(0,160),d,1);for(const z of S)res(...z,q);return true}
+  const f=fixt(t,d);if(f.length){for(const z of f)put(z.h,z.a,z.at,z.tv||(f.length===1?tvn(x.d):''));return true}
+  const L=teams(t),m=/(?:^|\s)(\d{1,2}):(\d{2})(?:\s*(م|ص))?/.exec(t);
+  if(m&&DAYD.test(t)&&L.length===2&&!/×/.test(t)&&(m[3]||+m[1]>12)){const q=when(t,d);q.setHours(m[3]?+m[1]%12+(m[3]==='م'?12:0):+m[1],+m[2]);put(L[0][1],L[1][1],q,tvn(x.d))}
+  return true}
 function desk(LL,live){
-  const A=[],F={};
+  const A=[],F={},R={};
   const L=LL.map(({s,i})=>({s,i:{...i,items:i.items.flatMap(x=>{
     if(x.k==='alm'||/^التقويم (الزراعي|الشعبي)$/.test(x.s||'')){A.push({x,s});return []}
-    if(x.k!=='nxt'||!FB.test(x.t))return [x];
-    const f=fixt(x.t,s.date);if(f){const k=[norm(f.h),norm(f.a)].sort().join('|')+iso(f.at);if(!F[k]||!F[k].tv&&f.tv)F[k]={...f,u:x.u||(F[k]||{}).u}}
-    if(f&&!/:\s*\S{3}/.test(x.t.replace(/\d:\d/g,''))||/^(بقية )?مباريات/.test(x.t))return [];
+    if(x.k!=='spo'&&(x.k!=='nxt'||!FB.test(x.t)))return [x];
+    if(pitch(x,s.date,F,R)||!x.tb)return [];
     return [{...x,k:'spo'}]})}}));
   const fx=Object.values(F).filter(f=>!live||f.at>Date.now()-2*36e5).sort((a,b)=>a.at-b.at);
+  const rs=Object.values(R).sort((a,b)=>(b.at||0)-(a.at||0));
   const al=A.sort((a,b)=>b.s.date.localeCompare(a.s.date));
-  return {L,al:al.filter(z=>z.s.date===al[0].s.date),fx}}
+  return {L,al:al.filter(z=>z.s.date===al[0].s.date),fx,rs}}
 const almanac=A=>{if(!A.length)return '';const m=A.find(z=>/زراعي/.test(z.x.s))||A[0];return `<details class="alm"><summary><span>${ic('nxt')}</span><b>التقويم الزراعي</b><em>${esc(m.x.t)}</em></summary>${A.map(z=>`<p>${esc(z.x.d||z.x.t)}${safe(z.x.u)?` <a href="${esc(z.x.u)}" target="_blank" rel="noopener">المصدر</a>`:''}</p>`).join('')}</details>`};
-const fxCard=F=>{if(!F.length)return '';let d='';return `<article class="it fx"><h3>المباريات القادمة</h3><p class="mt">بتوقيت السعودية</p>${F.map(f=>{const q=iso(f.at),n=q!==d;d=q;return `${n?`<h4>${esc(long(q))}</h4>`:''}<div><time>${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')}</time><span>${esc(f.h)} × ${esc(f.a)}</span><small dir="auto">${esc(f.tv)}</small></div>`}).join('')}</article>`};
+const fxCard=(F,R)=>{
+  const tb=(L,t,day,row)=>{if(!L.length)return '';let d='\0';return `<article class="it fx"><h3>${t}</h3><table>${L.map(f=>{const q=day(f),n=q!==d;d=q;return (n&&q?`<tr><th colspan="4" scope="rowgroup">${esc(q)}</th></tr>`:'')+row(f)}).join('')}</table></article>`};
+  return tb(F,'المباريات',f=>long(iso(f.at)),f=>`<tr><td class="tm">${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')} ${f.at.getHours()<12?'ص':'م'}</td><td>${esc(f.h)}</td><td>${esc(f.a)}</td><td class="tv" dir="auto">${esc(f.tv||'')}</td></tr>`)
+   +tb(R,'النتائج',f=>f.at?long(iso(f.at)):'نتائج أخرى',f=>`<tr><td>${esc(f.h)}</td><td class="sc">${f.hs}</td><td class="sc">${f.as}</td><td>${esc(f.a)}</td></tr>`)};
 const sec=(k,t,n)=>`<h2 class="tp" id="t-${k}"><i>${ic(k)}</i>${esc(t)}${n?`<small>${n}</small>`:''}</h2>`;
 const fail='<div class="w msg">تعذّر فتح هذه الصفحة. أعد المحاولة بعد لحظات.</div>';
 const WAIT=['claude-am','muse','instinct','claude-pm','grok','evening','fawaid','prompts'];
@@ -192,10 +239,10 @@ async function auto(d,t){
   const DK=desk(LL.filter(z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a)),k===all.length-1),MA=merge(DK.L),M=MA.filter(z=>!isR(z.x,z.ids)),MR=MA.filter(z=>isR(z.x,z.ids)),nb=z=>new Set([...z.in].map(base)).size;for(const z of MA)z.lk=liking(z.x);const low=M.filter(z=>z.lk<0).length,kn=taste().net.k;
   const top=M.filter(z=>z.lk>=0&&nb(z)>1&&!/nxt|spo|pod/.test(z.k)).sort((a,b)=>nb(b)-nb(a)||len(b.x)-len(a.x)).slice(0,3);
   for(const z of M)if(z.lk>=0&&top.length<3&&!top.includes(z)&&/أهم 3|الصفحة الأولى/.test(z.x.s)&&z.k!=='spo'&&!top.some(y=>y.s.a===z.s.a))top.push(z);
-  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&DK.fx.length)).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
+  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&(DK.fx.length||DK.rs.length))).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
   const f=(z,c)=>item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),cut=innerWidth<760?4:6;
   app.innerHTML=`<div class="chips"><nav aria-label="موضوعات اليوم">${(top.length?[['top','الأبرز']]:[]).concat(G.map(g=>[g[0],TP[g[0]]])).map(([k,n])=>`<button type="button" data-j="${k}">${ic(k)}${esc(n)}</button>`).join('')}</nav></div><div class="w">${almanac(DK.al)}${top.length?sec('top','الأبرز')+`<div class="g tops">${top.map((z,i)=>f(z,i?'':'big')).join('')}</div>`:''}
-  ${G.map(([k,g])=>{more[k]=()=>g.slice(cut).map(z=>f(z)).join('');return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx):''}${g.slice(0,cut).map(z=>f(z)).join('')}${g.length>cut?`<button type="button" class="rest" data-rest="${k}">اعرض الباقي (${g.length-cut})</button>`:''}</div>`}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
+  ${G.map(([k,g])=>{more[k]=()=>g.slice(cut).map(z=>f(z)).join('');return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx,DK.rs):''}${g.slice(0,cut).map(z=>f(z)).join('')}${g.length>cut?`<button type="button" class="rest" data-rest="${k}">اعرض الباقي (${g.length-cut})</button>`:''}</div>`}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
 }
 
 /* قراءات المساء */
@@ -359,6 +406,7 @@ async function lookup(id,t){
     else if(!o.length&&JUST[id]){const s=await smp();if(s&&(await s.limits()).webSearch){
       const j=await s.json('ابحث في الإنترنت عن كتاب عنوانه: «'+t+'». أعد JSON فقط بهذا الشكل: {"o":[{"t":"العنوان كما في المصدر","a":"المؤلف","p":"الناشر أو فارغ","y":سنة النشر أو 0,"u":"رابط الصفحة التي أخذت منها"}]}. ثلاثة كتب على الأكثر. لا تضع إلا ما وجدته في صفحة فعلية، ولا تخمّن أي حقل. إن لم تجد فأعد {"o":[]}.',{webSearch:true});
       o=(j&&Array.isArray(j.o)?j.o:[]).filter(x=>x&&x.t&&safe(x.u)).slice(0,3).map(x=>({t:String(x.t),a:String(x.a||''),p:String(x.p||''),y:+x.y||0,u:x.u,ai:1}))}}
+    {const B=BOOKS[id],k=tcl(t),ex=x=>tcl(x.t)===k||tcl(x.t.split(/[:：]/)[0])===k;if(B&&B.from||k.split(' ').length<2)o=o.filter(ex)}   // عنوان من النشرة، أو من كلمة واحدة: لا يُعرض إلا المطابق
     const s=sure(t,o);OPT[id]={o:s?[s]:o.slice(0,4)};   // لا يُعتمد شيء دون تأكيد صاحبه
   }catch(e){OPT[id]=e&&e.code?{o:[]}:{off:1}}
 }
@@ -512,7 +560,10 @@ async function initDb(){
   const sub=(c,o,f)=>DB.collection(c).onSnapshot(s=>{for(const k in o)delete o[k];for(const d of s.docs)o[d.id]=Object.assign({},d.data());f()},()=>{dbOn=true;toast('تعذّر فتح محفوظاتك الآن. أعد فتح الموقع بعد لحظات.');if(tab()==='saved')slist()});
   sub('saved',SAVED,()=>{dbOn=true;marks();if(tab()==='saved'&&document.activeElement!==$('sq'))slist()});
   let vi=0;sub('votes',VOTE,()=>{TS=null;marks();if(!vi++&&Object.values(VOTE).some(v=>v.v<0)&&/^(today|day)$/.test(tab()))stay()});let ri=0;sub('read',READ,()=>{for(const b of document.querySelectorAll('[data-rdn]'))b.setAttribute('aria-pressed',!!READ[b.dataset.rdn]);if(!ri++&&Object.keys(READ).length&&RZ.test(tab()))stay()});
-  sub('books',BOOKS,()=>{marks();again()});sub('skip',SKIP,again);
+  sub('books',BOOKS,()=>{
+    // تصحيح خطأ الاستخراج: «تكوين» دار النشر، والكتاب «سنوات قتال الشوارع» لطارق علي
+    const w=hash(norm('تكوين')),x=BOOKS[w];if(x&&x.from&&!x.i){const t='سنوات قتال الشوارع';write('books',hash(norm(t)),{...x,t,i:{t,a:'طارق علي',p:'تكوين'}},BOOKS).then(ok=>ok&&write('books',w,null,BOOKS)).then(ok=>ok&&toast('صُحّح: «سنوات قتال الشوارع» بدل «تكوين»'))}
+    marks();again()});sub('skip',SKIP,again);
   {const vw=(t,f)=>()=>{if(tab()===t&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))f()};
     sub('notion',NOT,()=>{for(const z of document.querySelectorAll('[data-ntb]'))if(NOT[z.dataset.ntb])z.innerHTML=ntIn(z.dataset.ntb)});sub('ideas',IDEAS,vw('ideas',ideas));if(!OUT){sub('research',RES,vw('research',research));sub('exp',EXP,vw('money',money));}}
   try{const d=await DB.collection('settings').doc('things').get();if(d.exists)TH=String(d.data().email||'')}catch(e){}
