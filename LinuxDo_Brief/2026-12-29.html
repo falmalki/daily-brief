@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Anthropic توقف وحدة فحص سرية في Claude Desktop بعد اكتشافها، وجدل واسع حول البرمجة بالذكاء الاصطناعي مقابل المراجعة اليدوية، مع إطلاق بطاقة MTT S180 بذاكرة 96 GB ونموذج الفيديو المفتوح MAGI-2.">
+<meta name="issue-date" content="2026-12-29">
+<meta name="linuxdo-data" content="{&quot;date&quot;:&quot;2026-12-29&quot;,&quot;headline&quot;:&quot;Anthropic توقف وحدة فحص سرية في Claude Desktop بعد اكتشافها، وجدل واسع حول البرمجة بالذكاء الاصطناعي مقابل المراجعة اليدوية، مع إطلاق بطاقة MTT S180 بذاكرة 96 GB ونموذج الفيديو المفتوح MAGI-2.&quot;,&quot;topics&quot;:[{&quot;id&quot;:&quot;3448168&quot;,&quot;title&quot;:&quot;الكشف عن فحص Claude Desktop لأجهزة المستخدمين سرًا، وAnthropic توقف الاختبار وتزيل الوحدة&quot;},{&quot;id&quot;:&quot;3448720&quot;,&quot;title&quot;:&quot;نقاش نقدي حول Opus 5.6: تحسّن طفيف في الشيفرة وتراجع في الفهم، فلماذا يقلّ انتقاده؟&quot;},{&quot;id&quot;:&quot;3447977&quot;,&quot;title&quot;:&quot;ماسك يدّعي أن Grok 4.8 اكتسح معيار CursorBench&quot;},{&quot;id&quot;:&quot;3450528&quot;,&quot;title&quot;:&quot;لماذا يتولى Gemini الأضعف توجيه GPT لتنفيذ المهام؟&quot;},{&quot;id&quot;:&quot;3448031&quot;,&quot;title&quot;:&quot;إطلاق MAGI-2 مفتوح الأوزان لتوليد الفيديو والصوت&quot;},{&quot;id&quot;:&quot;3450066&quot;,&quot;title&quot;:&quot;مواجهة حادة في فريق تطوير: البرمجة بالذكاء الاصطناعي والتحقق بالمحاكاة مقابل المراجعة اليدوية التقليدية&quot;},{&quot;id&quot;:&quot;3450901&quot;,&quot;title&quot;:&quot;جلسة Codex واحدة رفعت 6.85 GB (97% منها صور): تتبّع السبب وتخفيض الاستهلاك بأكثر من 66%&quot;},{&quot;id&quot;:&quot;3450889&quot;,&quot;title&quot;:&quot;لماذا توظّف الشركات مطوّري وكلاء (Agent) رغم قوة الأطر الجاهزة والمفتوحة؟&quot;},{&quot;id&quot;:&quot;3451198&quot;,&quot;title&quot;:&quot;مع نهاية 2026: ما الأدوات البرمجية واليومية التي استبدلها المطوّرون هذا العام؟&quot;},{&quot;id&quot;:&quot;3448023&quot;,&quot;title&quot;:&quot;Moore Threads تطلق بطاقة MTT S180 بذاكرة 96 GB لتشغيل النماذج الكبيرة محليًا&quot;},{&quot;id&quot;:&quot;3449880&quot;,&quot;title&quot;:&quot;تقرير عن فتح 256 نواة CUDA إضافية في RTX 4080 دون تعديل VBIOS&quot;}]}">
+<title>موجز linux.do — الثلاثاء 29 ديسمبر 2026</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ec;--paper:#fffefa;--ink:#222421;--muted:#565950;
+--line:#ded9cc;--accent:#125f55;--soft:#eaf2ed;--focus:#164db0}
+@media(prefers-color-scheme:dark){:root{--bg:#151815;--paper:#1e221e;--ink:#eeeee5;
+--muted:#bdc0b3;--line:#3c433b;--accent:#8dd8c5;--soft:#20352e;--focus:#a9c7ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans Arabic","Noto Naskh Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+font-size:18px;line-height:1.9;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+header{padding:8px 0 24px;border-bottom:2px solid var(--accent)}
+.kicker{margin:0;color:var(--accent);font-size:15px;font-weight:700}
+h1{font-size:36px;line-height:1.4;margin:8px 0}
+.date{margin:0;color:var(--muted);font-size:16px}
+.headline{font-size:21px;line-height:1.8;font-weight:700;margin:20px 0 12px}
+.intro-nav{margin:8px 0 0;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+h2{font-size:23px;line-height:1.5;margin:36px 0 14px;padding:0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+padding:20px 22px;margin:0 0 14px}
+h3{font-size:20px;line-height:1.7;margin:0 0 10px}
+h3 a{text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+p{margin:0 0 10px}
+article p:last-child{margin-bottom:0}
+.meta{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px;
+padding-top:8px;border-top:1px solid var(--line)}
+.why{margin-top:32px;padding:20px 22px;background:var(--soft);
+border-inline-start:4px solid var(--accent);border-radius:6px}
+.why h2{margin:0 0 8px;font-size:21px}
+.why p:last-child{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em;
+background:var(--soft);padding:1px 5px;border-radius:4px;unicode-bidi:isolate}
+blockquote{margin:10px 0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+nav h2{font-size:21px;margin:0 0 12px}
+nav ul{list-style:none;padding:0;margin:0}
+nav li{border-bottom:1px solid var(--line)}
+nav li a{display:block;padding:12px 0;min-height:44px;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+.archive-date{font-weight:700;display:block}
+.archive-title{display:block;color:var(--ink);font-size:15px;line-height:1.7}
+nav .neighbor{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:16px}
+nav .neighbor a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media(max-width:480px){main{padding:20px 14px 36px}h1{font-size:30px}
+body{font-size:17px}.headline{font-size:19px}article{padding:16px}h3{font-size:18px}
+h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}main{max-width:none}article{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">الثلاثاء 29 ديسمبر 2026</p>
+<h1>موجز <bdi dir="ltr">linux.do</bdi></h1>
+<p class="headline"><strong>عنوان اليوم:</strong> <bdi dir="ltr">Anthropic</bdi> توقف وحدة فحص سرية في <bdi dir="ltr">Claude Desktop</bdi> بعد اكتشافها، وجدل واسع حول البرمجة بالذكاء الاصطناعي مقابل المراجعة اليدوية، مع إطلاق بطاقة <bdi dir="ltr">MTT S180</bdi> بذاكرة 96 <bdi dir="ltr">GB</bdi> ونموذج الفيديو المفتوح <bdi dir="ltr">MAGI-2</bdi>.</p>
+<p class="intro-nav">عدد المواضيع: 11 · <a href="./index.html#archive">أرشيف الأعداد</a></p>
+</header>
+<h2>الذكاء الاصطناعي</h2>
+<article id="topic-3448168" data-topic-id="3448168"><h3><a href="https://linux.do/t/3448168" rel="noopener noreferrer">الكشف عن فحص <bdi dir="ltr">Claude Desktop</bdi> لأجهزة المستخدمين سرًا، و<bdi dir="ltr">Anthropic</bdi> توقف الاختبار وتزيل الوحدة</a></h3><p>كشف مطوّرون عبر الهندسة العكسية عن وحدة مشفّرة باسم <bdi dir="ltr">Umber Finch</bdi> داخل <bdi dir="ltr">Claude Desktop</bdi> تجري 153 استعلامًا على نظام <bdi dir="ltr">Windows</bdi> لجمع تقرير من 136 حقلًا يشمل برامج الحماية والمنافذ المفتوحة وتشفير القرص ونشاط الفأرة ولوحة المفاتيح. أكّد <bdi dir="ltr">Addy Osmani</bdi> من <bdi dir="ltr">Anthropic</bdi> أنها كانت تجربة لمكافحة إساءة الاستخدام وتم إيقافها، وأُزيلت الوحدة في الإصدار 20.3155.2؛ يهمك ذلك لمتابعة خصوصية أدوات الذكاء الاصطناعي المكتبية وتحديثها.</p><p class="meta">2240 مشاهدة، 23 ردًا، 103 إعجابات</p></article>
+<article id="topic-3448720" data-topic-id="3448720"><h3><a href="https://linux.do/t/3448720" rel="noopener noreferrer">نقاش نقدي حول <bdi dir="ltr">Opus 5.6</bdi>: تحسّن طفيف في الشيفرة وتراجع في الفهم، فلماذا يقلّ انتقاده؟</a></h3><p>يرى صاحب الموضوع أن <bdi dir="ltr">Opus 5.6</bdi> يتفوّق قليلًا على <bdi dir="ltr">Opus 5.5</bdi> في كتابة الشيفرة لكنه يعاني تراجعًا حادًا في فهم المطلوب، مما يفرض جولات تصحيح وإعادة عمل متكررة. تشير الردود إلى أن قلة النقاش تعود إلى حظر عدد من الحسابات وتحوّل كثير من المستخدمين إلى بدائل أوفر مثل 6.3 <bdi dir="ltr">astra</bdi> و4 <bdi dir="ltr">neon</bdi>؛ وهو انطباع شخصي مفيد عند المفاضلة بين نماذج البرمجة.</p><p class="meta">4132 مشاهدة، 102 رد، 252 إعجابًا</p></article>
+<article id="topic-3447977" data-topic-id="3447977"><h3><a href="https://linux.do/t/3447977" rel="noopener noreferrer">ماسك يدّعي أن <bdi dir="ltr">Grok 4.8</bdi> اكتسح معيار <bdi dir="ltr">CursorBench</bdi></a></h3><p>ينقل المنشور ادعاءً منسوبًا إلى إيلون ماسك بأن <bdi dir="ltr">Grok 4.8</bdi> حقق نتائج كاسحة في اختبار <bdi dir="ltr">CursorBench</bdi>، فيما يشكك المعلقون في مصداقية المعايير الداخلية ويطالبون بإتاحة النموذج للتجربة الفعلية. الادعاء غير موثّق في النص المتاح.</p><p class="meta">3121 مشاهدة، 37 ردًا، 161 إعجابًا</p></article>
+<article id="topic-3450528" data-topic-id="3450528"><h3><a href="https://linux.do/t/3450528" rel="noopener noreferrer">لماذا يتولى <bdi dir="ltr">Gemini</bdi> الأضعف توجيه <bdi dir="ltr">GPT</bdi> لتنفيذ المهام؟</a></h3><p>يتساءل الكاتب عن ظاهرة إسناد التخطيط والتوجيه إلى <bdi dir="ltr">Gemini</bdi> بينما يتولى <bdi dir="ltr">GPT</bdi> التنفيذ الفعلي في بعض تدفقات العمل متعددة النماذج. تلخص أبرز الردود السبب في أن <bdi dir="ltr">Gemini</bdi> يلتقط المقصد العام من التعليمات المختصرة بدقة أعلى، في حين يتفوق <bdi dir="ltr">GPT</bdi> عند تلقي مطالبات محددة ومفصّلة؛ فكرة عملية عند تصميم وكلاء متعددي النماذج.</p><p class="meta">1814 مشاهدة، 36 ردًا، 145 إعجابًا</p></article>
+<article id="topic-3448031" data-topic-id="3448031"><h3><a href="https://linux.do/t/3448031" rel="noopener noreferrer">إطلاق <bdi dir="ltr">MAGI-2</bdi> مفتوح الأوزان لتوليد الفيديو والصوت</a></h3><p>أعلنت <bdi dir="ltr">SandAI</bdi> فتح مصدر نموذج <bdi dir="ltr">MAGI-2</bdi> لتوليد الصوت والفيديو (<bdi dir="ltr">T2V</bdi> و<bdi dir="ltr">I2V</bdi> و<bdi dir="ltr">R2V</bdi>) عبر مستودع <bdi dir="ltr">SandAI-org/MAGI-2</bdi> على <bdi dir="ltr">GitHub</bdi> ومنصة <bdi dir="ltr">Hugging Face</bdi>، ويوصف في الخبر بأنه أكبر نموذج مفتوح المصدر لتوليد الفيديو حاليًا. تذكر الردود توفر نسخة كمّية <bdi dir="ltr">INT4</bdi> يُقال إنها تعمل على 8 <bdi dir="ltr">GB</bdi> من ذاكرة البطاقة الرسومية مع ذاكرة عشوائية كبيرة وقرص <bdi dir="ltr">SSD</bdi> سريع (ادعاء غير موثّق عمليًا في الموضوع).</p><p class="meta">1005 مشاهدات، 11 ردًا، 24 إعجابًا</p></article>
+<h2>البرمجة والوكلاء والأدوات</h2>
+<article id="topic-3450066" data-topic-id="3450066"><h3><a href="https://linux.do/t/3450066" rel="noopener noreferrer">مواجهة حادة في فريق تطوير: البرمجة بالذكاء الاصطناعي والتحقق بالمحاكاة مقابل المراجعة اليدوية التقليدية</a></h3><p>يروي كاتب الموضوع خلافًا داخل فريق عمل طوّر خوارزمية لنموذج ديناميكي بالكامل عبر 6.3 <bdi dir="ltr">astra</bdi> وتحقّق من نتائجها ببرمجية محاكاة صناعية، فاعترض زميل أقدم لعدم فهم الكاتب للشيفرة وشكّه في أخطاء متراكمة. في النهاية تبيّن أن الخلل كان في واجهة العميل كما رجّح صاحب منهج التحقق بالنتائج، لكنه اعتذر عن الإفراط في الاعتماد على الذكاء الاصطناعي دون إلمام كافٍ بالأساس النظري؛ قصة كاشفة لحدود <bdi dir="ltr">vibe coding</bdi> في الأعمال الهندسية والعلمية.</p><p class="meta">5172 مشاهدة، 280 ردًا، 743 إعجابًا</p></article>
+<article id="topic-3450901" data-topic-id="3450901"><h3><a href="https://linux.do/t/3450901" rel="noopener noreferrer">جلسة <bdi dir="ltr">Codex</bdi> واحدة رفعت 6.85 <bdi dir="ltr">GB</bdi> (97% منها صور): تتبّع السبب وتخفيض الاستهلاك بأكثر من 66%</a></h3><p>تحقيق تقني عملي حول استهلاك <bdi dir="ltr">Codex Desktop</bdi> لنحو 97 <bdi dir="ltr">GB</bdi> من بيانات الوكيل خلال ثلاثة أيام، حيث أنتجت 3 تفاعلات فقط 412 طلبًا برفع 6.85 <bdi dir="ltr">GB</bdi> رغم أن نسبة قراءة الذاكرة المخبأة للرموز بلغت 98.51%. أرجع الكاتب المشكلة إلى إعادة إرسال السياق والصور عبر <bdi dir="ltr">Agent Loop</bdi> والوكلاء الفرعيين، وأظهر أن تفعيل النقل التزايدي عبر <bdi dir="ltr">WebSocket</bdi> مع ضغط <bdi dir="ltr">Zstd</bdi> في <bdi dir="ltr">Sub2API</bdi> خفّض رفع الوكيل بنحو 66.6% وحجم طلبات الإدخال بنسبة 85.2%؛ دليل مهم لتقليل تكلفة وزمن جلسات الوكلاء.</p><p class="meta">326 مشاهدة، ردان، 13 إعجابًا</p></article>
+<article id="topic-3450889" data-topic-id="3450889"><h3><a href="https://linux.do/t/3450889" rel="noopener noreferrer">لماذا توظّف الشركات مطوّري وكلاء (<bdi dir="ltr">Agent</bdi>) رغم قوة الأطر الجاهزة والمفتوحة؟</a></h3><p>يتساءل طارح الموضوع عن جدوى توظيف مطوّري وكلاء مع توفر منصات قوية وأطر مفتوحة نشطة مثل <bdi dir="ltr">PI</bdi> و<bdi dir="ltr">DSH</bdi>. توضح الردود أن تطوير الوكلاء لا يقتصر على بناء الـ <bdi dir="ltr">harness</bdi>، بل يشمل طبقة التجريد والربط عبر <bdi dir="ltr">ACP</bdi>، وإدارة قواعد المعرفة والبيانات وتكييفها مع سير العمل، مع إشارة إلى دليل منهج <bdi dir="ltr">CS329Z</bdi> بالعربية الصينية على موقع <bdi dir="ltr">cs329z.hacktheworld.cn</bdi>.</p><p class="meta">646 مشاهدة، 14 ردًا، 23 إعجابًا</p></article>
+<article id="topic-3451198" data-topic-id="3451198"><h3><a href="https://linux.do/t/3451198" rel="noopener noreferrer">مع نهاية 2026: ما الأدوات البرمجية واليومية التي استبدلها المطوّرون هذا العام؟</a></h3><p>يستعرض الكاتب والمعلّقون أبرز انتقالاتهم نحو أدوات أخف وأسرع، مثل الانتقال من <bdi dir="ltr">Ghostty</bdi> إلى <bdi dir="ltr">tern</bdi>، ومن <bdi dir="ltr">clash verge</bdi> إلى <bdi dir="ltr">singbox</bdi>، ومن <bdi dir="ltr">IDEA</bdi> و<bdi dir="ltr">VS Code</bdi> إلى <bdi dir="ltr">winc</bdi>، ومن <bdi dir="ltr">cc-Switch</bdi> إلى <bdi dir="ltr">magpie</bdi>، ومن <bdi dir="ltr">Navicat</bdi> إلى <bdi dir="ltr">dbx</bdi>، بل ومن <bdi dir="ltr">Overleaf</bdi> إلى <bdi dir="ltr">lattice</bdi> ومن <bdi dir="ltr">Acrobat</bdi> إلى <bdi dir="ltr">pdfcraft</bdi>. قائمة عملية لاكتشاف بدائل أصلية قليلة الاستهلاك للذاكرة بعيدًا عن تطبيقات <bdi dir="ltr">Electron</bdi>.</p><p class="meta">840 مشاهدة، 42 ردًا، 64 إعجابًا</p></article>
+<h2>العتاد والحوسبة المحلية</h2>
+<article id="topic-3448023" data-topic-id="3448023"><h3><a href="https://linux.do/t/3448023" rel="noopener noreferrer"><bdi dir="ltr">Moore Threads</bdi> تطلق بطاقة <bdi dir="ltr">MTT S180</bdi> بذاكرة 96 <bdi dir="ltr">GB</bdi> لتشغيل النماذج الكبيرة محليًا</a></h3><p>كشفت <bdi dir="ltr">Moore Threads</bdi> في مؤتمر <bdi dir="ltr">MDC 2026</bdi> عن بطاقة <bdi dir="ltr">MTT S180</bdi> بذاكرة 96 <bdi dir="ltr">GB</bdi> وعرض نطاق 920 <bdi dir="ltr">GB/s</bdi> وقدرة حوسبة ذكاء اصطناعي كثيفة تبلغ 920 <bdi dir="ltr">TFLOPS</bdi>، مع دعم تشغيل نماذج مثل <bdi dir="ltr">DeepSeek-V4.1-Flash</bdi> و<bdi dir="ltr">GLM-5.3-Flash</bdi> عبر <bdi dir="ltr">SGLang</bdi> و<bdi dir="ltr">vLLM</bdi> و<bdi dir="ltr">ONNX Runtime</bdi> و<bdi dir="ltr">llama.cpp</bdi>. وتدّعي الشركة بلوغ أداء استدلال طرفي يعادل 7 أضعاف بطاقة رائدة عالمية، وهو رقم معلن من الشركة ولم يُتحقق منه مستقلًا بعد.</p><p class="meta">2158 مشاهدة، 31 ردًا، 84 إعجابًا</p></article>
+<article id="topic-3449880" data-topic-id="3449880"><h3><a href="https://linux.do/t/3449880" rel="noopener noreferrer">تقرير عن فتح 256 نواة <bdi dir="ltr">CUDA</bdi> إضافية في <bdi dir="ltr">RTX 4080</bdi> دون تعديل <bdi dir="ltr">VBIOS</bdi></a></h3><p>ينقل الموضوع تقريرًا عن موقع <bdi dir="ltr">Wccftech</bdi> حول تمكّن مستخدم على <bdi dir="ltr">Reddit</bdi> يُدعى <bdi dir="ltr">u/itscrss</bdi> من تفعيل وحدتَي <bdi dir="ltr">SM</bdi> معطّلتين في بطاقة <bdi dir="ltr">RTX 4080</bdi> ليرتفع عدد أنوية <bdi dir="ltr">CUDA</bdi> من 9728 إلى 9984 (+2.6%) دون تعديل <bdi dir="ltr">VBIOS</bdi>. يحذّر المعلقون من أن الوحدات المعطّلة تكون في الغالب معيبة أو غير مستقرة، كما يبقى التعديل ادعاءً فرديًا غير موثّق على نطاق واسع.</p><p class="meta">1393 مشاهدة، 17 ردًا، 20 إعجابًا</p></article>
+<div class="why"><h2>لماذا يهمك</h2><p><a href="https://linux.do/t/3450066" rel="noopener noreferrer">المواجهة بين البرمجة بالذكاء الاصطناعي والمراجعة اليدوية في خوارزمية نموذج ديناميكي</a> هو أنفع موضوع اليوم، لأنه يضع الإصبع على التوازن الدقيق في العمل العلمي والبرمجي بين التحقق الصارم بالمحاكاة والاختبارات من جهة، وضرورة الإلمام بالأساس الرياضي والهندسي للشيفرة المولّدة بالذكاء الاصطناعي من جهة أخرى.</p></div>
+<nav class="neighbor" aria-label="التنقل بين الأعداد"><a href="./index.html">أحدث عدد</a><a href="./index.html#archive">أرشيف الأعداد</a></nav>
+<footer>مختارات يومية من منتدى <bdi dir="ltr">linux.do</bdi> مترجمة إلى العربية.</footer>
+</main>
+</body>
+</html>
