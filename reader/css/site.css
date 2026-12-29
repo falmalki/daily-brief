@@ -155,3 +155,12 @@ textarea,select{font-family:inherit;color:inherit}
 a.ok{width:100%;min-height:52px;border-radius:26px;background:var(--ac);color:light-dark(#fff,#2a0f1c);font-weight:700}a.ok.alt{background:light-dark(#3c2350,#d9c2ea);color:light-dark(#fff,#241232)}
 #tt{position:fixed;inset-inline-end:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:5;width:48px;height:48px;border:0;border-radius:24px;background:light-dark(#3c2350,#d9c2ea);color:light-dark(#fff,#241232);display:grid;place-items:center;box-shadow:0 2px 12px #0004}#tt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sr>a{min-width:0}.by .rdn+.rdn{margin-inline-start:-4px}
+.bl .ct{padding:10px 0}.ct .pm{background:light-dark(#c58aa5,#8a5570)}
+
+/* بطاقة أهدأ */
+.it{padding:12px 18px 6px}.sr{justify-content:flex-start;gap:8px;padding-bottom:6px}.sr>a{flex:0 1 auto}.ags{display:flex;gap:0;flex:none}.ags a{display:grid;place-items:center;min-height:36px;min-width:26px}.ags .ag{width:22px;height:22px;font-size:11px}.ags .ag svg{width:13px;height:13px}.by{margin-inline-start:auto}
+.it h3{font-size:1.18em;line-height:1.6}.d{line-height:1.8;margin-top:8px}
+.d.c{display:block;-webkit-line-clamp:none;max-height:9em;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.mo.mr{display:flex;align-items:center;gap:6px;font-weight:400}.mr::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.mr[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.mr[hidden]{display:none}
+.ac{margin-top:8px;justify-content:space-between}.ac button{min-width:48px}.ac [data-act] .ic{stroke-width:3.2}
+#act{padding:18px 20px}#actt{color:var(--mute);font-size:.95em;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#actl{display:grid;margin:8px 0}#actl>*{display:flex;align-items:center;gap:14px;min-height:54px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font-size:18px;text-align:start;padding:0 2px}#actl .ic{width:22px;height:22px;color:var(--ac)}
