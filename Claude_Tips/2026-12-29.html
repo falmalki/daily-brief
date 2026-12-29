@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Tips &amp; Skills Digest — Tuesday, Dec 29, 2026</title><style>
+:root{color-scheme:light dark;--bg:#faf8f4;--fg:#24211d;--mut:#6f675d;--code:#efeae2;--line:#e2dbd0;--acc:#b5532f}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ece6dc;--mut:#a79e91;--code:#2b2824;--line:#3a352f;--acc:#e58a63}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.6em;line-height:1.25}h2,h3{font-size:1.15em;line-height:1.4;margin-top:1.8em}
+a{color:var(--acc)}code{background:var(--code);padding:.1em .3em;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+pre code{background:none;padding:0}li{margin-bottom:1.2em}
+nav{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+nav a{margin-right:.9em;white-space:nowrap}
+</style></head><body><main>
+<h1>Claude Tips &amp; Skills Digest — Tuesday, Dec 29, 2026</h1>
+<ol>
+<li>
+<p><strong>Mine your last 30 days of Claude Code chats to auto-build your highest-ROI skill</strong><br>
+Instead of manually logging what you repeat all week, point Claude Code at your local session history so it turns your biggest time sink into a reusable skill on the spot. Run this prompt: <code class="notranslate">Read our chats from the last 30 days (~/.claude/projects). Find the tasks I keep asking you to do, the context I keep re-explaining and the mistakes I keep correcting. Rank them by how much time they cost me. Then turn number one into a skill, so next time I only have to type its name. Run it once now on a real example and show me the result. Whenever I correct you while we're using it, add that to the skill so I never have to say it twice. Check with me before you send, pay for or delete anything.</code> Testing it on a real example immediately catches gaps before you rely on it. (<a href="https://x.com/Voxyz_ai/status/2137664889732919473" rel="nofollow">@Voxyz_ai</a>)</p>
+</li>
+<li>
+<p><strong>Drop legacy agent-prompting habits that inflate token spend by 11%–89% on newer Claude models</strong><br>
+Anthropic's updated agent playbook shows several old prompting tricks now hurt cost without improving quality. Skip mid-task "double-check your work" instructions (+23% cost, zero gain) and per-tool-call reviewer models (+89% cost) in favor of one final check against clear completion criteria; remove <code class="notranslate">&lt;brainstorm&gt;</code> tags and ALL-CAPS boosters like <code class="notranslate">IMPORTANT</code> or <code class="notranslate">be extra careful</code> (+11% cost) and control reasoning depth with the <code class="notranslate">effort</code> parameter instead. Also offer subagents as an option rather than forcing delegation (+55% cost when forced), and expose real timeouts with realistic token budgets so Claude paces work instead of quitting early. (<a href="https://x.com/undefinedKi/status/2137607783344173498" rel="nofollow">@undefinedKi</a>)</p>
+</li>
+<li>
+<p><strong>Keep Claude Code's <code class="notranslate">/advisor</code> running past the Jan 5 cutoff—or replace it cleanly</strong><br>
+Claude Code's experimental <code class="notranslate">/advisor</code> feature turns off on January 5, 2027 (UTC) on Claude subscriptions and Console accounts. If your workflow relies on it, add this to your global <code class="notranslate">~/.claude/settings.json</code> and restart Claude Code:</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"env"</span>: {
+    <span class="pl-ent">"CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR"</span>: <span class="pl-s"><span class="pl-pds">"</span>1<span class="pl-pds">"</span></span>
+  }
+}</pre></div>
+<p>Verify you are on version <code class="notranslate">2.1.353+</code> with <code class="notranslate">claude --version</code> and don't put the flag in a project <code class="notranslate">settings.local.json</code> (Claude Code ignores it there); otherwise switch to a single strong model via <code class="notranslate">/model</code> and ask Claude to spawn a stronger subagent only when you want a second opinion. (<a href="https://x.com/JoseCSancho/status/2137758534766821554" rel="nofollow">@JoseCSancho</a>)</p>
+</li>
+<li>
+<p><strong>Don't expect a <code class="notranslate">.claude/agents/</code> reviewer subagent to audit blind</strong><br>
+In a 54-run Claude Code benchmark comparing six ways to enforce API rules, plain <code class="notranslate">CLAUDE.md</code> ($0.60/run) tied custom skills ($0.63) and a dedicated reviewer subagent ($0.67)—because in 9 of 9 runs, the main agent opened <code class="notranslate">.claude/agents/api-reviewer.md</code> <em>before</em> writing code, leaving the reviewer nothing to catch. Treat anything inside <code class="notranslate">.claude/</code> as readable context for the main session rather than an independent gate: put straightforward conventions directly in <code class="notranslate">CLAUDE.md</code>, and move true blind checks into CI, hooks, or prompts outside the repo. (<a href="https://x.com/rezeaireze/status/2137538634165182768" rel="nofollow">@rezeaireze</a>)</p>
+</li>
+<li>
+<p><strong>Replace bloated skill folders with three elemental skills: <code class="notranslate">/design-principles</code>, <code class="notranslate">/project-goals</code>, and <code class="notranslate">/empirical-research</code></strong><br>
+Instead of maintaining dozens of rigid operational playbooks, Lauren Tan (<code class="notranslate">@poteto</code>) keeps projects to three durable skills under <code class="notranslate">.claude/skills/</code>: <code class="notranslate">design-principles/SKILL.md</code> (prompt: <code class="notranslate">read this repo and my last 30 merged prs. list 8 principles i actually follow when i choose between two approaches. one line each, plus one example from the code.</code>), <code class="notranslate">project-goals/SKILL.md</code> (one metric, current value, and target per subsystem so "done" is measurable), and <code class="notranslate">empirical-research/SKILL.md</code> (check new ideas against those two files and run the smallest test before editing real code). Re-run 5 past tasks with known right answers after editing these files, and delete any principle that never changes an outcome. (<a href="https://x.com/poteto/status/2137630422595231887" rel="nofollow">@poteto</a>, <a href="https://x.com/OfekSha/status/2137643663882698785" rel="nofollow">@OfekSha</a>)</p>
+</li>
+</ol>
+<p>Try today: Run the 30-day <code class="notranslate">~/.claude/projects</code> chat-mining prompt in Claude Code to turn your most-repeated task into a skill, and check <code class="notranslate">claude --version</code> if you use <code class="notranslate">/advisor</code>.</p>
+<nav>All editions: <a href="2026-12-29.html">2026-12-29</a></nav></main></body></html>
