@@ -95,7 +95,7 @@ function norma(x){
   if(q){y.g=y.g||q[2].trim();y.d=(q[1]||y.d.slice(0,q.index)).trim()}else if(y.d)y.d=y.d.replace(/^الشرح\s*:\s*/,'');
   if(o.d){if((x.d||'').length>160)y.bg=x.d;y.d=o.d}
   if(o.g)y.g=o.g;
-  delete y.m;return y;
+  if(!/ص\s*\d/.test(y.m||''))delete y.m;return y;
 }
 function item(x0,ctx,also,cls=''){
   const x=norma(x0),id=iid(x0),u=safe(x.u),w=u?src(u):null,lg=(x.d||'').length>260;SEEN[id]={x:x0,ctx};
@@ -215,6 +215,10 @@ const fxCard=(F,R)=>{
   const tb=(L,t,day,row)=>{if(!L.length)return '';let d='\0';return `<article class="it fx"><h3>${t}</h3><table>${L.map(f=>{const q=day(f),n=q!==d;d=q;return (n&&q?`<tr><th colspan="4" scope="rowgroup">${esc(q)}</th></tr>`:'')+row(f)}).join('')}</table></article>`};
   return tb(F,'المباريات',f=>long(iso(f.at)),f=>`<tr><td class="tm">${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')} ${f.at.getHours()<12?'ص':'م'}</td><td>${esc(f.h)}</td><td>${esc(f.a)}</td><td class="tv" dir="auto">${esc(f.tv||'')}</td></tr>`)
    +tb(R,'النتائج',f=>f.at?long(iso(f.at)):'نتائج أخرى',f=>`<tr><td>${esc(f.h)}</td><td class="sc">${f.hs}</td><td class="sc">${f.as}</td><td>${esc(f.a)}</td></tr>`)};
+/* بقية الباب: سطر لكل مادة، يفتح بطاقتها في مكانه */
+const ROW={},row=(x,ctx,also)=>{const id=iid(x),y=norma(x),w=safe(x.u)?src(x.u)[0]:(AG[ctx.a]||[''])[0];ROW[id]=()=>item(x,ctx,also);return `<li><button type="button" data-row="${id}"><b dir="${dr(x.t)}">${esc(x.t)}</b><span dir="auto">${esc(w)}</span></button></li>`};
+const rows=(L,t)=>L.length?`<div class="rws"><h3>${t}</h3><ul>${L.join('')}</ul></div>`:'';
+const thin=x=>!x.vs&&!x.vl&&(x.d||'').length<110;
 const sec=(k,t,n)=>`<h2 class="tp" id="t-${k}"><i>${ic(k)}</i>${esc(t)}${n?`<small>${n}</small>`:''}</h2>`;
 const fail='<div class="w msg">تعذّر فتح هذه الصفحة. أعد المحاولة بعد لحظات.</div>';
 const WAIT=['claude-am','muse','instinct','claude-pm','grok','evening','fawaid','prompts'];
@@ -239,10 +243,11 @@ async function auto(d,t){
   const DK=desk(LL.filter(z=>z.s.e!=='first'&&!/evening|fawaid/.test(z.s.a)),k===all.length-1),MA=merge(DK.L),M=MA.filter(z=>!isR(z.x,z.ids)),MR=MA.filter(z=>isR(z.x,z.ids)),nb=z=>new Set([...z.in].map(base)).size;for(const z of MA)z.lk=liking(z.x);const low=M.filter(z=>z.lk<0).length,kn=taste().net.k;
   const top=M.filter(z=>z.lk>=0&&nb(z)>1&&!/nxt|spo|pod/.test(z.k)).sort((a,b)=>nb(b)-nb(a)||len(b.x)-len(a.x)).slice(0,3);
   for(const z of M)if(z.lk>=0&&top.length<3&&!top.includes(z)&&/أهم 3|الصفحة الأولى/.test(z.x.s)&&z.k!=='spo'&&!top.some(y=>y.s.a===z.s.a))top.push(z);
-  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||nb(b)-nb(a)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&(DK.fx.length||DK.rs.length))).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
-  const f=(z,c)=>item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),cut=innerWidth<760?4:6;
+  const G=Object.keys(TP).map(k=>[k,M.filter(z=>!top.includes(z)&&z.k===k&&(k!=='nxt'||ss.includes(z.s))).sort((a,b)=>(a.lk<0)-(b.lk<0)||(k==='poe'?(b.s.a==='muse')-(a.s.a==='muse'):0)||nb(b)-nb(a)||thin(a.x)-thin(b.x)||b.lk-a.lk)]).filter(g=>g[1].length||(g[0]==='spo'&&(DK.fx.length||DK.rs.length))).sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3));
+  const f=(z,c)=>item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),cut=innerWidth<760?5:6,
+    lead=(k,g)=>k==='poe'?Math.min(3,g.filter(z=>z.s.a==='muse').length||3):cut;
   app.innerHTML=`<div class="chips"><nav aria-label="موضوعات اليوم">${(top.length?[['top','الأبرز']]:[]).concat(G.map(g=>[g[0],TP[g[0]]])).map(([k,n])=>`<button type="button" data-j="${k}">${ic(k)}${esc(n)}</button>`).join('')}</nav></div><div class="w">${almanac(DK.al)}${top.length?sec('top','الأبرز')+`<div class="g tops">${top.map((z,i)=>f(z,i?'':'big')).join('')}</div>`:''}
-  ${G.map(([k,g])=>{more[k]=()=>g.slice(cut).map(z=>f(z)).join('');return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx,DK.rs):''}${g.slice(0,cut).map(z=>f(z)).join('')}${g.length>cut?`<button type="button" class="rest" data-rest="${k}">اعرض الباقي (${g.length-cut})</button>`:''}</div>`}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
+  ${G.map(([k,g])=>{const n=lead(k,g);return sec(k,TP[k],g.length)+`<div class="g">${k==='spo'?fxCard(DK.fx,DK.rs):''}${g.slice(0,n).map(z=>f(z)).join('')}</div>`+rows(g.slice(n).map(z=>row(z.x,{a:z.s.a,date:z.s.date},[...z.in])),k==='poe'?'أبيات من نشرات أخرى':'في هذا الباب أيضًا')}).join('')}${M.length?'':'<p class="msg">قرأت كل مواد هذا اليوم.</p>'}${low?`<p class="mt" style="margin-top:24px">${low===1?'تأخرت مادة واحدة تشبه':low===2?'تأخرت مادتان تشبهان':'تأخرت '+cnt(low)+' تشبه'} ما لم يعجبك.</p>`:''}${zone(MR.map(z=>f(z)))}</div>`+status();
 }
 
 /* قراءات المساء */
@@ -251,7 +256,8 @@ async function evening(){
   try{
     const ss=IDX.issues.filter(s=>s.a==='evening'||s.e==='reads').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
     const E=await Promise.all(ss.map(async s=>({s,i:await issue(s)})));if(t!==tok)return;
-    app.innerHTML=`<div class="w">${E.map(({s,i})=>{const L=i.items.filter(x=>!isR(x));return L.length?`<h2 class="tp">${esc(long(s.date))}</h2>${groups(L,x=>item(x,{a:s.a,date:s.date}))}`:''}).join('')}<a class="go" href="https://falmalki.github.io/daily-brief/Evening_Readings/" target="_blank" rel="noopener"><b>الصفحة الأصلية على GitHub</b></a>${zone(E.flatMap(({s,i})=>i.items.filter(x=>isR(x)).map(x=>item(x,{a:s.a,date:s.date}))))}</div>`;
+    app.innerHTML=`<div class="w">${E.map(({s,i},n)=>{const L=i.items.filter(x=>!isR(x)),c={a:s.a,date:s.date};if(!L.length)return '';
+      const S=[...new Set(L.map(x=>x.s))];return `<h2 class="tp">${esc(long(s.date))}</h2>`+(n?rows(L.map(x=>row(x,c)),cnt(L.length)):S.map(k=>{const g=L.filter(x=>x.s===k);return `<h3 class="sb">${esc(k)}</h3><div class="g">${g.slice(0,5).map(x=>item(x,c)).join('')}</div>`+rows(g.slice(5).map(x=>row(x,c)),'في هذا الباب أيضًا')}).join(''))}).join('')}<a class="go" href="https://falmalki.github.io/daily-brief/Evening_Readings/" target="_blank" rel="noopener"><b>الصفحة الأصلية على GitHub</b></a>${zone(E.flatMap(({s,i})=>i.items.filter(x=>isR(x)).map(x=>item(x,{a:s.a,date:s.date}))))}</div>`;
   }catch(e){if(t===tok)app.innerHTML=fail}
 }
 
@@ -628,7 +634,7 @@ document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s),now=()=>new Date().toISOString();let b;
   if(b=g('[data-go]')){if(b.dataset.go)location.hash=b.dataset.go;return}
   if(b=g('[data-j]')){const x=$('t-'+b.dataset.j);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
-  if(b=g('[data-rest]')){b.outerHTML=more[b.dataset.rest]();return}
+  if(b=g('[data-row]')){const l=b.parentElement;l.className='op';l.innerHTML=ROW[b.dataset.row]();l.querySelector('h3 a')?.focus({preventScroll:true});return}
   if(b=g('[data-more]')){const c=b.previousElementSibling.classList.toggle('c');b.textContent=c?'اقرأ المزيد':'اختصر';b.setAttribute('aria-expanded',!c);return}
   if(b=g('[data-vote]')){const id=b.dataset.id,s=SEEN[id],v=+b.dataset.vote;if(s)write('votes',id,VOTE[id]?.v===v?null:{v,t:s.x.t,u:s.x.u||'',s:s.x.s||'',k:s.x.k||'',a:s.ctx.a,date:s.ctx.date,at:now()},VOTE).then(ok=>{TS=null;if(ok&&v<0&&VOTE[id])toast('سيتأخر ما يشبهها في المرات القادمة')});return}
   if(b=g('[data-save]')){const id=b.dataset.id,s=SEEN[id];if(!s)return;const on=SAVED[id];const {_n,...x}=s.x;
