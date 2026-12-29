@@ -468,7 +468,7 @@ function money(){
   app.innerHTML=`<div class="w mny"><div class="mh"><button type="button" class="nv" data-mm="1" aria-label="الشهر التالي"${cur?' disabled':''}>${sv('M9 5l7 7-7 7')}</button><h2>${MN[x-1]} ${y}</h2><button type="button" class="nv" data-mm="-1" aria-label="الشهر السابق"${Object.keys(EXP).some(k=>k<m)||m>M0?'':' disabled'}>${sv('M15 5l-7 7 7 7')}</button></div>
   ${!A?`<p class="msg">${mload?'يقرأ من نوشن…':(OUT?PF.x===2:dbOn)?'لا مصروفات مسجلة لهذا الشهر.':'جارٍ الفتح…'}</p>`:`
   <section class="tot"><span>${cur?'مصروفات الشهر حتى الآن':'مصروفات الشهر'}</span><strong>${mny(tot)} <small>ر.س</small></strong>${p?`<p>${df===0?'مثل':df>0?'أكثر من':'أقل من'} ${nm(p.k)}${cur?' حتى اليوم نفسه':''}${df?` بنسبة ${Math.abs(df)}%`:''}</p>`:''}</section>
-  <h2 class="tp">مقارنة بالشهور السابقة</h2>${p?`<div class="bl">${[{k:m,a:tot,f:tot},...prev].map(q=>`<div class="ct"><span><b>${nm(q.k)}</b><em>${mny(q.f)} ر.س${cur&&q.k!==m?`، منها ${mny(q.a)} حتى يوم ${td}`:''}</em></span><i><u style="width:${Math.max(1,q.f/mx*100)}%"${q.k===m?'':' class="pm"'}></u></i></div>`).join('')}</div>`:`<p class="mt">يبدأ السجل من ${nm(m)}، فلا شهور سابقة فيه للمقارنة بعد.</p>`}
+  <h2 class="tp">مقارنة بالشهور السابقة</h2>${p?`<div class="bl">${[{k:m,a:tot,f:tot},...prev].map(q=>`<div class="ct"><span><b>${nm(q.k)}</b><em>${mny(q.f)} ر.س${cur&&q.k!==m?`، منها ${mny(q.a)} حتى يوم ${td}`:''}</em></span><i><u style="width:${Math.max(1,q.f/mx*100)}%"${q.k===m?'':' class="pm"'}></u></i></div>`).join('')}</div>`:`<p class="mt">بدأ التسجيل في ${nm(m)}. تظهر المقارنة هنا مع ${nm(addM(m,1))}.</p>`}
   <h2 class="tp">أبرز مجالات الصرف</h2>${bars(A.cat,z=>` · ${Math.round(z[1]/tot*100)}%`)}
   <h2 class="tp">أبرز أماكن الصرف</h2>${bars(A.place,z=>` · ${times(z[2])}`)}`}
   <p class="mt syn" style="margin-top:26px">${mload&&A?'يقرأ من نوشن…':merr?esc(merr)+(A?' تظهر آخر نسخة محفوظة.':''):A?'آخر قراءة من نوشن: '+esc(stamp(A.at)):''}${mload||OUT?'':' <button type="button" class="lk" data-mre>اقرأ الآن</button>'}</p></div>`;
@@ -520,9 +520,25 @@ async function initDb(){
 }
 const plain=x1=>{const x=norma(x1);return [x.t,(x.vs||[]).map(v=>v.join(' ... ')).join('\n')||(x.vl||[]).join('\n'),x.d,x.g,x.pr,x.u].filter(Boolean).join('\n\n')};
 async function clip(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?m:'تعذّر النسخ من هنا.')}}
+/* خارج Claude: جسر خاص في حساب Google لصاحب الموقع يرسل البريد إلى Things. رابطه في هذا الجهاز وحده، ولا يُكتب في الموقع */
+const TK='qiraat-things',TRE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/;let TW=null;
+const tUrl=()=>{try{const u=localStorage.getItem(TK)||'';return TRE.test(u)?u:''}catch(e){return ''}};
+function tAsk(u,w){TW=w||null;$('tlu').value=u||tUrl();$('tle').textContent='';$('tl').showModal()}
+async function tPost(m){const r=await fetch(tUrl(),{method:'POST',body:JSON.stringify(m)}),o=await r.json();if(!o.ok)throw 0}
+async function sendOut(b,m){
+  if(!tUrl())return tAsk('',{id:b.dataset.id,m});
+  b.dataset.w=1;toast('يرسلها إلى Things…');
+  try{await tPost(m);b.setAttribute('aria-pressed',true);toast('أُرسلت إلى Things')}catch(e){delete b.dataset.w;toast(navigator.onLine===false?'لا اتصال بالإنترنت. لم تُرسل.':'تعذّر الإرسال إلى Things. أعد المحاولة.')}
+}
+function tSave(){
+  const u=$('tlu').value.trim();if(!TRE.test(u)){$('tle').textContent='الرابط غير صحيح. يبدأ بـ script.google.com وينتهي بـ exec.';return}
+  try{localStorage.setItem(TK,u)}catch(e){$('tle').textContent='المتصفح يمنع الحفظ في هذا الجهاز.';return}
+  $('tl').close();const w=TW;TW=null;if(!w){toast('رُبط بـ Things');return}
+  sendOut([...document.querySelectorAll('[data-th]')].find(z=>z.dataset.id===w.id)||{dataset:{id:w.id},setAttribute(){}},w.m)}
+function tLink(){const k=/^#things=(.+)$/.exec(location.hash);if(!k)return;history.replaceState(null,'','#today');if(!OUT)return;let u='';try{u=decodeURIComponent(k[1])}catch(e){}if(TRE.test(u))tAsk(u)}
 async function things(b){
   const s=SEEN[b.dataset.id];if(!s||b.dataset.w)return;const x=s.x,notes=[x.u,(x.d||'').slice(0,900),'من قراءاتي اليومية، '+long(s.ctx.date)].filter(Boolean).join('\n\n');
-  if(OUT){location.href='things:///add?title='+encodeURIComponent(x.t.slice(0,200))+'&notes='+encodeURIComponent(notes);return}
+  if(OUT)return sendOut(b,{subject:x.t.slice(0,240),body:notes});
   if(!MCP||!TH){clip(x.t+'\n'+notes,'الإرسال غير متاح الآن، فنُسخت المادة');return}
   b.dataset.w=1;toast('يرسلها إلى Things…');
   try{await MCP.callTool('Gmail','send_message',{to:[TH],subject:x.t,body:notes},{cache:false});b.setAttribute('aria-pressed',true);toast('أُرسلت إلى Things')}
@@ -554,7 +570,8 @@ function route(keep){
   const pr=({archive,reading,books,saved,evening,prompts,fawaid,ideas,research,money}[t]||(()=>day(d||ld,id.length>10?id:'')))();
   if(keep!==true)scrollTo(0,0);return pr;
 }
-addEventListener('hashchange',()=>IDX&&(route(),direct()));
+tLink();$('tlx').onclick=()=>$('tl').close();$('tls').onclick=tSave;
+addEventListener('hashchange',()=>{tLink();IDX&&(route(),direct())});
 function direct(){const m=/^#read-(.+)$/.exec(location.hash);if(!m)return;let u='';try{u=decodeURIComponent(m[1])}catch(e){return}history.replaceState(null,'','#today');if(OUT&&rdOk(u))read(u)}
 document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s),now=()=>new Date().toISOString();let b;
