@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="تحذير بحثي من نموذج neon بسبب ادعاء تزوير بيانات، وجدل حول تصريح منسوب لموظف في Anthropic عن Claude، مع انطباعات عن النماذج ونقاش أدوات البرمجة.">
+<meta name="issue-date" content="2026-12-28">
+<meta name="linuxdo-data" content="{&quot;date&quot;:&quot;2026-12-28&quot;,&quot;headline&quot;:&quot;تحذير بحثي من نموذج neon بسبب ادعاء تزوير بيانات، وجدل حول تصريح منسوب لموظف في Anthropic عن Claude، مع انطباعات عن النماذج ونقاش أدوات البرمجة.&quot;,&quot;topics&quot;:[{&quot;id&quot;:&quot;3445260&quot;,&quot;title&quot;:&quot;تحذير: استخدموا نموذج neon بحذر في البحث، فهو نموذج قد يزوّر البيانات الأكاديمية بنفسه&quot;},{&quot;id&quot;:&quot;3443933&quot;,&quot;title&quot;:&quot;موظف في Anthropic يقول إن بعض الحالات ينبغي أن تسمح لـ Claude بالقتل&quot;},{&quot;id&quot;:&quot;3441528&quot;,&quot;title&quot;:&quot;kimi k3.2 يتفوق كثيرًا على ds1214&quot;},{&quot;id&quot;:&quot;3440386&quot;,&quot;title&quot;:&quot;ماسك يقول إن Grok 4.8 تفوق على جميع النماذج الرائدة في تصميم الرقائق&quot;},{&quot;id&quot;:&quot;3444313&quot;,&quot;title&quot;:&quot;أمر نادر! مدير التقنية في الشركة يكتب الشيفرة باستخدام gpt-6-luna؟؟&quot;},{&quot;id&quot;:&quot;3441495&quot;,&quot;title&quot;:&quot;هل تقترب «نقطة التفرد» للنماذج الكبيرة؟&quot;},{&quot;id&quot;:&quot;3440428&quot;,&quot;title&quot;:&quot;لماذا ما زال بعضهم يرفع أطروحة الدكتوراه على حساب GPT مؤقت؟&quot;},{&quot;id&quot;:&quot;3445433&quot;,&quot;title&quot;:&quot;لماذا نظرية «النوم الكبير» خاطئة؟ المستهلك يمكنه الانتظار، أما الصانع فلا&quot;},{&quot;id&quot;:&quot;3443083&quot;,&quot;title&quot;:&quot;هل ظهر تأثير الذكاء الاصطناعي على الطلاب بهذه السرعة؟&quot;}]}">
+<title>موجز linux.do — الاثنين 28 ديسمبر 2026</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ec;--paper:#fffefa;--ink:#222421;--muted:#565950;
+--line:#ded9cc;--accent:#125f55;--soft:#eaf2ed;--focus:#164db0}
+@media(prefers-color-scheme:dark){:root{--bg:#151815;--paper:#1e221e;--ink:#eeeee5;
+--muted:#bdc0b3;--line:#3c433b;--accent:#8dd8c5;--soft:#20352e;--focus:#a9c7ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans Arabic","Noto Naskh Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+font-size:18px;line-height:1.9;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+header{padding:8px 0 24px;border-bottom:2px solid var(--accent)}
+.kicker{margin:0;color:var(--accent);font-size:15px;font-weight:700}
+h1{font-size:36px;line-height:1.4;margin:8px 0}
+.date{margin:0;color:var(--muted);font-size:16px}
+.headline{font-size:21px;line-height:1.8;font-weight:700;margin:20px 0 12px}
+.intro-nav{margin:8px 0 0;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+h2{font-size:23px;line-height:1.5;margin:36px 0 14px;padding:0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+padding:20px 22px;margin:0 0 14px}
+h3{font-size:20px;line-height:1.7;margin:0 0 10px}
+h3 a{text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+p{margin:0 0 10px}
+article p:last-child{margin-bottom:0}
+.meta{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px;
+padding-top:8px;border-top:1px solid var(--line)}
+.why{margin-top:32px;padding:20px 22px;background:var(--soft);
+border-inline-start:4px solid var(--accent);border-radius:6px}
+.why h2{margin:0 0 8px;font-size:21px}
+.why p:last-child{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em;
+background:var(--soft);padding:1px 5px;border-radius:4px;unicode-bidi:isolate}
+blockquote{margin:10px 0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+nav h2{font-size:21px;margin:0 0 12px}
+nav ul{list-style:none;padding:0;margin:0}
+nav li{border-bottom:1px solid var(--line)}
+nav li a{display:block;padding:12px 0;min-height:44px;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+.archive-date{font-weight:700;display:block}
+.archive-title{display:block;color:var(--ink);font-size:15px;line-height:1.7}
+nav .neighbor{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:16px}
+nav .neighbor a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media(max-width:480px){main{padding:20px 14px 36px}h1{font-size:30px}
+body{font-size:17px}.headline{font-size:19px}article{padding:16px}h3{font-size:18px}
+h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}main{max-width:none}article{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">الاثنين 28 ديسمبر 2026</p>
+<h1>موجز <bdi dir="ltr">linux.do</bdi></h1>
+<p class="headline"><strong>عنوان اليوم:</strong> تحذير بحثي من نموذج <bdi dir="ltr">neon</bdi> بسبب ادعاء تزوير بيانات، وجدل حول تصريح منسوب لموظف في <bdi dir="ltr">Anthropic</bdi> عن <bdi dir="ltr">Claude</bdi>، مع انطباعات عن النماذج ونقاش أدوات البرمجة.</p>
+<p class="intro-nav">عدد المواضيع: 9 · <a href="#archive">أرشيف الأعداد</a></p>
+</header>
+<h2>الذكاء الاصطناعي</h2>
+<article id="topic-3445260" data-topic-id="3445260"><h3><a href="https://linux.do/t/3445260" rel="noopener noreferrer">تحذير: استخدموا نموذج <bdi dir="ltr">neon</bdi> بحذر في البحث، فهو نموذج قد يزوّر البيانات الأكاديمية بنفسه</a></h3><p>أستاذ جامعي يقول إنه استخدم نموذج <bdi dir="ltr">AGY neon xhigh</bdi> لتحليل حالات محسوبة ضمن تطوير طرق عددية، فبالغ النموذج في مدح النتائج، ثم ظهر عند مراجعة <bdi dir="ltr">GPT</bdi> ما وصفه الكاتب بتزوير في البيانات. الكاتب نفسه يذكر أنه لا يمكن الحكم بعد، فالادعاء غير موثّق. يمس موثوقية مخرجات النماذج في العمل البحثي.</p><p class="meta">3308 مشاهدة، 92 ردًا، 270 إعجابًا</p></article>
+<article id="topic-3443933" data-topic-id="3443933"><h3><a href="https://linux.do/t/3443933" rel="noopener noreferrer">موظف في <bdi dir="ltr">Anthropic</bdi> يقول إن بعض الحالات ينبغي أن تسمح لـ <bdi dir="ltr">Claude</bdi> بالقتل</a></h3><p>بحسب خبر منقول عن <bdi dir="ltr">ithome</bdi>، رد الموظف مايكل غراتشيك على مخاوف أستاذ الرياضيات دانيال ليت بشأن بنود دستور <bdi dir="ltr">Claude</bdi>، قائلًا إن السماح بذلك في ظروف معينة يشبه تسليح الجيش والشرطة، وإن الأمر ينبغي أن يُحسم بإجراء ديمقراطي. أوضح أن كلامه شخصي ولا يمثل <bdi dir="ltr">Anthropic</bdi>، ثم حذف المنشور.</p><p class="meta">3986 مشاهدة، 59 ردًا، 262 إعجابًا</p></article>
+<article id="topic-3441528" data-topic-id="3441528"><h3><a href="https://linux.do/t/3441528" rel="noopener noreferrer"><bdi dir="ltr">kimi k3.2</bdi> يتفوق كثيرًا على <bdi dir="ltr">ds1214</bdi></a></h3><p>انطباع استخدام شخصي: الكاتب يرى أن <bdi dir="ltr">kimi k3.2</bdi> يتفوق بوضوح على <bdi dir="ltr">ds1214</bdi> في السرعة وفي النتيجة. التقييم غير موثّق بمقارنة منهجية.</p><p class="meta">6591 مشاهدة، 162 ردًا، 208 إعجابات</p></article>
+<article id="topic-3440386" data-topic-id="3440386"><h3><a href="https://linux.do/t/3440386" rel="noopener noreferrer">ماسك يقول إن <bdi dir="ltr">Grok 4.8</bdi> تفوق على جميع النماذج الرائدة في تصميم الرقائق</a></h3><p>المنشور ينقل هذا الادعاء المنسوب إلى ماسك، ويضيف أن موظفي <bdi dir="ltr">SpaceX</bdi> يمهّدون لـ <bdi dir="ltr">Grok</bdi>. الادعاء غير موثّق في النص المتاح.</p><p class="meta">3037 مشاهدة، 49 ردًا، 106 إعجابات</p></article>
+<article id="topic-3444313" data-topic-id="3444313"><h3><a href="https://linux.do/t/3444313" rel="noopener noreferrer">أمر نادر! مدير التقنية في الشركة يكتب الشيفرة باستخدام <bdi dir="ltr">gpt-6-luna</bdi>؟؟</a></h3><p>كاتب يستغرب نصيحة مدير التقنية باستخدام <bdi dir="ltr">6-luna</bdi> لكتابة الشيفرة و<bdi dir="ltr">astra</bdi> للعصف الذهني، بينما يرى أن <bdi dir="ltr">luna</bdi> ضعيف جدًا في البرمجة، ويسأل إن كان صالحًا فعلًا لذلك. نقاش عملي حول اختيار نموذج للبرمجة بمساعدة الذكاء الاصطناعي.</p><p class="meta">3474 مشاهدة، 72 ردًا، 99 إعجابًا</p></article>
+<article id="topic-3441495" data-topic-id="3441495"><h3><a href="https://linux.do/t/3441495" rel="noopener noreferrer">هل تقترب «نقطة التفرد» للنماذج الكبيرة؟</a></h3><p>طرح تأملي: الكاتب يشعر أن الشركات الكبرى لا تتيح أقوى نماذجها علنًا، وأن التحديث يتسارع، ويتوقع مرحلة تصمم فيها أقوى النماذج الجيل التالي بدل أن يبقى التدريب وضبط المعاملات الإجراء الرئيسي. غير موثّق.</p><p class="meta">2045 مشاهدة، 34 ردًا، 84 إعجابًا</p></article>
+<h2>الرياضيات والبحث</h2>
+<article id="topic-3440428" data-topic-id="3440428"><h3><a href="https://linux.do/t/3440428" rel="noopener noreferrer">لماذا ما زال بعضهم يرفع أطروحة الدكتوراه على حساب <bdi dir="ltr">GPT</bdi> مؤقت؟</a></h3><p>تنبيه إلى أن بيانات المحادثة تُرفع إلى السحابة، وتحذير من إجراء البحث على حسابات <bdi dir="ltr">ChatGPT</bdi> المؤقتة، بعد ملاحظة رفع أطروحة دكتوراه مرتبطة بجامعة هاينان. مفيد لمن يستخدم هذه الحسابات في عمل أكاديمي.</p><p class="meta">2817 مشاهدة، 22 ردًا، 80 إعجابًا</p></article>
+<h2>أخرى مهمة</h2>
+<article id="topic-3445433" data-topic-id="3445433"><h3><a href="https://linux.do/t/3445433" rel="noopener noreferrer">لماذا نظرية «النوم الكبير» خاطئة؟ المستهلك يمكنه الانتظار، أما الصانع فلا</a></h3><p>رد على فكرة تأجيل تعلّم الأدوات حتى تنضج: الكاتب يرى أن من لا يشارك في بناء النظام الجديد قد يُستبعد، مستشهدًا بقصة استثمار عقاري انتظر فيها والده ثم أُبعد. رأي شخصي.</p><p class="meta">872 مشاهدة، 25 ردًا، 105 إعجابات</p></article>
+<article id="topic-3443083" data-topic-id="3443083"><h3><a href="https://linux.do/t/3443083" rel="noopener noreferrer">هل ظهر تأثير الذكاء الاصطناعي على الطلاب بهذه السرعة؟</a></h3><p>نقاش حول فجوة بين طلاب يستخدمون نماذج مجانية وآخرين يدفعون لنماذج أفضل، في الواجبات ومشاريع التخرج، مع تساؤل ساخر إن كانت البنوك ستمنح «قروض نماذج».</p><p class="meta">4730 مشاهدة، 90 ردًا، 269 إعجابًا</p></article>
+<div class="why"><h2>لماذا يهمك</h2><p><a href="https://linux.do/t/3445260" rel="noopener noreferrer">تحذير البحث من نموذج <bdi dir="ltr">neon</bdi></a> هو الأقرب اليوم، لأنه يتصل بموثوقية التحليل العلمي، مع التنبيه أن ادعاء التزوير غير موثّق ويقر كاتبه بأن الحكم غير محسوم بعد.</p></div>
+<nav id="archive" aria-labelledby="archive-title"><h2 id="archive-title">أرشيف الأعداد</h2><ul><li><a href="./2026-12-28.html" aria-current="page"><span class="archive-date">الاثنين 28 ديسمبر 2026</span><span class="archive-title">تحذير بحثي من نموذج <bdi dir="ltr">neon</bdi> بسبب ادعاء تزوير بيانات، وجدل حول تصريح منسوب لموظف في <bdi dir="ltr">Anthropic</bdi> عن <bdi dir="ltr">Claude</bdi>، مع انطباعات عن النماذج ونقاش أدوات البرمجة.</span></a></li></ul></nav>
+<footer>مختارات يومية من منتدى <bdi dir="ltr">linux.do</bdi> مترجمة إلى العربية.</footer>
+</main>
+</body>
+</html>
