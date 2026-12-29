@@ -295,6 +295,15 @@ def prompts(html):
     for x in b.select('details.prompt-card'):
         day = x.find_parent('details', class_='archive-day')
         take(x, ar_date(day.summary.get_text(' ')) if day else today)
+    # الشكل الجديد منذ 28 ديسمبر 2026: بطاقات article.card، والتاريخ رقمي في الرأس وفي عناوين الأرشيف، والباب عنوان القسم
+    m = re.search(r'\d{4}-\d\d-\d\d', b.select_one('.hero').get_text(' ')) if b.select_one('.hero') else None; date, sec = m[0] if m else '', ''
+    for x in b.select('h2.sec-title, h3.day-title, article.card'):
+        if x.name == 'h3': date = x.get_text().strip()
+        elif x.name == 'h2': sec = next((n for n in ('Claude Code', 'OpenCode', 'Grok', 'Muse') if n in x.get_text()), '')
+        elif date and x.select_one('.title') and x.pre:
+            a, d = x.select_one('a.src-link'), x.select_one('.desc')
+            o = dict(date=date, t=sp(text(x.select_one('.title'))), d=text(d) if d else '', p=x.pre.get_text().strip(), c=sec, u=https(a['href']) if a else '')
+            out.append({k: v for k, v in o.items() if v})
     return out
 
 def main():
@@ -360,8 +369,8 @@ def main():
     if os.path.exists(f):
         n0 = len(P)
         for x in prompts(open(f, encoding='utf8').read()):
-            if x['date']: P[(x['date'], x['t'])] = x
-        for x in P.values(): x['k'] = next((k for k, r in P_K if r.search(x.get('c', ''))), 'life')
+            if x['date'] and (x.get('c') or (x['date'], x['t']) not in P): P[(x['date'], x['t'])] = x
+        for x in P.values(): x['k'] = next((k for k, r in P_K if r.search(x.get('c') or x['t'].replace('ابحث', ''))), 'life')
         L = sorted(P.values(), key=lambda x: x['date'], reverse=True)
         with open(old, 'w', encoding='utf8') as h: h.write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in L) + '\n]\n')
         print('برومبتات:', len(L), '| جديدة:', len(L) - n0)
