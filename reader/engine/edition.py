@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """أداة رئيس التحرير.
   python3 reader/engine/edition.py list 2026-12-30 am    مواد الطبعة بأرقامها
+  python3 reader/engine/edition.py prompts كلمة كلمة    بحث في مكتبة البرومبتات كلها لحقل use
   python3 reader/engine/edition.py save 2026-12-30 am اختيار.json    يتحقق من الأرقام ثم يكتب reader/data/ed/2026-12-30-am.json
 الحقول (كلها اختيارية): ov افتتاحية، lead خبر أول وثلاثة بعده (صباحًا)، why سبب اختيار الأول، holy آية وحديث، pick {ai,sci,cul,soc,her} صباحًا أو {day,slow} مساءً،
-poe، k {رقم: باب} تصحيح التصنيف، same [[رقم,رقم]] ضم المكرر، pair {to,verse} بيت يناسب خبرًا، fw وforum وprompt رقم واحد لكل منها (مساءً).
+poe، k {رقم: باب} تصحيح التصنيف، same [[رقم,رقم]] ضم المكرر، pair {to,verse} بيت يناسب خبرًا، fw وforum وprompt رقم واحد لكل منها (مساءً)، tools أرقام من الأدوات (برومبت ونصيحة ومنتدى)، use [[رقم مادة، رقم برومبت يناسبها]].
 ما لم يُختر لا يُحذف: يظهر في «بقية النشرة»."""
-import json, os, sys
+import json, os, re, sys
+PAY = r'//(?:[\w-]+\.)*(?:nytimes|newyorker|wsj|ft|economist|bloomberg|washingtonpost|theatlantic|thetimes|newscientist|foreignaffairs|nybooks|theinformation|businessinsider|wired|technologyreview)\.com/|//(?:www\.)?(?:telegraph|lrb)\.co\.uk/|//hbr\.org/'
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 PM = {'claude-pm', 'grok', 'hermes', 'podcast', 'evening', 'fawaid'}
 def b36(n):
@@ -21,23 +23,38 @@ def items(d, p):
     o = []
     for i in load(f'days/{d}.json'):
         if ('pm' if i['a'] in PM or i.get('e') == 'reads' else 'am') == p: o += [(i['a'], x) for x in i['items']]
-    if p == 'pm':
-        o += [('forum', x) for e in load('forum.json') if e['date'] == d for x in e['items']]
-        o += [('prompts', x) for x in load('prompts.json') if x['date'] == d]
+    # ركن الأدوات يصل عصرا: الصباح يأخذ أدوات أمس، والمساء أدوات اليوم
+    lim = d if p == 'pm' else max([f[:10] for f in os.listdir(os.path.join(R, 'days')) if f[:10] < d], default=d)
+    for a in ('tips', 'forum'):
+        E = [e for e in load(a + '.json') if e['date'] <= lim]
+        if E: o += [(a, x) for x in E[0]['items']]
+    P = [x for x in load('prompts.json') if x['date'] <= lim]
+    if P: o += [('prompts', x) for x in P if x['date'] == P[0]['date']]
     return o
 if __name__ == '__main__':
+    if sys.argv[1] == 'prompts':
+        for x in load('prompts.json'):
+            if all(w in x['t'] + ' ' + x.get('d', '') + ' ' + x['p'] for w in sys.argv[2:]): print(eid(x), '|', x.get('c', ''), '|', x['t'], '|', x.get('d', '')[:160])
+        sys.exit()
     cmd, d, p = sys.argv[1:4]; L = items(d, p); ids = {eid(x): x for _, x in L}
     if cmd == 'list':
-        for a, x in L: print(eid(x), '|', a, '|', x.get('k', ''), '|', x.get('s', ''), '|', x['t'], '|', (x.get('d') or ' / '.join(' ... '.join(v) for v in x.get('vs', [])) or '').replace('\n', ' ')[:420], '|', x.get('u', ''))
+        for a, x in L: print(eid(x), '|', a, '|', x.get('k', ''), '|', x.get('s', ''), '|', x['t'], '|', (('[' + x['m'] + '] ') if x.get('k') == 'poe' and x.get('m') else '') + (x.get('d') or ' / '.join(' ... '.join(v) for v in x.get('vs', [])) or '').replace('\n', ' ')[:420], '|', x.get('u', ''), '| باشتراك' if re.search(PAY, x.get('u') or '') else '')
     else:
         E = json.load(open(sys.argv[4], encoding='utf8')); bad = []
         def chk(v):
             if isinstance(v, str): ids.get(v) or bad.append(v)
             elif isinstance(v, list): [chk(z) for z in v]
             elif isinstance(v, dict): [chk(z) for z in v.values()]
-        for f in ('lead', 'holy', 'pick', 'poe', 'same', 'pair', 'fw', 'forum', 'prompt'): chk(E.get(f) or [])
+        lib = {eid(x) for x in load('prompts.json')}
+        for i, q in E.get('use') or []: q in lib or bad.append(q); chk(i)
+        for f in ('lead', 'holy', 'pick', 'poe', 'same', 'pair', 'fw', 'forum', 'prompt', 'tools'): chk(E.get(f) or [])
         chk(list((E.get('k') or {}).keys()))
-        u = set(E) - set('ov lead why holy pick poe k same pair fw forum prompt'.split())
+        u = set(E) - set('ov lead why holy pick poe k same pair fw forum prompt tools use'.split())
+        # تنويع الشعر: لا مقطعان من كتاب واحد. والمقال المدفوع لا يُختار إلا في lead
+        bk = [(ids[q].get('m') or ids[q]['t']).split('،')[0].split(':')[0].strip() for q in E.get('poe', []) if q in ids]
+        if len(set(bk)) < len(bk): bad.append('poe: مقطعان من كتاب واحد: ' + ' | '.join(bk))
+        pay = [ids[q]['t'] for v in (E.get('pick') or {}).values() for q in v if q in ids and re.search(PAY, ids[q].get('u') or '')]
+        if pay: bad.append('pick فيه مقالات باشتراك: ' + ' | '.join(pay))
         if bad or u or len(E.get('ov', '')) > 420: sys.exit(f'لم يُحفظ. أرقام مجهولة: {bad} حقول مجهولة: {u} طول الافتتاحية: {len(E.get("ov", ""))}')
         os.makedirs(os.path.join(R, 'ed'), exist_ok=True)
         with open(os.path.join(R, 'ed', f'{d}-{p}.json'), 'w', encoding='utf8') as h: json.dump(E, h, ensure_ascii=False, indent=1)

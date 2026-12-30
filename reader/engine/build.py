@@ -384,11 +384,19 @@ def main():
     if h: last['prompts'] = datetime.datetime.fromtimestamp(int(h), RIYADH).strftime('%Y-%m-%d %H:%M')
     if h and os.path.exists(old) and last['prompts'][:10] > max(x['date'] for x in json.load(open(old, encoding='utf8'))): warn.append('Prompt_Ideas ' + last['prompts'][:10])
     warn += sorted({p + ' ' + h[:7] for p, h, _ in bad})
+    # المجلدات التي أثبتت أنها قرأت EDITORIAL.md: وسم <meta name="editorial" content="رقم الإصدار"> في صفحة العدد
+    ack = {}
+    for d in sorted(os.listdir(repo)):
+        fp = os.path.join(repo, d, 'index.html')
+        m = re.search(r'<meta[^>]*name=["\']?editorial["\']?[^>]*content=["\']?([\w.]+)', open(fp, encoding='utf8', errors='replace').read(200000)) if d != 'reader' and os.path.exists(fp) else None
+        if m: ack[d] = m[1]
+    pj = os.path.join(out, 'papers.json'); pe = json.load(open(pj, encoding='utf8')) if os.path.exists(pj) else []
+    must = sum(1 for x in pe[0]['items'] if x.get('must')) if pe else 0
     now = datetime.datetime.now(RIYADH).strftime('%Y-%m-%d %H:%M')
     ip = os.path.join(out, 'index.json'); old = json.load(open(ip, encoding='utf8')) if os.path.exists(ip) else {}
-    if old.get('issues') == idx and old.get('last') == last and old.get('new', []) == new_dirs and old.get('warn', []) == warn: now = old['updated']  # لا جديد: لا تغيّر الملف
+    if old.get('issues') == idx and old.get('last') == last and old.get('new', []) == new_dirs and old.get('warn', []) == warn and old.get('ack', {}) == ack and old.get('must', 0) == must: now = old['updated']  # لا جديد: لا تغيّر الملف
     with open(ip, 'w', encoding='utf8') as f:
-        f.write('{"updated":"%s","last":%s,"new":%s,"warn":%s,"issues":[\n' % (now, json.dumps(last, sort_keys=True), json.dumps(new_dirs, ensure_ascii=False), json.dumps(warn, ensure_ascii=False)) + ',\n'.join(json.dumps(i, ensure_ascii=False, separators=(',', ':')) for i in idx) + '\n]}\n')
+        f.write('{"updated":"%s","last":%s,"new":%s,"warn":%s,"must":%d,"ack":%s,"issues":[\n' % (now, json.dumps(last, sort_keys=True), json.dumps(new_dirs, ensure_ascii=False), json.dumps(warn, ensure_ascii=False), must, json.dumps(ack)) + ',\n'.join(json.dumps(i, ensure_ascii=False, separators=(',', ':')) for i in idx) + '\n]}\n')
     print('أعداد:', len(idx), '| جديدة:', len(new), new[:12], '| أخطاء:', bad)
 
 if __name__ == '__main__': main()
