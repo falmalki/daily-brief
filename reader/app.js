@@ -26,6 +26,7 @@ const mk=u=>{const k=key(u);if(!k)return '';const p=new URL(u).searchParams.get(
 const hash=s=>{let a=5381,b=52711;for(const c of s){const n=c.codePointAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return a.toString(36)+b.toString(36)};
 const dr=t=>{t=String(t||'');return (t.match(/[\u0600-\u06FF]/g)||[]).length*2>=(t.match(/[A-Za-z]/g)||[]).length?'rtl':'ltr'};
 const eid=x=>hash((x.u||'')+'|'+x.t);   // رقم المادة عند رئيس التحرير (reader/engine/edition.py)
+const HD={},TG={};   // عنوان المحرر ووسم الحالة، مفتاحهما رقم المادة
 const iid=x=>hash(x.u?key(x.u)+'|'+x.t:x.t);
 const base=i=>i.slice(11).replace(/-(first|noon|trial|reads)$/,'');
 let IDX=null,DB=null,dbOn=false,MCP=null,TH='';
@@ -110,7 +111,8 @@ function item(x0,ctx,also,cls=''){
   const x=norma(x0),id=iid(x0),u=safe(x.u),w=u?src(u):null,lg=(x.d||'').length>260;SEEN[id]={x:x0,ctx};
   const A=(also||(ctx.id?[ctx.id]:[])).filter((a,i,l)=>l.findIndex(b=>base(b)===base(a))===i);
   let h=`<article class="it ${cls}" data-i="${id}"><div class="sr">${w?`<a href="${esc(u)}" target="_blank" rel="noopener">${w[1]}<span dir="auto">${esc(w[0])}</span></a>`:''}${paid(u)?'<em class="pay">باشتراك</em>':''}<span class="ags">${A.map(a=>{const n=esc((AG[base(a)]||[a])[0]);return `<a href="#day-${esc(a)}" title="${n}" aria-label="${n}">${ag(base(a))}</a>`}).join('')||(ctx.show&&!/prompts|digest/.test(ctx.a)?ag(ctx.a):'')}</span><span class="by">${u&&!x.po&&!x.pr?rdBtn(u):''}<button type="button" class="rdn" data-rdn="${id}" aria-pressed="${!!READ[id]}" aria-label="تمت القراءة" title="تمت القراءة">${ic('rd')}</button></span></div>`;
-  h+=`<h3 dir="${dr(x.t)}">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.h||x.t)}</a>`:esc(x.h||x.t)}</h3>`;
+  h+=`<h3 dir="${dr(x.t)}">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(HD[id]||x.h||x.t)}</a>`:esc(HD[id]||x.h||x.t)}</h3>`;
+  if(TG[id])h=h.replace('<h3 ',`<p class="tg">${esc(TG[id])}</p><h3 `);
   const m=[ctx.show?long(ctx.date):'',x.v?'عبر '+x.v:'',x.m].filter(Boolean).map(t=>`<bdi>${esc(t)}</bdi>`);
   if(m.length)h+=`<p class="mt">${m.join(' · ')}</p>`;
   if(x.vs)h+=`<div class="po">${x.vs.map(v=>`<div>${v.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`).join('')}</div>`;
@@ -230,7 +232,7 @@ const fxCard=(F,R)=>{
   return tb(F,'المباريات',f=>long(iso(f.at)),f=>`<tr><td class="tm">${((f.at.getHours()%12)||12)+':'+String(f.at.getMinutes()).padStart(2,'0')} ${f.at.getHours()<12?'ص':'م'}</td><td>${esc(f.h)}</td><td>${esc(f.a)}</td><td class="tv" dir="auto">${esc(f.tv||'')}</td></tr>`)
    +tb(R,'النتائج',f=>f.at?long(iso(f.at)):'نتائج أخرى',f=>`<tr><td>${esc(f.h)}</td><td class="sc">${f.hs}</td><td class="sc">${f.as}</td><td>${esc(f.a)}</td></tr>`)};
 /* بقية الباب: سطر لكل مادة، يفتح بطاقتها في مكانه */
-const ROW={},row=(x,ctx,also,lab)=>{const id=iid(x),w=lab||safe(x.u)?lab||src(x.u)[0]:(AG[ctx.a]||[''])[0];ROW[id]=()=>item(x,ctx,also);return `<li><button type="button" data-row="${id}"><b dir="${dr(x.t)}">${esc(x.t)}</b><span dir="auto">${esc(w)}${paid(safe(x.u))?' · باشتراك':''}</span></button></li>`};
+const ROW={},row=(x,ctx,also,lab)=>{const id=iid(x),w=lab||safe(x.u)?lab||src(x.u)[0]:(AG[ctx.a]||[''])[0];ROW[id]=()=>item(x,ctx,also);return `<li><button type="button" data-row="${id}"><b dir="${dr(x.t)}">${esc(HD[id]||x.t)}</b><span dir="auto">${TG[id]?esc(TG[id])+' · ':''}${esc(w)}${paid(safe(x.u))?' · باشتراك':''}</span></button></li>`};
 const rows=(L,t)=>L.length?`<div class="rws"><h3>${t}</h3><ul>${L.join('')}</ul></div>`:'';
 const thin=x=>!x.vs&&!x.vl&&(x.d||'').length<110;
 const sec=(k,t,n)=>`<h2 class="tp" id="t-${k}"><i>${ic(k)}</i>${esc(t)}${n?`<small>${n}</small>`:''}</h2>`;
@@ -278,6 +280,7 @@ async function edition(e,t){
   const by={};for(const z of M)for(const q of z.es)by[q]=z;
   for(const G of E.same||[]){const A=[...new Set(G.map(q=>by[q]).filter(Boolean))],h=A.shift();for(const z of A){z.in.forEach(q=>h.in.add(q));z.ids.forEach(q=>h.ids.add(q));for(const q of z.es){h.es.add(q);by[q]=h}M=M.filter(y=>y!==z)}}
   for(const q in E.k||{})if(by[q])by[q].k=E.k[q];
+  for(const [m,o] of [[E.t,HD],[E.tag,TG]])for(const q in m||{})if(by[q])o[iid(by[q].x)]=m[q];
   const nb=z=>new Set([...z.in].map(base)).size,kn=taste().net.k;
   for(const z of M){z.lk=liking(z.x);if(z.k==='dev')z.k='ai'}
   const MR=M.filter(z=>isR(z.x,z.ids)),L=M.filter(z=>!MR.includes(z)),used=new Set();
@@ -289,6 +292,7 @@ async function edition(e,t){
   const wh=E.why&&(E.lead||P.day||[])[0];
   const f=(z,c='')=>{let h=item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),x='';
     if(wh&&by[wh]===z)x+=`<p class="why"><b>لماذا اخترناه:</b> ${esc(E.why)}</p>`;
+    for(const q of z.es)if((E.note||{})[q])x+=`<p class="why"><b>من المحرر:</b> ${esc(E.note[q])}</p>`;
     for(const q of z.es)if(use[q]){const pm=(PR||[]).find(p=>eid(p)===use[q]);if(pm){if(!NORUN.test(pm.c||''))USEP[iid(z.x)]=pm;const y=pi(pm),pid=iid(y);SEEN[pid]={x:y,ctx:{a:'prompts',date:pm.date}};x+=`<button type="button" class="usep" ${NORUN.test(y.m||'')?`data-cp data-id="${pid}"`:`data-run="${pid}" data-with="${iid(z.x)}"`}><small>برومبت يناسبه</small>${esc(y.t)}</button>`}}
     if(pair&&z===pt){const y=norma(pair.x);x+=`<div class="pair"><p class="mt">بيت يناسب الخبر</p><div class="po">${(y.vs||y.vl.map(v=>[v])).map(v=>`<div>${v.map(q=>`<span>${esc(q)}</span>`).join('')}</div>`).join('')}</div><p class="mt">${esc([y.h,y.m].filter(Boolean).join('، '))}</p>${y.d||y.g?`<details class="ex"><summary>الشرح</summary>${y.d?`<p>${esc(y.d)}</p>`:''}${y.g?`<p>${esc(y.g)}</p>`:''}</details>`:''}</div>`}
     const i=h.lastIndexOf('<div class="ac">');return x?h.slice(0,i)+x+h.slice(i):h};
@@ -312,16 +316,16 @@ async function edition(e,t){
   const spo=()=>{const h=fxCard(fx,DK.rs),A=L.filter(z=>z.k==='spo'&&!used.has(z)).map(take);return h||A.length?box('كرة القدم',`<div class="g">${h}${A.map(z=>f(z)).join('')}</div>`,'بتوقيت الرياض'):''};
   const book=z=>{const m=norma(z.x).m||'';return m?norm(m.split('،')[0]):norm((z.x.p||z.x.t).split(/[:—]/)[0])},bab=z=>(/باب «([^»]+)»/.exec(norma(z.x).m||'')||[])[1]||'';
   const poe=n=>{const full=z=>z.x.vs?2:z.x.d?1:0,A=L.filter(z=>z.k==='poe'&&!used.has(z)).sort((a,b)=>(b.s.a==='muse')-(a.s.a==='muse')||full(b)-full(a)||cmp(a,b)),o=fill(E.poe,[],0);
-    if(!o.length){const B=new Set,AGs=new Set;for(const go of [z=>!AGs.has(z.s.a),()=>true])for(const z of A){if(o.length>=n)break;if(o.includes(z)||B.has(book(z))||!go(z))continue;o.push(take(z));B.add(book(z));AGs.add(z.s.a)}}
-    const rest=left(z=>z.k==='poe');return o.length?box(am?'أبيات اليوم':'بيت المساء',grid(o)+bag('b-poe','أبيات أخرى',rest,1),o.length>1?'من كتب متفرقة':''):(bag('b-poe','أبيات أخرى',rest),'')};
+    if(!o.length){const B=new Set;for(const z of A){if(o.length>=n)break;const q=book(z)+'|'+bab(z);if(B.has(q))continue;o.push(take(z));B.add(q)}}
+    const rest=left(z=>z.k==='poe');return o.length?box(am?'أبيات اليوم':'بيت المساء',grid(o)+bag('b-poe','أبيات أخرى',rest,1),new Set(o.map(book)).size>1?'من كتب متفرقة':''):(bag('b-poe','أبيات أخرى',rest),'')};
   const pp=(PP||[]).find(z=>z.at.slice(0,10)===d&&(+z.at.slice(11,13)<12)===am),ppL=pp?`<a class="go" href="#papers"><b dir="ltr">Research radar: ${pp.items.length} papers this week</b><span dir="ltr">${esc(pp.items[0].t)}</span></a>`:'';
   const nav=n=>{const z=all[k0+n];return z?`<a class="ed" href="#day-${z}"><small>${n<0?'الطبعة السابقة':'الطبعة التالية'}</small>${PN[z.slice(11)]}، ${esc(long(z.slice(0,10)))}</a>`:''};
-  let h=`<div class="op"><p class="dt"><b>${PN[p]}</b>${esc(long(d))} ${d.slice(0,4)}</p></div>`+box(am?'آية وحديث':'حديث وبيان',grid(H))+(E.ov?`<p class="ov">${esc(E.ov)}</p>`:'')+almanac(DK.al);
+  let h=`<div class="op"><p class="dt"><b>${PN[p]}</b>${esc(long(d))} ${d.slice(0,4)}</p></div>`+box(am?'آية وحديث':'حديث وبيان',grid(H))+(E.ov?`<p class="ov">${esc(E.ov)}</p>`:'')+(E.fix?`<p class="fix"><b>تصويب:</b> ${esc(E.fix)}</p>`:'')+almanac(DK.al);
   if(am){
     const T=fill(E.lead,L.filter(z=>body(z)&&z.lk>=0),4);
-    h+=box(T.length>1?'أبرز ما في الصباح':'الخبر الأول',T.length?`<div class="g">${f(T[0],'big')}</div>`+(T.length>1?`<div class="g g3">${T.slice(1).map(z=>f(z)).join('')}</div>`:''):'')+ppL+box('من ركن الأدوات',toolRows([tl1('prompts',E.tools,1),tl1('tips',E.tools),tl1('forum',E.tools,1)]));
+    h+=box(T.length>1?'أبرز ما في الصباح':'الخبر الأول',T.length?`<div class="g">${f(T[0],'big')}</div>`+(T.length>1?`<div class="g g3">${T.slice(1).map(z=>f(z)).join('')}</div>`:''):'')+ppL;
     for(const [k,n] of [...SE].sort((a,b)=>((kn[a[0]]||0)<=-3)-((kn[b[0]]||0)<=-3))){const A=fill(P[k],L.filter(z=>z.k===k&&body(z)),cut),R=left(z=>z.k===k&&body(z));h+=A.length?box(n,grid(A,pair&&A[0]===pt)+bag('b-'+k,n,R,1),A.length>2?A.length+' مختارة':''):(bag('b-'+k,n,R),'')}
-    h+=poe(3)+spo();
+    h+=poe(3)+spo()+box('من ركن الأدوات',toolRows([tl1('prompts',E.tools,1),tl1('tips',E.tools),tl1('forum',E.tools,1)]));
   }else{
     const A=fill(P.day,L.filter(z=>body(z)&&!dp.has(z)),cut),S=fill(P.slow,L.filter(z=>V(z)&&!dp.has(z)),cut);
     const R=SE.map(([k,n])=>[k,n,left(z=>z.k===k&&body(z)&&!dp.has(z))]).filter(q=>q[2].length),n=R.reduce((a,q)=>a+q[2].length,0);R.forEach((q,i)=>bag('b-'+q[0],q[1],q[2],0));
