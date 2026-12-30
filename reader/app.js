@@ -674,7 +674,7 @@ function money(){
 /* محفوظاتي */
 let sq='';
 function saved(){
-  tok++;$('h').textContent='مساحتي';
+  tok++;$('h').textContent='محفوظاتي';
   app.innerHTML=`<div class="w"><label class="lb" for="sq">ابحث في محفوظاتك</label><input class="srch" id="sq" type="search" placeholder="كلمة تتذكرها" value="${esc(sq)}"><div id="sl"></div>${OUT?`<h2 class="tp">النسخة الاحتياطية</h2><div id="bks">${bkBox()}</div>`:''}<details class="ex"><summary>نقل يدوي إلى نسخة أخرى</summary><p class="mt">انسخها من هنا، ثم افتح النسخة الأخرى والصقها في هذا المكان نفسه.</p><div class="add"><button type="button" data-exp>انسخ</button><input class="srch" id="imp" aria-label="الصق المحفوظات" placeholder="الصقها هنا" autocomplete="off"></div></details></div>`;slist();
 }
 function slist(){
@@ -692,7 +692,7 @@ $('dwx').onclick=()=>$('dwp').close();
 $('dws').onclick=()=>{const s=SEEN[dwI],x=norma(s.x),L=lines(x),vs=[...$('dwl').querySelectorAll('input:checked')].map(i=>L[+i.value]);if(!vs.length)return toast('اختر بيتًا واحدًا على الأقل');$('dwp').close();
   write('verses',dwI,{h:x.h||x.t,m:x.m||'',vs,d:x.d||'',g:x.g||'',u:x.u||'',a:s.ctx.a,date:s.ctx.date,at:new Date().toISOString()},DIW).then(ok=>ok&&toast('أُضيفت إلى ديوانك'))};
 $('dwd').onclick=()=>{$('dwp').close();write('verses',dwI,null,DIW).then(ok=>ok&&toast('حُذفت من ديوانك'))};
-function diwan(){tok++;$('h').textContent='مساحتي';app.innerHTML=`<div class="w"><label class="lb" for="vq">ابحث في ديوانك</label><input class="srch" id="vq" type="search" placeholder="شاعر أو كلمة من البيت" value="${esc(vq)}"><div id="dl"></div></div>`;dlist()}
+function diwan(){tok++;$('h').textContent='محفوظاتي';app.innerHTML=`<div class="w"><label class="lb" for="vq">ابحث في ديوانك</label><input class="srch" id="vq" type="search" placeholder="شاعر أو كلمة من البيت" value="${esc(vq)}"><div id="dl"></div></div>`;dlist()}
 function dlist(){const r=$('dl');if(!r)return;const k=norm(vq.trim()),A=Object.entries(DIW).filter(([,v])=>!k||norm([v.h,v.m,...v.vs.flat()].join(' ')).includes(k)).sort((a,b)=>String(b[1].at).localeCompare(a[1].at));
   r.innerHTML=A.length?`<div class="g" style="margin-top:18px">${A.map(([id,v])=>`<article class="it dwc"><h3>${esc(v.h)}</h3>${v.m?`<p class="mt">${esc(v.m)}</p>`:''}<div class="po">${v.vs.map(l=>`<div>${l.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`).join('')}</div>${v.d||v.g?`<details class="ex"><summary>الشرح</summary>${v.d?`<p>${esc(v.d)}</p>`:''}${v.g?`<p>${esc(v.g)}</p>`:''}</details>`:''}<div class="bts"><button type="button" class="lk" data-dwc="${id}">انسخ</button>${safe(v.u)?`<a class="lk" href="${esc(v.u)}" target="_blank" rel="noopener">المصدر</a>`:''}<button type="button" class="lk" data-dwx="${id}">احذف</button></div></article>`).join('')}</div>`:`<p class="msg">${k?'لا نتيجة. جرّب كلمة أخرى.':'ديوانك فارغ. اضغط علامة الريشة تحت أي أبيات، واختر منها ما تريد.'}</p>`}
 /* اهتماماتي: ما استنتجه الموقع من التقييم، وما يكتبه القارئ بنفسه */
