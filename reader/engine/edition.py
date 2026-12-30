@@ -6,6 +6,7 @@
 الحقول (كلها اختيارية): ov افتتاحية، lead خبر أول وثلاثة بعده (صباحًا)، why سبب اختيار الأول، holy آية وحديث، pick {ai,sci,cul,soc,her} صباحًا أو {day,slow} مساءً،
 poe، k {رقم: باب} تصحيح التصنيف، same [[رقم,رقم]] ضم المكرر، pair {to,verse} بيت يناسب خبرًا، fw وforum وprompt رقم واحد لكل منها (مساءً)، tools أرقام من الأدوات (برومبت ونصيحة ومنتدى)، use [[رقم مادة، رقم برومبت يناسبها]].
 t {رقم: عنوان} عنوان يكتبه المحرر، tag {رقم: وسم} من القائمة TAGS، note {رقم: سياق أو حد أو تصحيح مصطلح} ثلاث على الأكثر، fix تصويب خطأ في طبعة سابقة.
+rep {رقم: {r: [[نص, بديله]], n: ما الذي صُحّح}} يصحح نص المادة نفسها في الطبعة (الشرح والمعاني والأبيات)، ولا يمس نسخة النشرة الأصلية.
 ما لم يُختر لا يُحذف: يظهر في «بقية النشرة»."""
 import json, os, re, sys
 PAY = r'//(?:[\w-]+\.)*(?:nytimes|newyorker|wsj|ft|economist|bloomberg|washingtonpost|theatlantic|thetimes|newscientist|foreignaffairs|nybooks|theinformation|businessinsider|wired|technologyreview)\.com/|//(?:www\.)?(?:telegraph|lrb)\.co\.uk/|//hbr\.org/'
@@ -50,8 +51,8 @@ if __name__ == '__main__':
         lib = {eid(x) for x in load('prompts.json')}
         for i, q in E.get('use') or []: q in lib or bad.append(q); chk(i)
         for f in ('lead', 'holy', 'pick', 'poe', 'same', 'pair', 'fw', 'forum', 'prompt', 'tools'): chk(E.get(f) or [])
-        for f in ('k', 't', 'tag', 'note'): chk(list((E.get(f) or {}).keys()))
-        u = set(E) - set('ov lead why holy pick poe k same pair fw forum prompt tools use t tag note fix'.split())
+        for f in ('k', 't', 'tag', 'note', 'rep'): chk(list((E.get(f) or {}).keys()))
+        u = set(E) - set('ov lead why holy pick poe k same pair fw forum prompt tools use t tag note fix rep'.split())
         # تنويع الشعر: لا مقطعان من كتاب واحد. والمقال المدفوع لا يُختار إلا في lead
         bk = [((ids[q].get('m') or ids[q]['t']).split('،')[0].split(':')[0].strip() + ' ' + ''.join(re.findall('باب «([^»]+)»', ids[q].get('m') or ''))).strip() for q in E.get('poe', []) if q in ids]
         if len(set(bk)) < len(bk): bad.append('poe: مقطعان من باب واحد في كتاب واحد: ' + ' | '.join(bk))
@@ -66,6 +67,11 @@ if __name__ == '__main__':
         for q, g in (E.get('tag') or {}).items(): g in TAGS or bad.append(f'وسم مجهول: {g}')
         N = E.get('note') or {}
         if len(N) > 3 or any(len(z) > 240 for z in N.values()): bad.append('note: ثلاث على الأكثر، كل واحدة 240 حرفًا على الأكثر')
+        for q, v in (E.get('rep') or {}).items():
+            z = json.dumps(ids.get(q) or {}, ensure_ascii=False)
+            for a, b in v['r']:
+                if a not in z: bad.append(f'rep {q}: لا يوجد في النص: {a}')
+            if not v.get('n'): bad.append(f'rep {q}: اكتب في n ما الذي صُحّح')
         if len(show) != len(set(show)): bad.append('مادة مختارة مرتين')
         if bad or u or len(E.get('ov', '')) > 420: sys.exit(f'لم يُحفظ. أرقام مجهولة: {bad} حقول مجهولة: {u} طول الافتتاحية: {len(E.get("ov", ""))}')
         os.makedirs(os.path.join(R, 'ed'), exist_ok=True)

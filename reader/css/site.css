@@ -71,7 +71,7 @@ body[data-sky=night]{--s1:#111736;--s2:#3f3f78;--sn:#f4efdc;--m1:#37376b;--m2:#2
 .bk{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.bk span{font-size:.85em;color:var(--mute);display:block}
 .btn,.cp{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:light-dark(#3c2350,#d9c2ea);color:light-dark(#fff,#241232);font-size:16px;line-height:1.3}.btn[aria-pressed=true]{background:var(--ac)}
 .tw{overflow-x:auto;margin-top:12px}.tw table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.6}.tw th,.tw td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}.tw th{color:var(--mute);font-weight:400}
-pre{direction:ltr;text-align:left;margin:12px 0 10px;padding:14px;background:var(--bg);border-radius:12px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:hidden}pre.o{max-height:none}.prw .mo{margin-inline-start:14px}
+pre{direction:ltr;unicode-bidi:plaintext;text-align:start;margin:12px 0 10px;padding:14px;background:var(--bg);border-radius:12px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:hidden}pre.o{max-height:none}.prw .mo{margin-inline-start:14px}
 .rest{display:block;width:100%;min-height:52px;margin-top:4px;border:2px solid var(--ac);border-radius:26px;background:none;color:var(--ac);font-weight:700;font-size:17px;line-height:1.3}#pl>.rest,#fw>.rest,#res>.rest{margin-top:18px}
 .band{background:var(--f);color:#fff;padding:22px 0}.band h2{display:flex;align-items:center;gap:10px;font-size:1.4em;line-height:1.5}.band .ag{box-shadow:0 0 0 2px #fff8}.band small{font-size:.9em}.band ul{margin:8px 0 0;padding-inline-start:1.1em}
 .msg{padding-block:36px;color:var(--mute)}
@@ -194,7 +194,7 @@ a.ok{width:100%;min-height:52px;border-radius:26px;background:var(--ac);color:li
 .must>.mt b{color:var(--ac)}[lang=en] .hd,[lang=en] .it h3,[lang=en] .d{font-family:Literata,Georgia,serif}[lang=en] .rws li>button b,[lang=en] .rws li>button span{text-align:left}
 
 /* أبواب مدمجة، وديواني، واهتماماتي، والعمل مع Claude */
-.bar div{grid-template-columns:repeat(4,minmax(0,1fr))}.seg#seg2{grid-template-columns:repeat(5,1fr)}.seg#seg2 a{font-size:calc(16px*var(--fz))}@media(min-width:760px){.seg#seg2{grid-template-columns:repeat(5,150px)}}
+.bar div{grid-template-columns:repeat(4,minmax(0,1fr))}.seg#seg2{grid-template-columns:repeat(2,1fr)}.seg#seg3{grid-template-columns:repeat(4,1fr)}@media(min-width:760px){.seg#seg2{grid-template-columns:repeat(2,190px)}.seg#seg3{grid-template-columns:repeat(4,160px)}}
 .seg a{position:relative}#pst{position:absolute;top:4px;inset-inline-start:calc(50% + 26px);font:700 16px/1 Literata,Georgia,serif;color:#ffcf5c}.seg a[aria-current] #pst{color:var(--ac)}
 .two .tabs{padding:16px 0 4px}.two .tab{text-decoration:none}.two .tab[aria-current]{background:var(--ac);color:light-dark(#fff,#2a0f1c)}
 .pay{flex:none;font-style:normal;font-size:13px;line-height:1.5;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--ac)}

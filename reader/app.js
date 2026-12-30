@@ -209,6 +209,7 @@ function pitch(x,d,F,R){
       else{const m=/(\d{1,2}):(\d{2})\s*(م|ص)?/.exec(r[iw]);const w=[r.join(' ').replace(String(r[im]),' '),t].find(z=>DAYD.test(z));if(!m||!w)continue;const q=when(w,d);let h=+m[1];if(m[3])h=h%12+(m[3]==='م'?12:0);q.setHours(h,+m[2]);if(h<4)q.setDate(q.getDate()+1);put(c[0],c[1],q,tvn(r[it]))}}
     return true}
   const S=scores(t);if(S.length){const q=when(t+' '+(x.m||'')+' '+(x.d||'').slice(0,160),d,1);for(const z of S)res(...z,q);return true}
+  {const y=/(أمس[^:.]{0,20}):([^.]+)/.exec(x.d||'');if(y)for(const z of scores(y[2].trim()))res(...z,when(y[1],d,1))}
   const f=fixt(t,d);if(f.length){for(const z of f)put(z.h,z.a,z.at,z.tv||(f.length===1?tvn(x.d):''));return true}
   const L=teams(t),m=/(?:^|\s)(\d{1,2}):(\d{2})(?:\s*(م|ص))?/.exec(t);
   if(m&&DAYD.test(t)&&L.length===2&&!/×/.test(t)&&(m[3]||+m[1]>12)){const q=when(t,d);q.setHours(m[3]?+m[1]%12+(m[3]==='م'?12:0):+m[1],+m[2]);put(L[0][1],L[1][1],q,tvn(x.d))}
@@ -281,6 +282,7 @@ async function edition(e,t){
   for(const G of E.same||[]){const A=[...new Set(G.map(q=>by[q]).filter(Boolean))],h=A.shift();for(const z of A){z.in.forEach(q=>h.in.add(q));z.ids.forEach(q=>h.ids.add(q));for(const q of z.es){h.es.add(q);by[q]=h}M=M.filter(y=>y!==z)}}
   for(const q in E.k||{})if(by[q])by[q].k=E.k[q];
   for(const [m,o] of [[E.t,HD],[E.tag,TG]])for(const q in m||{})if(by[q])o[iid(by[q].x)]=m[q];
+  for(const q in E.rep||{}){const z=by[q],p=E.rep[q];if(!z||z.fx)continue;const go=v=>typeof v==='string'?p.r.reduce((s,[a,b])=>s.split(a).join(b),v):Array.isArray(v)?v.map(go):v;z.x={...z.x};for(const k of ['d','g','vs','vl','m'])if(z.x[k])z.x[k]=go(z.x[k]);z.fx=p.n}
   const nb=z=>new Set([...z.in].map(base)).size,kn=taste().net.k;
   for(const z of M){z.lk=liking(z.x);if(z.k==='dev')z.k='ai'}
   const MR=M.filter(z=>isR(z.x,z.ids)),L=M.filter(z=>!MR.includes(z)),used=new Set();
@@ -292,6 +294,7 @@ async function edition(e,t){
   const wh=E.why&&(E.lead||P.day||[])[0];
   const f=(z,c='')=>{let h=item(z.x,{a:z.s.a,date:z.s.date},[...z.in],c),x='';
     if(wh&&by[wh]===z)x+=`<p class="why"><b>لماذا اخترناه:</b> ${esc(E.why)}</p>`;
+    if(z.fx)x+=`<p class="mt">${esc(z.fx)}</p>`;
     for(const q of z.es)if((E.note||{})[q])x+=`<p class="why"><b>من المحرر:</b> ${esc(E.note[q])}</p>`;
     for(const q of z.es)if(use[q]){const pm=(PR||[]).find(p=>eid(p)===use[q]);if(pm){if(!NORUN.test(pm.c||''))USEP[iid(z.x)]=pm;const y=pi(pm),pid=iid(y);SEEN[pid]={x:y,ctx:{a:'prompts',date:pm.date}};x+=`<button type="button" class="usep" ${NORUN.test(y.m||'')?`data-cp data-id="${pid}"`:`data-run="${pid}" data-with="${iid(z.x)}"`}><small>برومبت يناسبه</small>${esc(y.t)}</button>`}}
     if(pair&&z===pt){const y=norma(pair.x);x+=`<div class="pair"><p class="mt">بيت يناسب الخبر</p><div class="po">${(y.vs||y.vl.map(v=>[v])).map(v=>`<div>${v.map(q=>`<span>${esc(q)}</span>`).join('')}</div>`).join('')}</div><p class="mt">${esc([y.h,y.m].filter(Boolean).join('، '))}</p>${y.d||y.g?`<details class="ex"><summary>الشرح</summary>${y.d?`<p>${esc(y.d)}</p>`:''}${y.g?`<p>${esc(y.g)}</p>`:''}</details>`:''}</div>`}
@@ -318,7 +321,7 @@ async function edition(e,t){
   const poe=n=>{const full=z=>z.x.vs?2:z.x.d?1:0,A=L.filter(z=>z.k==='poe'&&!used.has(z)).sort((a,b)=>(b.s.a==='muse')-(a.s.a==='muse')||full(b)-full(a)||cmp(a,b)),o=fill(E.poe,[],0);
     if(!o.length){const B=new Set;for(const z of A){if(o.length>=n)break;const q=book(z)+'|'+bab(z);if(B.has(q))continue;o.push(take(z));B.add(q)}}
     const rest=left(z=>z.k==='poe');return o.length?box(am?'أبيات اليوم':'بيت المساء',grid(o)+bag('b-poe','أبيات أخرى',rest,1),new Set(o.map(book)).size>1?'من كتب متفرقة':''):(bag('b-poe','أبيات أخرى',rest),'')};
-  const pp=(PP||[]).find(z=>z.at.slice(0,10)===d&&(+z.at.slice(11,13)<12)===am),ppL=pp?`<a class="go" href="#papers"><b dir="ltr">Research radar: ${pp.items.length} papers this week</b><span dir="ltr">${esc(pp.items[0].t)}</span></a>`:'';
+  const pp=(PP||[]).find(z=>z.at.slice(0,10)===d&&(+z.at.slice(11,13)<12)===am),pk=pp?pp.items.filter(x=>!x.skip):[],p1=pk.find(x=>x.must)||pk[0],ppL=p1?box('من بحثك',`<div class="g" lang="en" dir="ltr">${paper(p1,pp.date)}</div>${pk.length>1?`<a class="gl" href="#papers">كل أوراق الأسبوع (${pk.length})</a>`:''}`):'';
   const nav=n=>{const z=all[k0+n];return z?`<a class="ed" href="#day-${z}"><small>${n<0?'الطبعة السابقة':'الطبعة التالية'}</small>${PN[z.slice(11)]}، ${esc(long(z.slice(0,10)))}</a>`:''};
   let h=`<div class="op"><p class="dt"><b>${PN[p]}</b>${esc(long(d))} ${d.slice(0,4)}</p></div>`+box(am?'آية وحديث':'حديث وبيان',grid(H))+(E.ov?`<p class="ov">${esc(E.ov)}</p>`:'')+(E.fix?`<p class="fix"><b>تصويب:</b> ${esc(E.fix)}</p>`:'')+almanac(DK.al);
   if(am){
@@ -350,7 +353,7 @@ const hot=()=>{const l=(IDX.last||{}).papers||'',n=l&&l>(ls('qiraat-seen-papers'
 const paper=(x,dt,c='')=>(h=>h.replace('<bdi>Must-read','<bdi><b>Must-read</b>'))(item({...x,m:[x.must?'Must-read':'',x.m,x.au].filter(Boolean).join(' · '),d:x.d,k:'sci'},{a:'papers',date:dt},null,(x.must?'must ':'')+c));
 async function papers(){
   const t=++tok;$('h').textContent='البحث';ls('qiraat-seen-papers',(IDX.last||{}).papers||'');hot();app.innerHTML='<div class="w msg">يفتح الأوراق…</div>';const P=await soft('data/papers.json');if(t!==tok)return;if(!P)return app.innerHTML=fail;
-  app.innerHTML=two(RSN,'papers')+`<div class="w edn">${P.map((e,i)=>`<section dir="ltr" lang="en"><h2 class="hd">Week ending ${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(D(e.date)))}<small>${e.items.length} papers</small></h2>${i?`<div class="rws"><ul>${e.items.map(x=>row(x,{a:'papers',date:e.date})).join('')}</ul></div>`:`<div class="g">${e.items.map(x=>paper(x,e.date)).join('')}</div>`}</section>`).join('')}<p class="mt" style="margin-top:18px">الأوراق من تنبيهات Google Scholar. الملخصات من مقتطف التنبيه، لا من الأوراق نفسها.</p><a class="ed" href="${U}8LNgm3CPDGPda6iZajnFTh" target="_blank" rel="noopener"><small>الأبحاث وتظليلاتك وملاحظاتك</small>قارئ أبحاث الاحتراق</a></div>`;
+  app.innerHTML=two(RSN,'papers')+`<div class="w edn">${P.map((e,i)=>`<section dir="ltr" lang="en"><h2 class="hd">Week ending ${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(D(e.date)))}<small>${e.items.filter(x=>!x.skip).length} papers</small></h2>${i?`<div class="rws"><ul>${e.items.filter(x=>!x.skip).map(x=>row(x,{a:'papers',date:e.date})).join('')}</ul></div>`:`<div class="g">${e.items.filter(x=>!x.skip).map(x=>paper(x,e.date)).join('')}</div>`}${e.items.some(x=>x.skip)?`<details class="ex"><summary>Set aside (${e.items.filter(x=>x.skip).length})</summary>${e.items.filter(x=>x.skip).map(x=>`<p><a href="${esc(x.u||'')}" target="_blank" rel="noopener">${esc(x.t)}</a><br><small>${esc(x.skip)}</small></p>`).join('')}</details>`:''}</section>`).join('')}<p class="mt" style="margin-top:18px">الأوراق من تنبيهات Google Scholar. الملخصات من مقتطف التنبيه، لا من الأوراق نفسها.</p><a class="ed" href="${U}8LNgm3CPDGPda6iZajnFTh" target="_blank" rel="noopener"><small>الأبحاث وتظليلاتك وملاحظاتك</small>قارئ أبحاث الاحتراق</a></div>`;
 }
 
 /* ركن الأدوات */
@@ -582,7 +585,7 @@ async function books(){
   if(!mention){const m={};for(const x of months()){let o;try{o=await month(x)}catch(e){continue}for(const s of IDX.issues.filter(i=>i.date.startsWith(x)).reverse())for(const z of o[s.id].items)if(z.b){const k=norm(z.b);if(!m[k])m[k]={b:z.b,s,z}}}mention=Object.values(m).sort((a,b)=>b.s.date.localeCompare(a.s.date))}
   if(t!==tok||!$('ment'))return;
   const L=mention.filter(({b})=>{const id=hash(norm(b));return !BOOKS[id]&&!SKIP[id]});
-  $('ment').innerHTML=L.length?`<p class="mt">${L.length} عنوانًا، استُخرجت آليًا وقد يقع فيها خطأ.</p>`+L.map(({b,s,z})=>{const i=sure(b,(BD&&BD[norm(b)]||{}).o);return `<div class="row cnd"><div><b>${esc(b)}</b>${i?`<p class="mt">قد يكون: ${bmeta(i)}</p>`:''}<p class="mt">${safe(z.u)?`<a href="${esc(z.u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(z.t)}</a> · `:''}${esc(AG[s.a][1])}، ${esc(long(s.date))}</p><div class="bts">${bookBtn(b,{a:s.a,date:s.date})}<button type="button" class="lk" data-skip="${esc(b)}">تجاهل</button></div></div></div>`}).join(''):'<p class="msg">لا كتب جديدة في نشراتك.</p>';
+  $('ment').innerHTML=L.length?`<p class="mt">${L.length} عنوانًا، استُخرجت آليًا وقد يقع فيها خطأ.</p>`+L.map(({b,s,z})=>{let i=sure(b,(BD&&BD[norm(b)]||{}).o);if(i&&/[ء-ي]/.test(i.a||'')){const q=norm(z.t+' '+(z.d||'')),l=norm(i.a.split(/[،,]/)[0]).trim().split(/\s+/).pop();if(!q.includes(l))i=null}return `<div class="row cnd"><div><b>${esc(b)}</b>${i?`<p class="mt">قد يكون: ${bmeta(i)}</p>`:''}<p class="mt">${safe(z.u)?`<a href="${esc(z.u)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(z.t)}</a> · `:''}${esc(AG[s.a][1])}، ${esc(long(s.date))}</p><div class="bts">${bookBtn(b,{a:s.a,date:s.date})}<button type="button" class="lk" data-skip="${esc(b)}">تجاهل</button></div></div></div>`}).join(''):'<p class="msg">لا كتب جديدة في نشراتك.</p>';
 }
 
 /* أفكاري */
@@ -786,10 +789,10 @@ function route(keep){
   const t=tab(),h=H(),ld=days().slice(-1)[0],hr=new Date().getHours();
   document.body.dataset.sky=hr>=5&&hr<16?'day':hr>=16&&hr<19?'eve':'night';
   let d='',id='';if(t==='day'){id=h.slice(4);d=id.slice(0,10)}
-  const mn=/^(ideas|money|saved|diwan|taste)$/.test(t);const td=/^(today|evening|prompts|fawaid|papers|research|tools)$/.test(t)||(t==='day'&&d===ld);
-  for(const a of document.querySelectorAll('.bar a')){const on=a.dataset.t===t||(a.dataset.t==='today'&&td)||(a.dataset.t==='archive'&&t==='day'&&!td)||(a.dataset.t==='mine'&&mn)||(a.dataset.t==='books'&&t==='reading');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  const sv2=/^(saved|diwan)$/.test(t),mn=/^(ideas|money|taste|archive)$/.test(t);const td=/^(today|evening|prompts|fawaid|papers|research|tools)$/.test(t)||(t==='day'&&d===ld);
+  for(const a of document.querySelectorAll('.bar a')){const on=a.dataset.t===t||(a.dataset.t==='today'&&td)||(a.dataset.t==='saved'&&sv2)||(a.dataset.t==='mine'&&(mn||t==='day'&&!td))||(a.dataset.t==='books'&&t==='reading');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('seg').hidden=!td;for(const a of $('seg').children){const k=a.hash.slice(1);k===t||(k==='today'&&t==='day')||(k==='tools'&&/^(prompts|fawaid|evening)$/.test(t))||(k==='papers'&&t==='research')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
-  $('seg2').hidden=!mn;for(const a of $('seg2').children)a.hash.slice(1)===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  for(const [g,on] of [['seg2',sv2],['seg3',mn]]){$(g).hidden=!on;for(const a of $(g).children)a.hash.slice(1)===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   if(t!=='today'&&t!=='day')$('pv').hidden=$('nx').hidden=true;
   hot();$('upt').textContent=ago().replace(/: \S+ /,': ');
   const pr=({archive,reading,books,saved,evening,prompts,fawaid,ideas,research,money,papers,tools,diwan,taste:mine}[t]||(()=>day(d,id.length>10?id:'')))();

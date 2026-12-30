@@ -32,6 +32,18 @@ def tips(b):
         o.append(x)
     return o
 
+# أوراق تجريبية بعيدة عن بحث القارئ (نظرية اللهب ونمذجته): تُعزل مع السبب ولا تُحذف
+NEAR = re.compile(r'triple|tribrachial|edge flame|flame edge|thermo-?diffusive|taylor dispersion|narrow (?:channel|gap)|hele-shaw|porous|poiseuille|activation energy|lewis number|asymptotic|propagating premixed', re.I)
+LAB = re.compile(r'experiment|\bPIV\b|\bPLIF\b|shadowgraph|schlieren|chemiluminescence|high-speed (?:imag|camera)|test rig|\bmeasure(?:d|ments?)\b', re.I)
+RIG = re.compile(r'injector|burner|combustor|nozzle|\bengine|swirler', re.I)
+SIM = re.compile(r'numerical|simulation|\bLES\b|\bDNS\b|\bmodel|theor|analy(?:tic|sis)|computational|asymptotic', re.I)
+def aside(x, li):
+    kind = (li.get('data-kind') or '').lower(); t, d = x['t'], x.get('d', '')
+    if kind in ('theory', 'numerical') or NEAR.search(t): return ''
+    if kind == 'experimental' or LAB.search(t) or LAB.search(d) and not SIM.search(t + ' ' + d): return 'Experimental, not close to your work.'
+    if RIG.search(t) and not SIM.search(t): return 'Hardware study. The alert does not state its method, so it may be experimental.'
+    return ''
+
 def papers(b):
     o = []
     for li in b.select('ul.papers > li'):
@@ -43,6 +55,8 @@ def papers(b):
         m = re.match(r'(.+?), (?:%s, )?(\d{4})\. ?(.*)$' % re.escape(v) if v else r'(.+?), (\d{4})\. ?(.*)$', s, re.S)
         x = dict(t=t, u=u, d=m[3] if m else s, m=', '.join(filter(None, [v, m[2]])) if m else v, au=m[1] if m else '')
         if 'must-read' in (li.get('class') or []): x['must'] = 1
+        y = aside(x, li)
+        if y: x['skip'] = y; x.pop('must', None)
         o.append(x)
     return o
 
