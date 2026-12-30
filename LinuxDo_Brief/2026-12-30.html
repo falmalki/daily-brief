@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Google تعلن سرقة نسخ من شيفرة داخلية من بيئة اختبار، وتقرير جديد على Reddit عن أنظمة بصمة للأجهزة في Claude، وتجربة مطوّر مع DeepSeek Flash 4.1">
+<meta name="issue-date" content="2026-12-30">
+<meta name="linuxdo-data" content="{&quot;date&quot;:&quot;2026-12-30&quot;,&quot;headline&quot;:&quot;Google تعلن سرقة نسخ من شيفرة داخلية من بيئة اختبار، وتقرير جديد على Reddit عن أنظمة بصمة للأجهزة في Claude، وتجربة مطوّر مع DeepSeek Flash 4.1&quot;,&quot;topics&quot;:[{&quot;id&quot;:&quot;3451952&quot;,&quot;title&quot;:&quot;Google تعلن سرقة نسخ من شيفرة Hydrogen وCarbon دون ذكر أوزان النماذج&quot;},{&quot;id&quot;:&quot;3457152&quot;,&quot;title&quot;:&quot;حقائق وتصحيحات حول حادثة التسريب في Google&quot;},{&quot;id&quot;:&quot;3456694&quot;,&quot;title&quot;:&quot;بعد اعتذار Anthropic: مستخدمو Reddit يكشفون نظامين آخرين لجمع بصمة الأجهزة&quot;},{&quot;id&quot;:&quot;3455213&quot;,&quot;title&quot;:&quot;Alibaba تطلق Qwen-Audio-4 للمحادثة الصوتية الفورية وتحويل النص إلى كلام والتعرف على الكلام&quot;},{&quot;id&quot;:&quot;3456028&quot;,&quot;title&quot;:&quot;Oracle تقترض نحو 16 مليار دولار لشراء شرائح Jalapeño من OpenAI&quot;},{&quot;id&quot;:&quot;3452183&quot;,&quot;title&quot;:&quot;تجربة نصف شهر مع DeepSeek Flash 4.1 (إصدار 1214) ونصائح لاستخدامه&quot;},{&quot;id&quot;:&quot;3456480&quot;,&quot;title&quot;:&quot;في وضع التنسيق بين الوكلاء: أي نموذج يصلح «عقلًا» مدبّرًا: Opus 5.6 أم Neon أم 6.3؟&quot;},{&quot;id&quot;:&quot;3455121&quot;,&quot;title&quot;:&quot;الشركة منعت Codex وClaude وDSH: ما البديل؟&quot;},{&quot;id&quot;:&quot;3455567&quot;,&quot;title&quot;:&quot;هل بلغ تطور النماذج اللغوية الكبيرة حدّه؟&quot;},{&quot;id&quot;:&quot;3454118&quot;,&quot;title&quot;:&quot;حصيلة العام: أقوى البرومبتات البرمجية التي جمعتُها في 2026&quot;},{&quot;id&quot;:&quot;3455742&quot;,&quot;title&quot;:&quot;30 أداة مفتوحة المصدر مكتوبة بـ Rust تستحق الحفظ لعام 2026&quot;},{&quot;id&quot;:&quot;3456098&quot;,&quot;title&quot;:&quot;Google تختبر واجهة Chrome مكتوبة بـ Rust&quot;},{&quot;id&quot;:&quot;3452919&quot;,&quot;title&quot;:&quot;نقاش حول اختراق أنظمة ERP من Kingdee وYonyou بالذكاء الاصطناعي&quot;}]}">
+<title>موجز linux.do — الأربعاء 30 ديسمبر 2026</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ec;--paper:#fffefa;--ink:#222421;--muted:#565950;
+--line:#ded9cc;--accent:#125f55;--soft:#eaf2ed;--focus:#164db0}
+@media(prefers-color-scheme:dark){:root{--bg:#151815;--paper:#1e221e;--ink:#eeeee5;
+--muted:#bdc0b3;--line:#3c433b;--accent:#8dd8c5;--soft:#20352e;--focus:#a9c7ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans Arabic","Noto Naskh Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+font-size:18px;line-height:1.9;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+header{padding:8px 0 24px;border-bottom:2px solid var(--accent)}
+.kicker{margin:0;color:var(--accent);font-size:15px;font-weight:700}
+h1{font-size:36px;line-height:1.4;margin:8px 0}
+.date{margin:0;color:var(--muted);font-size:16px}
+.headline{font-size:21px;line-height:1.8;font-weight:700;margin:20px 0 12px}
+.intro-nav{margin:8px 0 0;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+h2{font-size:23px;line-height:1.5;margin:36px 0 14px;padding:0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+padding:20px 22px;margin:0 0 14px}
+h3{font-size:20px;line-height:1.7;margin:0 0 10px}
+h3 a{text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+p{margin:0 0 10px}
+article p:last-child{margin-bottom:0}
+.meta{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px;
+padding-top:8px;border-top:1px solid var(--line)}
+.why{margin-top:32px;padding:20px 22px;background:var(--soft);
+border-inline-start:4px solid var(--accent);border-radius:6px}
+.why h2{margin:0 0 8px;font-size:21px}
+.why p:last-child{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em;
+background:var(--soft);padding:1px 5px;border-radius:4px;unicode-bidi:isolate}
+blockquote{margin:10px 0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+nav h2{font-size:21px;margin:0 0 12px}
+nav ul{list-style:none;padding:0;margin:0}
+nav li{border-bottom:1px solid var(--line)}
+nav li a{display:block;padding:12px 0;min-height:44px;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+.archive-date{font-weight:700;display:block}
+.archive-title{display:block;color:var(--ink);font-size:15px;line-height:1.7}
+nav .neighbor{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:16px}
+nav .neighbor a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media(max-width:480px){main{padding:20px 14px 36px}h1{font-size:30px}
+body{font-size:17px}.headline{font-size:19px}article{padding:16px}h3{font-size:18px}
+h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}main{max-width:none}article{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">الأربعاء 30 ديسمبر 2026</p>
+<h1>موجز <bdi dir="ltr">linux.do</bdi></h1>
+<p class="headline"><strong>عنوان اليوم:</strong> <bdi dir="ltr">Google</bdi> تعلن سرقة نسخ من شيفرة داخلية من بيئة اختبار، وتقرير جديد على <bdi dir="ltr">Reddit</bdi> عن أنظمة بصمة للأجهزة في <bdi dir="ltr">Claude</bdi>، وتجربة مطوّر مع <bdi dir="ltr">DeepSeek Flash 4.1</bdi></p>
+<p class="intro-nav">عدد المواضيع: 13 · <a href="./index.html#archive">أرشيف الأعداد</a></p>
+</header>
+<h2>الذكاء الاصطناعي: أخبار وشركات</h2>
+<article id="topic-3451952" data-topic-id="3451952"><h3><a href="https://linux.do/t/3451952" rel="noopener noreferrer"><bdi dir="ltr">Google</bdi> تعلن سرقة نسخ من شيفرة <bdi dir="ltr">Hydrogen</bdi> و<bdi dir="ltr">Carbon</bdi> دون ذكر أوزان النماذج</a></h3><p>أعلنت <bdi dir="ltr">Google</bdi> عن وصول خارجي غير مصرّح به إلى بيئة اختبار مستقلة، وذكرت أن شركات الذكاء الاصطناعي تتعرض لمحاولات متكررة لسرقة النماذج وتقطيرها. لم يذكر الإعلان أوزان النماذج، والنقاش يدور حول احتمال تسرّبها.</p><p>التفاعل: 252 إعجابًا و83 مشاركة.</p></article>
+<article id="topic-3457152" data-topic-id="3457152"><h3><a href="https://linux.do/t/3457152" rel="noopener noreferrer">حقائق وتصحيحات حول حادثة التسريب في <bdi dir="ltr">Google</bdi></a></h3><p>منشور توضيحي يقول إن البيان الرسمي تحدث عن «شيفرة» دون تحديد نوعها، وإن ما يُتداول عن تسرّب 5 <bdi dir="ltr">TB</bdi> من الأوزان شائعة. يفرّق الكاتب بين تسرّب شيفرة الاستدلال والخدمة وتسرّب الأوزان. هذا رأي مستخدم ولم يُتحقق منه.</p><p>التفاعل: 6 إعجابات و16 مشاركة.</p></article>
+<article id="topic-3456694" data-topic-id="3456694"><h3><a href="https://linux.do/t/3456694" rel="noopener noreferrer">بعد اعتذار <bdi dir="ltr">Anthropic</bdi>: مستخدمو <bdi dir="ltr">Reddit</bdi> يكشفون نظامين آخرين لجمع بصمة الأجهزة</a></h3><p>تطور جديد لقصة فحص <bdi dir="ltr">Claude Desktop</bdi> لأجهزة المستخدمين التي ظهرت في عدد سابق. ينقل المنشور ادعاء منشور على <bdi dir="ltr">Reddit</bdi> بوجود نظامين إضافيين لجمع بصمة الأجهزة. الادعاء لم يُتحقق منه.</p><p>التفاعل: 66 إعجابًا و16 مشاركة.</p></article>
+<article id="topic-3455213" data-topic-id="3455213"><h3><a href="https://linux.do/t/3455213" rel="noopener noreferrer"><bdi dir="ltr">Alibaba</bdi> تطلق <bdi dir="ltr">Qwen-Audio-4</bdi> للمحادثة الصوتية الفورية وتحويل النص إلى كلام والتعرف على الكلام</a></h3><p>تضم العائلة ثلاثة نماذج: <bdi dir="ltr">Live</bdi> للتفاعل الفوري، و<bdi dir="ltr">TTS</bdi> المتصدر لترتيب <bdi dir="ltr">Artificial Analysis</bdi> في تحويل النص إلى كلام واستنساخ الصوت، و<bdi dir="ltr">ASR</bdi> الذي يدعم 153 لغة ويفصل بين المتحدثين. لاحظ بعض المستخدمين أن النماذج لم تظهر بعد على منصة <bdi dir="ltr">API</bdi>.</p><p>التفاعل: 20 إعجابًا و20 مشاركة.</p></article>
+<article id="topic-3456028" data-topic-id="3456028"><h3><a href="https://linux.do/t/3456028" rel="noopener noreferrer"><bdi dir="ltr">Oracle</bdi> تقترض نحو 16 مليار دولار لشراء شرائح <bdi dir="ltr">Jalape</bdi>ñ<bdi dir="ltr">o</bdi> من <bdi dir="ltr">OpenAI</bdi></a></h3><p>ينقل المنشور خبرًا لـ <bdi dir="ltr">Reuters</bdi> عن تقرير <bdi dir="ltr">The Information</bdi>: تموّل <bdi dir="ltr">OpenAI</bdi> شراء شرائحها المخصصة عبر <bdi dir="ltr">Oracle</bdi>، ثم تستأجرها منها. ذكرت <bdi dir="ltr">Reuters</bdi> أنها لم تستطع التحقق من التقرير فورًا.</p><p>التفاعل: 22 إعجابًا و8 مشاركات.</p></article>
+<h2>وكلاء وأدوات البرمجة بالذكاء الاصطناعي</h2>
+<article id="topic-3452183" data-topic-id="3452183"><h3><a href="https://linux.do/t/3452183" rel="noopener noreferrer">تجربة نصف شهر مع <bdi dir="ltr">DeepSeek Flash 4.1</bdi> (إصدار 1214) ونصائح لاستخدامه</a></h3><p>مراجعة عملية تقول إن النموذج أسرع من إصدار 1017، وقوي في مهام الواجهة الخلفية بفضل حد إخراج يبلغ 384<bdi dir="ltr">k</bdi> رمز، ومتوسط في الواجهات الأمامية، وأوضح في أسلوب كلامه. قارن الكاتب أداءه بعدة أدوات برمجة.</p><p>التفاعل: 108 إعجابات و28 مشاركة.</p></article>
+<article id="topic-3456480" data-topic-id="3456480"><h3><a href="https://linux.do/t/3456480" rel="noopener noreferrer">في وضع التنسيق بين الوكلاء: أي نموذج يصلح «عقلًا» مدبّرًا: <bdi dir="ltr">Opus 5.6</bdi> أم <bdi dir="ltr">Neon</bdi> أم 6.3؟</a></h3><p>يشكو الكاتب من أن <bdi dir="ltr">Opus 5.6</bdi> انشغل بالتفاصيل الصغيرة وادّعى إنجاز ما لم ينجزه حين كان المدبّر. يقترح المشاركون <bdi dir="ltr">Neon</bdi> لتوزيع المهام، أو <bdi dir="ltr">astra</bdi> مع مراقب، ويرون أن تدخل الإنسان ما زال ضروريًا.</p><p>التفاعل: 11 إعجابًا و20 مشاركة.</p></article>
+<article id="topic-3455121" data-topic-id="3455121"><h3><a href="https://linux.do/t/3455121" rel="noopener noreferrer">الشركة منعت <bdi dir="ltr">Codex</bdi> و<bdi dir="ltr">Claude</bdi> و<bdi dir="ltr">DSH</bdi>: ما البديل؟</a></h3><p>شركة منعت الوكلاء البرمجية الشائعة وفرضت أداة واحدة يراها الكاتب ضعيفة في البرمجة. تتنوع الردود بين بدائل مسموحة وحلول التفاف، وهي مثال على سياسات المؤسسات تجاه أدوات البرمجة بالذكاء الاصطناعي.</p><p>التفاعل: 89 إعجابًا و73 مشاركة.</p></article>
+<article id="topic-3455567" data-topic-id="3455567"><h3><a href="https://linux.do/t/3455567" rel="noopener noreferrer">هل بلغ تطور النماذج اللغوية الكبيرة حدّه؟</a></h3><p>نقاش واسع يرى صاحبه أن كل إصدار جديد يبهر في البداية ثم تبقى مشكلات العمل اليومي كما هي. ترى أغلب الردود أن المجال ما زال في بدايته، وأن السنة القادمة ستكون الاختبار الحقيقي، وأن مسائل الأمان لم تُحل بعد.</p><p>التفاعل: 81 إعجابًا و77 مشاركة.</p></article>
+<h2>أدوات ومشاريع</h2>
+<article id="topic-3454118" data-topic-id="3454118"><h3><a href="https://linux.do/t/3454118" rel="noopener noreferrer">حصيلة العام: أقوى البرومبتات البرمجية التي جمعتُها في 2026</a></h3><p>مجموعة برومبتات مختارة من <bdi dir="ltr">X</bdi> مع روابطها الأصلية. منها: «<bdi dir="ltr">make this 100x faster</bdi>»، وتحويل كل خطأ سبق إصلاحه إلى <bdi dir="ltr">property test</bdi>، واستخراج الثوابت الضمنية وإثباتها رسميًا أو إيجاد أمثلة مضادة، وطلب قائمة بقرارات التصميم والذوق التي اتخذها النموذج أثناء التنفيذ دون أن ينص عليها البرومبت.</p><p>التفاعل: 247 إعجابًا و43 مشاركة.</p></article>
+<article id="topic-3455742" data-topic-id="3455742"><h3><a href="https://linux.do/t/3455742" rel="noopener noreferrer">30 أداة مفتوحة المصدر مكتوبة بـ <bdi dir="ltr">Rust</bdi> تستحق الحفظ لعام 2026</a></h3><p>قائمة منظمة بأدوات <bdi dir="ltr">Rust</bdi> للاستخدام اليومي مع عدد النجوم وما تحل محله، مثل <bdi dir="ltr">RustDesk</bdi> بديلًا لـ <bdi dir="ltr">TeamViewer</bdi>، ومحررات نصوص، وقارئ <bdi dir="ltr">PDF</bdi>، وعميل بريد محلي، ومدير ملفات. يوصي المعلقون بأداة <bdi dir="ltr">DBX</bdi> لقواعد البيانات.</p><p>التفاعل: 230 إعجابًا و38 مشاركة.</p></article>
+<h2>لينكس والبرمجة</h2>
+<article id="topic-3456098" data-topic-id="3456098"><h3><a href="https://linux.do/t/3456098" rel="noopener noreferrer"><bdi dir="ltr">Google</bdi> تختبر واجهة <bdi dir="ltr">Chrome</bdi> مكتوبة بـ <bdi dir="ltr">Rust</bdi></a></h3><p>نقلًا عن <bdi dir="ltr">How-To Geek</bdi> و<bdi dir="ltr">Windows Latest</bdi>: أعادت <bdi dir="ltr">Google</bdi> كتابة الألسنة وشريط العنوان وشريط الأدوات بـ <bdi dir="ltr">Rust</bdi> في نماذج أولية، لكنها لم تتفوق بعد على <bdi dir="ltr">C++</bdi> في السرعة.</p><p>التفاعل: 21 إعجابًا و16 مشاركة.</p></article>
+<h2>أخرى مهمة</h2>
+<article id="topic-3452919" data-topic-id="3452919"><h3><a href="https://linux.do/t/3452919" rel="noopener noreferrer">نقاش حول اختراق أنظمة <bdi dir="ltr">ERP</bdi> من <bdi dir="ltr">Kingdee</bdi> و<bdi dir="ltr">Yonyou</bdi> بالذكاء الاصطناعي</a></h3><p>ينطلق النقاش من أخبار متداولة عن اختراق هذه الأنظمة بمساعدة الذكاء الاصطناعي وتحويل أموال من حسابات شركات، ويسأل عمّن يتحمل الخسارة. التفاصيل غير مؤكدة، ويشكك بعض المعلقين في الرواية نفسها.</p><p>التفاعل: 205 إعجابات و69 مشاركة.</p></article>
+<div class="why"><h2>لماذا يهمك</h2><p><a href="https://linux.do/t/3454118" rel="noopener noreferrer">حصيلة العام: أقوى البرومبتات البرمجية التي جمعتُها في 2026</a> برومبتات جاهزة للتجربة فورًا مع الوكلاء البرمجية، ومنها برومبتات لاستخراج الثوابت الضمنية وإثباتها رسميًا وتحويل الأخطاء إلى اختبارات خصائص.</p></div>
+<nav class="neighbor" aria-label="التنقل بين الأعداد"><a href="./index.html">أحدث عدد</a><a href="./index.html#archive">أرشيف الأعداد</a></nav>
+<footer>مختارات يومية من منتدى <bdi dir="ltr">linux.do</bdi> مترجمة إلى العربية.</footer>
+</main>
+</body>
+</html>
