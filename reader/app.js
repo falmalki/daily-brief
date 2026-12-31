@@ -675,7 +675,7 @@ function money(){
 let sq='';
 function saved(){
   tok++;$('h').textContent='محفوظاتي';
-  app.innerHTML=`<div class="w"><label class="lb" for="sq">ابحث في محفوظاتك</label><input class="srch" id="sq" type="search" placeholder="كلمة تتذكرها" value="${esc(sq)}"><div id="sl"></div>${OUT?`<h2 class="tp">النسخة الاحتياطية</h2><div id="bks">${bkBox()}</div>`:''}<details class="ex"><summary>نقل يدوي إلى نسخة أخرى</summary><p class="mt">انسخها من هنا، ثم افتح النسخة الأخرى والصقها في هذا المكان نفسه.</p><div class="add"><button type="button" data-exp>انسخ</button><input class="srch" id="imp" aria-label="الصق المحفوظات" placeholder="الصقها هنا" autocomplete="off"></div></details></div>`;slist();
+  app.innerHTML=`<div class="w"><label class="lb" for="sq">ابحث في محفوظاتك</label><input class="srch" id="sq" type="search" placeholder="كلمة تتذكرها" value="${esc(sq)}"><div id="sl"></div>${OUT?`<h2 class="tp">المزامنة بين متصفحاتك</h2><div id="bks">${bkBox()}</div>`:''}<details class="ex"><summary>نقل يدوي إلى نسخة أخرى</summary><p class="mt">انسخها من هنا، ثم افتح النسخة الأخرى والصقها في هذا المكان نفسه.</p><div class="add"><button type="button" data-exp>انسخ</button><input class="srch" id="imp" aria-label="الصق المحفوظات" placeholder="الصقها هنا" autocomplete="off"></div></details></div>`;slist();
 }
 function slist(){
   const r=$('sl');if(!r)return;const k=norm(sq.trim());
@@ -713,14 +713,14 @@ function mine(){
 function LS(){
   const K=c=>'qiraat-'+c,rd=c=>{try{return JSON.parse(localStorage.getItem(K(c))||'{}')}catch(e){return {}}},W={};
   const snap=c=>({docs:Object.entries(rd(c)).map(([id,v])=>({id,data:()=>v}))}),wr=(c,o)=>{localStorage.setItem(K(c),JSON.stringify(o));(W[c]||[]).forEach(f=>f(snap(c)))};
-  return {collection:c=>({onSnapshot:f=>{(W[c]=W[c]||[]).push(f);f(snap(c))},doc:id=>({get:async()=>({exists:id in rd(c),data:()=>rd(c)[id]}),set:async v=>{const o=rd(c);o[id]=v;wr(c,o)},delete:async()=>{const o=rd(c);delete o[id];wr(c,o)}})})};
+  return {all:rd,bulk:wr,collection:c=>({onSnapshot:f=>{(W[c]=W[c]||[]).push(f);f(snap(c))},doc:id=>({get:async()=>({exists:id in rd(c),data:()=>rd(c)[id]}),set:async v=>{const o=rd(c);o[id]=v;wr(c,o)},delete:async()=>{const o=rd(c);delete o[id];wr(c,o)}})})};
 }
 const busy={};
 async function write(col,id,val,obj){
   if(!DB){toast('الحفظ غير متاح الآن. أعد فتح الموقع ثم حاول.');return false}
   if(busy[col+id])return false;busy[col+id]=1;const old=obj[id];
   if(val)obj[id]=val;else delete obj[id];marks();
-  try{const r=DB.collection(col).doc(id);if(val)await r.set(val);else await r.delete();if(OUT)bkDue();return true}
+  try{const r=DB.collection(col).doc(id);if(val)await r.set(val);else await r.delete();if(OUT){mtSet(col,id,val);bkDue()}return true}
   catch(e){if(old)obj[id]=old;else delete obj[id];marks();toast('تعذّر الحفظ. أعد المحاولة.');return false}
   finally{busy[col+id]=0}
 }
@@ -753,24 +753,40 @@ const TK='qiraat-things',TRE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{2
 const tUrl=()=>{try{const u=localStorage.getItem(TK)||'';return TRE.test(u)?u:''}catch(e){return ''}};
 function tAsk(u,w){TW=w||null;$('tlu').value=u||tUrl();$('tle').textContent='';$('tl').showModal()}
 async function tPost(m){const r=await fetch(tUrl(),{method:'POST',body:JSON.stringify(m)}),o=await r.json();if(!o.ok)throw 0}
-/* النسخة الاحتياطية: تُرسل إلى الجسر نفسه بعد كل تغيير، وتعود وحدها عند ربط جهاز جديد أو بعد مسح المتصفح */
-const BK='qiraat-bk',BKC=[['saved',SAVED],['books',BOOKS],['skip',SKIP],['votes',VOTE],['read',READ],['ideas',IDEAS],['verses',DIW],['prefs',PREF]];let bkT=0,bkE='',bkB=0;
+/* المزامنة: كل متصفح يرفع نسخته إلى الجسر ويجلب نسخ غيره. الأحدث يغلب، والحذف يُسجَّل بوقته حتى لا يعود المحذوف */
+const BK='qiraat-bk',MT='qiraat-mt',BKC=[['saved',SAVED],['books',BOOKS],['skip',SKIP],['votes',VOTE],['read',READ],['ideas',IDEAS],['verses',DIW],['prefs',PREF]];let bkT=0,bkE='',bkB=0,bkP=0;
 const bkS=v=>{try{if(v)localStorage.setItem(BK,JSON.stringify({...bkS(),...v}));return JSON.parse(localStorage.getItem(BK)||'{}')}catch(e){return {}}};
-async function mergeIn(j){let n=0;for(const [c,o] of BKC)for(const id in j[c]||{})if(!o[id]&&/^[\w-]{1,80}$/.test(id)&&j[c][id]&&await write(c,id,j[c][id],o))n++;return n}
-const bkDue=()=>{if(!tUrl())return;bkS({due:1});clearTimeout(bkT);bkT=setTimeout(bkSync,6000)};
-async function bkLoad(all){const r=await fetch(tUrl(),{method:'POST',body:'{"op":"load"}'}),o=await r.json();if(!o.ok||!Array.isArray(o.copies))throw 0;let n=0;for(const c of o.copies)if(all||!c.prev)n+=await mergeIn(JSON.parse(c.data));return n}
+const mtAll=()=>{try{return JSON.parse(localStorage.getItem(MT)||'{}')}catch(e){return {}}},mtPut=m=>{try{localStorage.setItem(MT,JSON.stringify(m))}catch(e){}};
+const atOf=(m,c,id,v)=>Math.max((m[c]||{})[id]||0,v?Date.parse(v.at||'')||1:0);
+function mtSet(c,id,v){if(!BKC.some(z=>z[0]===c))return;const m=mtAll(),t=Date.now(),o=m[c]=m[c]||{};if(v&&v.at&&Math.abs(Date.parse(v.at)-t)<2000)delete o[id];else o[id]=t;mtPut(m)}
+function mergeIn(j,back){
+  const R=j._m||{},M=mtAll();let n=0;
+  for(const [c] of BKC){const L=DB.all(c),J=j[c]||{},rm=R[c]||{},m=M[c]=M[c]||{};let ch=0;
+    for(const id of new Set([...Object.keys(J),...Object.keys(rm)])){if(!/^[\w-]{1,80}$/.test(id))continue;const v=J[id],l=L[id];
+      if(back){if(v&&!l){L[id]=v;m[id]=Date.now();ch++}continue}
+      const t=atOf(R,c,id,v);if(t<=atOf(M,c,id,l))continue;
+      if(v){L[id]=v;ch++}else if(l){delete L[id];ch++}
+      if(rm[id])m[id]=rm[id];else delete m[id]}
+    if(ch){DB.bulk(c,L);n+=ch}}
+  mtPut(M);return n}
+const bkDue=()=>{if(!tUrl())return;bkS({due:1});clearTimeout(bkT);bkT=setTimeout(bkSync,4000)};
+async function bkLoad(back){const r=await fetch(tUrl(),{method:'POST',body:'{"op":"load"}'}),o=await r.json();if(!o.ok||!Array.isArray(o.copies))throw 0;const me=bkS().dev;let n=0,own=0;for(const c of o.copies){if(c.prev&&!back)continue;const j=JSON.parse(c.data);if(j._d&&j._d===me)own=1;n+=mergeIn(j,back)}if(back&&n)bkS({due:1});return {n,own}}
+function bkData(){const m=mtAll(),old=Date.now()-180*864e5,o={_d:bkS().dev,_m:m};let count=0;for(const [c] of BKC){o[c]=DB.all(c);count+=Object.keys(o[c]).length;for(const id in m[c]||{})if(!o[c][id]&&m[c][id]<old)delete m[c][id]}return {o,count:count+Object.values(m).reduce((a,x)=>a+Object.keys(x).length,0)}}
 async function bkSync(){
-  if(!OUT||!tUrl()||bkB||navigator.onLine===false)return;bkB=1;
+  if(!OUT||!DB||!tUrl()||bkB||navigator.onLine===false)return;bkB=1;let ok=0;
   try{
     let s=bkS();if(!s.dev)s=bkS({dev:Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
-    if(!s.linked){const n=await bkLoad();s=bkS({linked:1,due:1});if(n){toast('عاد من نسختك الاحتياطية: '+n);route(true)}}
-    const count=BKC.reduce((a,[,o])=>a+Object.keys(o).length,0);
-    if(s.due&&count){bkS({due:0});const r=await fetch(tUrl(),{method:'POST',body:JSON.stringify({op:'save',dev:s.dev,count,data:JSON.stringify(Object.fromEntries(BKC))})}),o=await r.json();if(!o.ok)throw o.big?1:0;bkS({at:o.at})}
-    bkE='';
-  }catch(e){bkS({due:1});bkE=e===1?'محفوظاتك أكبر من سعة النسخة الاحتياطية.':'تعذّر حفظ آخر نسخة. سأعيد المحاولة عند فتح الموقع.'}
-  bkB=0;const b=$('bks');if(b)b.innerHTML=bkBox();
+    const {n,own}=await bkLoad();bkP=Date.now();if(!s.linked||s.v!==2||!own)bkS({linked:1,v:2,due:1});
+    if(n){toast(s.linked?'وصل جديد من متصفحك الآخر':'وصلت محفوظاتك إلى هذا المتصفح');if(!s.linked)route(true)}
+    const {o:data,count}=bkData();
+    if(bkS().due&&count){bkS({due:0});const r=await fetch(tUrl(),{method:'POST',body:JSON.stringify({op:'save',dev:bkS().dev,count,data:JSON.stringify(data)})}),o=await r.json();if(!o.ok)throw o.big?1:0}
+    bkS({at:Date.now()});bkE='';ok=1;
+  }catch(e){bkS({due:1});bkE=e===1?'محفوظاتك أكبر من سعة المزامنة.':'تعذّرت آخر مزامنة. سأعيد المحاولة عند فتح الموقع.'}
+  bkB=0;if(ok&&bkS().due&&bkData().count){clearTimeout(bkT);bkT=setTimeout(bkSync,4000)}
+  const b=$('bks');if(b)b.innerHTML=bkBox();
 }
-const bkBox=()=>{const s=bkS();return !OUT?'':!tUrl()?'<p class="mt">محفوظاتك في هذا المتصفح وحده. اربط الجسر لتُحفظ منها نسخة في حسابك في Google.</p><div class="bts"><button type="button" class="btn" data-bkl>اربط النسخ الاحتياطي</button></div>':`<p class="mt">${bkE?esc(bkE)+' ':''}${s.at?'آخر نسخة احتياطية: '+esc(stamp(s.at))+'. تُحدَّث وحدها بعد كل تغيير.':'لم تُحفظ نسخة بعد.'}</p><div class="bts"><button type="button" class="lk" data-bkn>احفظ نسخة الآن</button><button type="button" class="lk" data-bkr>استعد من النسخ</button></div>`};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-bkP>6e4)bkSync()});
+const bkBox=()=>{const s=bkS();return !OUT?'':!tUrl()?'<p class="mt">محفوظاتك في هذا المتصفح وحده. لتصل إلى متصفحاتك الأخرى: افتح هذه الصفحة في متصفح مربوط، واضغط «انسخ رابط الربط»، ثم افتح الرابط هنا.</p><div class="bts"><button type="button" class="btn" data-bkl>عندي رابط الجسر</button></div>':`<p class="mt">${bkE?esc(bkE)+' ':''}${s.at?'آخر مزامنة: '+esc(stamp(s.at))+'. تجري وحدها عند فتح الموقع وبعد كل تغيير.':'لم تجرِ مزامنة بعد.'}</p><div class="bts"><button type="button" class="lk" data-bkn>زامن الآن</button><button type="button" class="lk" data-bkc>انسخ رابط الربط</button><button type="button" class="lk" data-bkr>استعد من النسخ</button></div>`};
 async function sendOut(b,m){
   if(!tUrl())return tAsk('',{id:b.dataset.id,m});
   b.dataset.w=1;toast('يرسلها إلى Things…');
@@ -852,8 +868,9 @@ document.addEventListener('click',e=>{
   if(b=g('[data-re]')){$('up').classList.add('sp');fresh(true).finally(()=>setTimeout(()=>$('up').classList.remove('sp'),600));return}
   if(g('[data-exi]'))return clip(JSON.stringify({ideas:IDEAS}),'نُسخت أفكارك');
   if(g('[data-bkl]'))return tAsk();
-  if(g('[data-bkn]')){bkS({due:1});toast('يحفظ نسخة…');return bkSync().then(()=>toast(bkE||'حُفظت النسخة'))}
-  if(g('[data-bkr]')){toast('يستعيد النسخ…');return bkLoad(1).then(n=>{toast(n?'عاد من النسخ: '+n:'كلها موجودة هنا');slist()}).catch(()=>toast('تعذّرت الاستعادة. أعد المحاولة.'))}
+  if(g('[data-bkn]')){bkS({due:1});toast('يزامن…');return bkSync().then(()=>toast(bkE||'تمت المزامنة'))}
+  if(g('[data-bkc]'))return clip(location.origin+location.pathname+'#things='+encodeURIComponent(tUrl()),'نُسخ الرابط. افتحه في المتصفح الآخر، ولا تشاركه مع أحد.');
+  if(g('[data-bkr]')){toast('يستعيد النسخ…');return bkLoad(1).then(({n})=>{bkSync();toast(n?'عاد من النسخ: '+n:'كلها موجودة هنا');slist()}).catch(()=>toast('تعذّرت الاستعادة. أعد المحاولة.'))}
   if(b=g('[data-exp]'))return clip(JSON.stringify({saved:SAVED,books:BOOKS,skip:SKIP,votes:VOTE,read:READ,ideas:IDEAS,verses:DIW,prefs:PREF}),'نُسخت محفوظاتك');
   if(b=g('[data-pk]')){pk=b.dataset.pk;pl=16;for(const x of document.querySelectorAll('[data-pk]'))x.setAttribute('aria-pressed',x===b);plist();return}
   if(g('[data-pl]')){pl+=30;plist();return}
