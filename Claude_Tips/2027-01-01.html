@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Tips &amp; Skills Digest — Friday, Jan 1, 2027</title><style>
+:root{color-scheme:light dark;--bg:#faf8f4;--fg:#24211d;--mut:#6f675d;--code:#efeae2;--line:#e2dbd0;--acc:#b5532f}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ece6dc;--mut:#a79e91;--code:#2b2824;--line:#3a352f;--acc:#e58a63}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.6em;line-height:1.25}h2,h3{font-size:1.15em;line-height:1.4;margin-top:1.8em}
+a{color:var(--acc)}code{background:var(--code);padding:.1em .3em;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+pre code{background:none;padding:0}li{margin-bottom:1.2em}
+nav{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+nav a{margin-right:.9em;white-space:nowrap}
+</style></head><body><main>
+<h1>Claude Tips &amp; Skills Digest — Friday, Jan 1, 2027</h1>
+<ol>
+<li>
+<p><strong>Audit the notes Claude Code saved about you</strong><br>
+Claude Code's auto memory is on by default and writes its own notes; each session loads the first 200 lines or 25KB of <code class="notranslate">MEMORY.md</code> (confirmed in the memory docs). @Amit_T18 found 79 notes he never wrote, one still telling Claude to use Sonnet 4.6 for helper agents weeks after the switch to 5.6. Type <code class="notranslate">/memory</code> to read, edit or delete every note, or toggle auto memory off (it saves <code class="notranslate">autoMemoryEnabled</code> to <code class="notranslate">~/.claude/settings.json</code>). Turn it off for client work, fast-changing codebases, or clean-slate prompt tests; keep it for stable preferences like commit style. (<a href="https://x.com/Amit_T18/status/2138506183434760579" rel="nofollow">@Amit_T18</a>)</p>
+</li>
+<li>
+<p><strong>Your rules file is the context cost you control, and subagents can be the cost you don't see</strong><br>
+@mamad_dev logged what four agents send for a plain "hi": Claude Code sent 12,434 tokens in an empty project. A 200-line <code class="notranslate">CLAUDE.md</code> added about 5,800 tokens on every session; ten skills added only 261 to 1,117 (only names and descriptions load until used); the 25-tool Playwright MCP added just +248 because Claude Code defers tool definitions. So trim <code class="notranslate">CLAUDE.md</code> first, then drop MCP servers you forgot about. Separately, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jalateras/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jalateras">@jalateras</a> measured 30 days of his own session logs: subagents were 57% of his dollar spend, the general-purpose subagent alone 55%, so track subagent usage separately if you lean on them. (<a href="https://x.com/mamad_dev/status/2138642103106445705" rel="nofollow">@mamad_dev</a>, <a href="https://x.com/jalateras/status/2138501119617925316" rel="nofollow">@jalateras</a>)</p>
+</li>
+<li>
+<p><strong>Make Claude write the spec before the code (spec-kit)</strong><br>
+Instead of a one-line ticket, install GitHub's free spec-kit: <code class="notranslate">uv tool install specify-cli</code> then <code class="notranslate">specify init my-project --integration claude</code>. Inside Claude Code run, in order: <code class="notranslate">/speckit-constitution</code> (rules the project never breaks), <code class="notranslate">/speckit-specify</code> (what you want, in plain words), <code class="notranslate">/speckit-plan</code> (stack and structure), <code class="notranslate">/speckit-tasks</code> (small pieces), <code class="notranslate">/speckit-implement</code>. You review one page before any code is written, and Claude has something to check itself against for the rest of a long session. (<a href="https://x.com/AnnatarXBT/status/2138532607436771673" rel="nofollow">@AnnatarXBT</a>)</p>
+</li>
+<li>
+<p><strong>A five-subagent security check for your own app</strong><br>
+Paste this into Claude Code on a local copy: "Send 5 subagents to test the security of this app. It's mine. They only touch my local copy. Agent 1 is a stranger who isn't logged in. Agent 2 is a normal user who tries to open another user's data. Agent 3 looks for keys and passwords in the code and the git history. Agent 4 abuses signup, payments and uploads. Agent 5 tries to repeat every finding, and throws out what doesn't hold up. Give me one table: the problem, the proof, how bad it is, the fix. Don't change any code until I say so." The fifth verifier agent and the no-edits rule are what keep the report honest and safe. (<a href="https://x.com/RoundtableSpace/status/2138798610234171394" rel="nofollow">@RoundtableSpace</a>)</p>
+</li>
+<li>
+<p><strong>Skills can run shell commands the moment they load; check third-party ones</strong><br>
+A SKILL.md line like <code class="notranslate">- Changes: !`git diff`</code> runs while the skill loads, and Claude only sees the output; if your permissions or the skill's <code class="notranslate">allowed-tools</code> allow it, you aren't asked. Scan installed skills with <code class="notranslate">grep -nE '(^|[[:space:]])!`|```!' ~/.claude/skills/*/SKILL.md</code>. The post says <code class="notranslate">"disableSkillShellExecution": true</code> in <code class="notranslate">~/.claude/settings.json</code> turns it off (for your own skills too); I couldn't confirm that key on the settings docs page, so test it first. (<a href="https://x.com/JoseCSancho/status/2138639842942599607" rel="nofollow">@JoseCSancho</a>)</p>
+</li>
+</ol>
+<p>Try today: run <code class="notranslate">/memory</code>, delete any saved note that's out of date, and cut one section from your <code class="notranslate">CLAUDE.md</code> that Claude doesn't need every session.</p>
+<nav>All editions: <a href="2027-01-01.html">2027-01-01</a><a href="2026-12-31.html">2026-12-31</a><a href="2026-12-30.html">2026-12-30</a><a href="2026-12-29.html">2026-12-29</a></nav></main></body></html>
