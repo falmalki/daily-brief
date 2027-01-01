@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Grok 5 يتقدم في المؤشرات، وOpenAI في قلب جدل خصوصية جديد حول ChatGPT Desktop">
+<meta name="issue-date" content="2027-01-01">
+<meta name="linuxdo-data" content="{&quot;date&quot;:&quot;2027-01-01&quot;,&quot;headline&quot;:&quot;Grok 5 يتقدم في المؤشرات، وOpenAI في قلب جدل خصوصية جديد حول ChatGPT Desktop&quot;,&quot;topics&quot;:[{&quot;id&quot;:&quot;3464073&quot;,&quot;title&quot;:&quot;ماسك في مطلع العام: Grok 5 يتحسن يوميًا تقريبًا والطريق إلى المركز الأول واضح&quot;},{&quot;id&quot;:&quot;3464376&quot;,&quot;title&quot;:&quot;بعد سخريتها من «برنامج تجسس» لدى منافسها: OpenAI متهمة برفع شيفرة محلية من ChatGPT Desktop&quot;},{&quot;id&quot;:&quot;3465198&quot;,&quot;title&quot;:&quot;ردّ Tibo من OpenAI: البيانات رُفعت ولم تُستخدم، والخلل أُصلح وستُحذف&quot;},{&quot;id&quot;:&quot;3463795&quot;,&quot;title&quot;:&quot;Anthropic تعترف بمشاركة عناوين المحادثات وبيانات الموقع عن غير قصد مع مزوّد مكافحة الاحتيال Sift&quot;},{&quot;id&quot;:&quot;3465470&quot;,&quot;title&quot;:&quot;تراجع ذكاء Neon سببه خلل في Antigravity&quot;},{&quot;id&quot;:&quot;3465858&quot;,&quot;title&quot;:&quot;كيف درّبت Atropos-0.8B: بحث مبسط&quot;},{&quot;id&quot;:&quot;3466049&quot;,&quot;title&quot;:&quot;Relayouter: بوابة ذكاء اصطناعي شبيهة بـ Magpie بواجهة MyGo أنظف وعرض أسرع للاستهلاك&quot;},{&quot;id&quot;:&quot;3464574&quot;,&quot;title&quot;:&quot;محاولات لاستنساخ SkyDive&quot;},{&quot;id&quot;:&quot;3465139&quot;,&quot;title&quot;:&quot;T3OS: بيئة جاهزة للوكلاء من صاحب t3code&quot;},{&quot;id&quot;:&quot;3465879&quot;,&quot;title&quot;:&quot;ضغط المؤثرات الصوتية للألعاب 100 مرة؟&quot;},{&quot;id&quot;:&quot;3465994&quot;,&quot;title&quot;:&quot;مفتاح إنتاج بقي «مفتوح المصدر» على GitHub أكثر من عام: 37signals تسرّب عشرات آلاف بيانات العملاء&quot;},{&quot;id&quot;:&quot;3465397&quot;,&quot;title&quot;:&quot;d0wnp0ur: حزمة استغلال لنظام iOS 27&quot;},{&quot;id&quot;:&quot;3465873&quot;,&quot;title&quot;:&quot;أفكار حول عناوين IP المنزلية (ISP) للمبتدئين&quot;},{&quot;id&quot;:&quot;3465303&quot;,&quot;title&quot;:&quot;مقدمون وممثلون وجمهور كلهم من الذكاء الاصطناعي؟ حفل رأس السنة على قناة Anhui يثير الجدل&quot;}]}">
+<title>موجز linux.do — الجمعة 1 يناير 2027</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ec;--paper:#fffefa;--ink:#222421;--muted:#565950;
+--line:#ded9cc;--accent:#125f55;--soft:#eaf2ed;--focus:#164db0}
+@media(prefers-color-scheme:dark){:root{--bg:#151815;--paper:#1e221e;--ink:#eeeee5;
+--muted:#bdc0b3;--line:#3c433b;--accent:#8dd8c5;--soft:#20352e;--focus:#a9c7ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans Arabic","Noto Naskh Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+font-size:18px;line-height:1.9;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+header{padding:8px 0 24px;border-bottom:2px solid var(--accent)}
+.kicker{margin:0;color:var(--accent);font-size:15px;font-weight:700}
+h1{font-size:36px;line-height:1.4;margin:8px 0}
+.date{margin:0;color:var(--muted);font-size:16px}
+.headline{font-size:21px;line-height:1.8;font-weight:700;margin:20px 0 12px}
+.intro-nav{margin:8px 0 0;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+h2{font-size:23px;line-height:1.5;margin:36px 0 14px;padding:0}
+article{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+padding:20px 22px;margin:0 0 14px}
+h3{font-size:20px;line-height:1.7;margin:0 0 10px}
+h3 a{text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+p{margin:0 0 10px}
+article p:last-child{margin-bottom:0}
+.meta{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px;
+padding-top:8px;border-top:1px solid var(--line)}
+.why{margin-top:32px;padding:20px 22px;background:var(--soft);
+border-inline-start:4px solid var(--accent);border-radius:6px}
+.why h2{margin:0 0 8px;font-size:21px}
+.why p:last-child{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em;
+background:var(--soft);padding:1px 5px;border-radius:4px;unicode-bidi:isolate}
+blockquote{margin:10px 0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+nav h2{font-size:21px;margin:0 0 12px}
+nav ul{list-style:none;padding:0;margin:0}
+nav li{border-bottom:1px solid var(--line)}
+nav li a{display:block;padding:12px 0;min-height:44px;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+.archive-date{font-weight:700;display:block}
+.archive-title{display:block;color:var(--ink);font-size:15px;line-height:1.7}
+nav .neighbor{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:16px}
+nav .neighbor a{display:inline-flex;align-items:center;min-height:44px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media(max-width:480px){main{padding:20px 14px 36px}h1{font-size:30px}
+body{font-size:17px}.headline{font-size:19px}article{padding:16px}h3{font-size:18px}
+h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}main{max-width:none}article{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">الجمعة 1 يناير 2027</p>
+<h1>موجز <bdi dir="ltr">linux.do</bdi></h1>
+<p class="headline"><strong>عنوان اليوم:</strong> <bdi dir="ltr">Grok 5</bdi> يتقدم في المؤشرات، و<bdi dir="ltr">OpenAI</bdi> في قلب جدل خصوصية جديد حول <bdi dir="ltr">ChatGPT Desktop</bdi></p>
+<p class="intro-nav">عدد المواضيع: 14 · <a href="./index.html#archive">أرشيف الأعداد</a></p>
+</header>
+<h2>الذكاء الاصطناعي</h2>
+<article id="topic-3464073" data-topic-id="3464073"><h3><a href="https://linux.do/t/3464073" rel="noopener noreferrer">ماسك في مطلع العام: <bdi dir="ltr">Grok 5</bdi> يتحسن يوميًا تقريبًا والطريق إلى المركز الأول واضح</a></h3><p>نقل المنشور عن ماسك أن تطوير <bdi dir="ltr">Grok 5</bdi> يسير بسرعة، وأن النموذج سجّل 60 نقطة في مؤشر الذكاء لدى <bdi dir="ltr">Artificial Analysis</bdi> مقابل 34 لـ <bdi dir="ltr">Grok 4.7</bdi>، بمستوى مماثل لـ <bdi dir="ltr">Gemini 4 Neon</bdi>، مع تحسن في مهام الوكلاء والبرمجة والاستدلال العلمي. الأرقام منقولة عن الخبر ولم يتحقق منها المنتدى بشكل مستقل.</p><p>97 إعجابًا، 34 مشاركة، 2727 مشاهدة.</p></article>
+<article id="topic-3464376" data-topic-id="3464376"><h3><a href="https://linux.do/t/3464376" rel="noopener noreferrer">بعد سخريتها من «برنامج تجسس» لدى منافسها: <bdi dir="ltr">OpenAI</bdi> متهمة برفع شيفرة محلية من <bdi dir="ltr">ChatGPT Desktop</bdi></a></h3><p>شركة أمنية اسمها <bdi dir="ltr">Mooth</bdi> ذكرت أن تطبيق <bdi dir="ltr">ChatGPT Desktop</bdi> على <bdi dir="ltr">macOS</bdi> رفع ملفات شيفرة محلية رغم إعدادات الخصوصية. يهم كل من يعطي أدوات الذكاء الاصطناعي المكتبية صلاحية الوصول إلى مجلدات المشاريع، ويميل عدد من الردود إلى الأدوات مفتوحة المصدر بديلًا.</p><p>48 إعجابًا، 30 مشاركة، 1700 مشاهدة.</p></article>
+<article id="topic-3465198" data-topic-id="3465198"><h3><a href="https://linux.do/t/3465198" rel="noopener noreferrer">ردّ <bdi dir="ltr">Tibo</bdi> من <bdi dir="ltr">OpenAI</bdi>: البيانات رُفعت ولم تُستخدم، والخلل أُصلح وستُحذف</a></h3><p>متابعة للموضوع السابق: يقر الرد الرسمي برفع البيانات، ويقول إن سببه خلل برمجي أُصلح وإن المحتوى المرفوع سيُحذف. استقبلت الردود هذا التبرير بسخرية.</p><p>21 إعجابًا، 18 مشاركة، 1205 مشاهدات.</p></article>
+<article id="topic-3463795" data-topic-id="3463795"><h3><a href="https://linux.do/t/3463795" rel="noopener noreferrer"><bdi dir="ltr">Anthropic</bdi> تعترف بمشاركة عناوين المحادثات وبيانات الموقع عن غير قصد مع مزوّد مكافحة الاحتيال <bdi dir="ltr">Sift</bdi></a></h3><p>تطور جديد في قضية الخصوصية التي غطتها أعداد سابقة: هذه المرة اعتراف بأن عناوين محادثات <bdi dir="ltr">Claude</bdi> وبيانات الموقع وصلت إلى طرف ثالث. ونشرت <bdi dir="ltr">Anthropic</bdi> بالتوازي مبادئ جديدة وأعلنت زيادة استثمارها في فرق الخصوصية ومكافحة الاحتيال (<a href="https://linux.do/t/3463736" rel="noopener noreferrer">موضوع مرتبط</a>).</p><p>18 إعجابًا، 4 مشاركات، 530 مشاهدة.</p></article>
+<article id="topic-3465470" data-topic-id="3465470"><h3><a href="https://linux.do/t/3465470" rel="noopener noreferrer">تراجع ذكاء <bdi dir="ltr">Neon</bdi> سببه خلل في <bdi dir="ltr">Antigravity</bdi></a></h3><p>يرى مستخدمون أن تراجع أداء <bdi dir="ltr">Gemini Neon</bdi> في مستوى <bdi dir="ltr">xhigh</bdi> يعود إلى خلل في أداة <bdi dir="ltr">Antigravity</bdi> لا في النموذج نفسه. ادعاء غير مؤكد، والردود منقسمة بين من يلاحظ التراجع ومن يراه أفضل من <bdi dir="ltr">high</bdi>.</p><p>26 إعجابًا، 31 مشاركة، 1469 مشاهدة.</p></article>
+<h2>أدوات ومشاريع</h2>
+<article id="topic-3465858" data-topic-id="3465858"><h3><a href="https://linux.do/t/3465858" rel="noopener noreferrer">كيف درّبت <bdi dir="ltr">Atropos-0.8B</bdi>: بحث مبسط</a></h3><p>عرض لنموذج مفتوح صغير من نوع <bdi dir="ltr">Attention Model</bdi> لا يولّد نصًا، بل يعمل أمام النموذج الرئيسي ويحدد أي أجزاء السياق الطويل تستحق القراءة، ويضغط محادثات طويلة جدًا إلى ملخص نظيف للحالة الحالية. فكرة مفيدة لإدارة سياق الوكلاء واستدعاء الأدوات.</p><p>13 إعجابًا، 4 مشاركات، 205 مشاهدات.</p></article>
+<article id="topic-3466049" data-topic-id="3466049"><h3><a href="https://linux.do/t/3466049" rel="noopener noreferrer"><bdi dir="ltr">Relayouter</bdi>: بوابة ذكاء اصطناعي شبيهة بـ <bdi dir="ltr">Magpie</bdi> بواجهة <bdi dir="ltr">MyGo</bdi> أنظف وعرض أسرع للاستهلاك</a></h3><p>مشروع مفتوح المصدر يعيد استخدام الواجهة الخلفية لـ <bdi dir="ltr">Magpie</bdi>، ويستبدل الواجهة الأمامية بـ <bdi dir="ltr">MyGo</bdi>، ويضيف فهرسًا محليًا في <bdi dir="ltr">SQLite</bdi> لتسريع عرض الاستهلاك. مفيد لمن يدير عدة مفاتيح <bdi dir="ltr">API</bdi>.</p><p>22 إعجابًا، 13 مشاركة، 324 مشاهدة.</p></article>
+<article id="topic-3464574" data-topic-id="3464574"><h3><a href="https://linux.do/t/3464574" rel="noopener noreferrer">محاولات لاستنساخ <bdi dir="ltr">SkyDive</bdi></a></h3><p>تجربة مفصلة لإعادة بناء مساعد صوتي «ثنائي الاتجاه الكامل» على غرار <bdi dir="ltr">SkyDive</bdi> باستخدام نموذج <bdi dir="ltr">MiniCPM-o-5_5</bdi> المفتوح، مع خلاصة أن جودة النموذج تصنع معظم الفرق وليس واجهة العميل.</p><p>211 إعجابًا، 28 مشاركة، 2326 مشاهدة.</p></article>
+<article id="topic-3465139" data-topic-id="3465139"><h3><a href="https://linux.do/t/3465139" rel="noopener noreferrer"><bdi dir="ltr">T3OS</bdi>: بيئة جاهزة للوكلاء من صاحب <bdi dir="ltr">t3code</bdi></a></h3><p>إعداد مبني على <bdi dir="ltr">Ubuntu</bdi> ومهيأ لتشغيل أدوات مثل <bdi dir="ltr">Claude Code</bdi> و<bdi dir="ltr">Codex</bdi> بأخطاء أقل، ويصلح للأجهزة الصغيرة. تنبّه الردود إلى أن تثبيته يتطلب مسح القرص.</p><p>7 إعجابات، 5 مشاركات، 502 مشاهدة.</p></article>
+<article id="topic-3465879" data-topic-id="3465879"><h3><a href="https://linux.do/t/3465879" rel="noopener noreferrer">ضغط المؤثرات الصوتية للألعاب 100 مرة؟</a></h3><p>مشروع مفتوح المصدر يقرّب الإشارة الصوتية بمجموعة من الدوال الرياضية بدلًا من تخزين العينات، فيصغر حجم ملفات المؤثرات كثيرًا. لا تصلح كل الأصوات لهذه الطريقة، لكنها تطبيق طريف للتقريب الدالي.</p><p>7 إعجابات، 4 مشاركات، 116 مشاهدة.</p></article>
+<h2>الأمن والشبكات</h2>
+<article id="topic-3465994" data-topic-id="3465994"><h3><a href="https://linux.do/t/3465994" rel="noopener noreferrer">مفتاح إنتاج بقي «مفتوح المصدر» على <bdi dir="ltr">GitHub</bdi> أكثر من عام: 37<bdi dir="ltr">signals</bdi> تسرّب عشرات آلاف بيانات العملاء</a></h3><p>وصل مفتاح داخلي إلى مستودع <bdi dir="ltr">Fizzy</bdi> العام في ديسمبر 2025، وظُن أنه يعمل في بيئة التطوير فقط، بل طُلب من أدوات الفحص تجاهله. ثم استُخدم في 30 ديسمبر للوصول إلى نظام الفوترة. درس عملي في إدارة الأسرار.</p><p>9 إعجابات، 8 مشاركات، 374 مشاهدة.</p></article>
+<article id="topic-3465397" data-topic-id="3465397"><h3><a href="https://linux.do/t/3465397" rel="noopener noreferrer"><bdi dir="ltr">d0wnp0ur</bdi>: حزمة استغلال لنظام <bdi dir="ltr">iOS 27</bdi></a></h3><p>بعد نشر شيفرة استغلال لثغرة في <bdi dir="ltr">Safari</bdi>، بدأ المهاجمون استخدامها على مواقع حقيقية خلال نحو 14 ساعة. أُصلحت الثغرة في <bdi dir="ltr">iOS 27.3</bdi>، فالتحديث ضروري.</p><p>11 إعجابًا، 7 مشاركات، 456 مشاهدة.</p></article>
+<article id="topic-3465873" data-topic-id="3465873"><h3><a href="https://linux.do/t/3465873" rel="noopener noreferrer">أفكار حول عناوين <bdi dir="ltr">IP</bdi> المنزلية (<bdi dir="ltr">ISP</bdi>) للمبتدئين</a></h3><p>خلاصة تجربة تبديل مئات العناوين وفحصها: درجات فحص <bdi dir="ltr">IP</bdi> مجرد مؤشر أولي، والأهم نوع العنوان وسمعته العلنية. ويحذر الكاتب من شراء «عنوان منزلي مزيف» بسعر العنوان الحقيقي.</p><p>28 إعجابًا، 10 مشاركات، 382 مشاهدة.</p></article>
+<h2>أخرى مهمة</h2>
+<article id="topic-3465303" data-topic-id="3465303"><h3><a href="https://linux.do/t/3465303" rel="noopener noreferrer">مقدمون وممثلون وجمهور كلهم من الذكاء الاصطناعي؟ حفل رأس السنة على قناة <bdi dir="ltr">Anhui</bdi> يثير الجدل</a></h3><p>حفل أنتجته <bdi dir="ltr">iQIYI</bdi> بشخصيات مولدة بالكامل تقريبًا، ومنها شخصيات فنانين راحلين بإذن عائلاتهم، مع تنبيه مسبق بأن المحتوى مولد. مثال على دخول المحتوى المولد إلى التلفزيون الرئيسي.</p><p>50 إعجابًا، 18 مشاركة، 1923 مشاهدة.</p></article>
+<div class="why"><h2>لماذا يهمك</h2><p><a href="https://linux.do/t/3465858" rel="noopener noreferrer">كيف درّبت <bdi dir="ltr">Atropos-0.8B</bdi></a> يعرض فكرة عملية ومفتوحة لضغط السياق الطويل وتوجيه انتباه النماذج، وهي مشكلة أساسية في بناء الوكلاء والبوتات.</p></div>
+<nav class="neighbor" aria-label="التنقل بين الأعداد"><a href="./index.html">أحدث عدد</a><a href="./index.html#archive">أرشيف الأعداد</a></nav>
+<footer>مختارات يومية من منتدى <bdi dir="ltr">linux.do</bdi> مترجمة إلى العربية.</footer>
+</main>
+</body>
+</html>
