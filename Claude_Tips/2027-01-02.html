@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Tips &amp; Skills Digest — Saturday, Jan 2, 2027</title><style>
+:root{color-scheme:light dark;--bg:#faf8f4;--fg:#24211d;--mut:#6f675d;--code:#efeae2;--line:#e2dbd0;--acc:#b5532f}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a17;--fg:#ece6dc;--mut:#a79e91;--code:#2b2824;--line:#3a352f;--acc:#e58a63}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.6em;line-height:1.25}h2,h3{font-size:1.15em;line-height:1.4;margin-top:1.8em}
+a{color:var(--acc)}code{background:var(--code);padding:.1em .3em;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+pre code{background:none;padding:0}li{margin-bottom:1.2em}
+nav{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+nav a{margin-right:.9em;white-space:nowrap}
+</style></head><body><main>
+<h1>Claude Tips &amp; Skills Digest — Saturday, Jan 2, 2027</h1>
+<ol>
+<li>
+<p><strong>Find the tokens you spend before typing anything</strong><br>
+@Red1OneX noticed Claude Code was loading skills synced from his claude.ai account, plus MCP servers he never used, into every session. Run <code class="notranslate">/context</code> to see what fills the window. If you don't need the claude.ai skills in the terminal, add <code class="notranslate">"syncClaudeAiSkills": false</code> to <code class="notranslate">~/.claude/settings.json</code>, then turn off idle servers with <code class="notranslate">/mcp disable &lt;name&gt;</code> (e.g. <code class="notranslate">/mcp disable context7</code>). His pre-first-message load dropped from 37.1K to 30.6K tokens. Per the settings docs, a <code class="notranslate">false</code> in the project's <code class="notranslate">.claude/settings.json</code> is ignored; use your user file or <code class="notranslate">.claude/settings.local.json</code>. (<a href="https://x.com/Red1OneX/status/2139084732843393191" rel="nofollow">@Red1OneX</a>)</p>
+</li>
+<li>
+<p><strong>Too many skills quietly break skill matching</strong><br>
+<a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/aapakari/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/aapakari">@aapakari</a>'s point: the skill list gets about 1% of the context window. The skills docs confirm that when the list overflows, Claude Code keeps every name but drops descriptions, starting with the skills you use least, so Claude loses the keywords it needs to pick them. Run <code class="notranslate">/doctor</code> to see the list's cost and the biggest offenders. Then set rarely used skills to <code class="notranslate">"name-only"</code> in <code class="notranslate">skillOverrides</code>, or put the main use case first in each <code class="notranslate">description</code>. If you really need them all, raise <code class="notranslate">skillListingBudgetFraction</code> (e.g. <code class="notranslate">0.02</code>). (<a href="https://x.com/aapakari/status/2139006293083873292" rel="nofollow">@aapakari</a>)</p>
+</li>
+<li>
+<p><strong>Have a fresh subagent fact-check anything Claude summarized</strong><br>
+@stewy0x's "turn my 2026 into a second brain" prompt works for any summary of your files. After Claude writes the notes, tell it: <code class="notranslate">start a fresh subagent that wrote none of this. it checks every line against its source and marks it pass or fail, with proof</code>, then <code class="notranslate">fix every fail and send in a new fresh subagent. up to 3 rounds</code>. It works because the writer already believes its own notes, while the checker has only the note and the file. Also require <code class="notranslate">every line names the file it came from. no source, no line</code>, keep the originals read-only, and ask for a file count before it starts. (<a href="https://x.com/stewy0x/status/2138974462666007031" rel="nofollow">@stewy0x</a>)</p>
+</li>
+<li>
+<p><strong>Ask Claude which 2026 features you missed</strong><br>
+@Voxyz_ai's new-year prompt: give Claude Code the changelog (<code class="notranslate">code.claude.com/docs/en/changelog</code>) and say <code class="notranslate">Please read everything Claude Code added in 2026, then go through all our 2026 chats and everything you know about me ... and tell me what I've been missing</code>. Instead of reading hundreds of release notes, you get a short list matched to how you actually work. Add "show me before changing any settings" so it only suggests. (<a href="https://x.com/Voxyz_ai/status/2139013790289035456" rel="nofollow">@Voxyz_ai</a>)</p>
+</li>
+<li>
+<p><strong>A review skill built from other people's best prompts (skill pick)</strong><br>
+Emil Kowalski published a skill that collects 18 short review prompts from DHH, Tobi Lütke and others. For example, DHH's is just <code class="notranslate">could this be simpler?</code> for when a small feature comes back with three extra files. Point Claude Code at it with: <code class="notranslate">Read this skill, then go through my project and pick up to three prompts from its list ... show me the file and line that needs it ... Don't change anything until I choose.</code> Even without installing it, "could this be simpler?" is a good habit after every diff. (<a href="https://x.com/Voxyz_ai/status/2139043980864266722" rel="nofollow">@Voxyz_ai</a>)</p>
+</li>
+</ol>
+<p>Try today: run <code class="notranslate">/context</code> and <code class="notranslate">/doctor</code> in your main project and cut one thing you don't use: a synced skill set, an idle MCP server, or a skill description.</p>
+<nav>All editions: <a href="2027-01-02.html">2027-01-02</a><a href="2027-01-01.html">2027-01-01</a><a href="2026-12-31.html">2026-12-31</a><a href="2026-12-30.html">2026-12-30</a><a href="2026-12-29.html">2026-12-29</a></nav></main></body></html>
